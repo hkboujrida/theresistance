@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Resistance — Human–AI Interaction Encyclopedia</title>
+  <link rel="stylesheet" href="./web/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="./web/docs-bundle.js"></script>
+  <script defer src="./web/app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Encyclopedia navigation">
+      <div class="sidebar-header">
+        <button class="brand-btn" id="brand-home" type="button" title="Return to Master Portal">
+          <span class="brand-kicker">THE RESISTANCE // ARCHIVE</span>
+          <span class="brand-title">Human–AI Interaction Encyclopedia</span>
+        </button>
+        <div class="telemetry-bar" id="telemetry-bar">
+          <span class="telemetry-pill"><strong>12</strong> Volumes</span>
+          <span class="telemetry-pill"><strong>77.8k</strong> Words</span>
+          <span class="telemetry-pill"><strong>25</strong> Diagrams</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search all 12 volumes… (/)"
+            autocomplete="off"
+            aria-label="Search all encyclopedia volumes"
+          >
+          <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="search-results hidden" id="search-results" role="region" aria-label="Search results"></div>
+      </div>
+
+      <nav class="nav-scroll" id="sidebar-nav">
+        <div id="nav-groups"></div>
+
+        <section class="nav-group reading-paths-group">
+          <h3 class="nav-group-title">Curated Reading Paths</h3>
+          <div id="reading-paths" class="reading-paths"></div>
+        </section>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-row">
+          <span class="badge badge-a">[A]</span><span>Empirical</span>
+          <span class="badge badge-b">[B]</span><span>Canon</span>
+          <span class="badge badge-c">[C]</span><span>Projection</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggle-sidebar" type="button" title="Toggle navigation" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <div class="topbar-meta">
+            <div class="topbar-title-row">
+              <span class="active-vol-id" id="active-vol-id">PORTAL</span>
+              <span class="active-vol-badge hidden" id="active-vol-badge"></span>
+            </div>
+            <div class="active-vol-title" id="active-vol-title">Master Index &amp; Overview</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="read-stats" id="read-stats">—</span>
+          <div class="pager-controls">
+            <button class="icon-btn" id="prev-btn" type="button" title="Previous volume" aria-label="Previous volume">&larr;</button>
+            <button class="icon-btn" id="next-btn" type="button" title="Next volume" aria-label="Next volume">&rarr;</button>
+          </div>
+          <button class="icon-btn" id="toggle-toc" type="button" title="Toggle outline" aria-label="Toggle outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h10M4 12h16M4 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <button class="icon-btn theme-btn" id="toggle-theme" type="button" title="Switch dark/light theme" aria-label="Switch theme">
+            <span id="theme-icon" aria-hidden="true">&#9788;</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="reader-scroll" id="reader-scroll">
+        <div class="reading-progress" id="reading-progress"></div>
+        <article class="doc-container" id="doc-content">
+          <div class="loading-state">Loading archive…</div>
+        </article>
+        <nav class="doc-pager" id="doc-pager" aria-label="Volume pagination"></nav>
+      </main>
+    </div>
+
+    <!-- Right Outline / TOC Rail -->
+    <aside class="toc-rail" id="toc-rail" aria-label="On this page">
+      <div class="toc-header">On This Page</div>
+      <nav class="toc-list" id="toc-list"></nav>
+    </aside>
+  </div>
+
+  <!-- Mermaid Zoom Lightbox Modal -->
+  <div class="lightbox hidden" id="mermaid-lightbox" role="dialog" aria-modal="true" aria-label="Expanded diagram viewer">
+    <div class="lightbox-toolbar">
+      <span class="lightbox-title" id="lightbox-title">Diagram Viewer</span>
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lb-zoom-out" type="button" title="Zoom out">&minus;</button>
+        <span class="lb-zoom-label" id="lb-zoom-label">100%</span>
+        <button class="lb-btn" id="lb-zoom-in" type="button" title="Zoom in">+</button>
+        <button class="lb-btn" id="lb-zoom-reset" type="button" title="Reset zoom">Reset</button>
+        <button class="lb-btn lb-close" id="lb-close" type="button" title="Close (Esc)">&times;</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lightbox-canvas" id="lightbox-canvas"></div>
+    </div>
+  </div>
+</body>
+</html>
