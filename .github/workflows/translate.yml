@@ -8,8 +8,6 @@ on:
       - "README.md"
       - "docs/*.md"
       - "scripts/translate-docs.mjs"
-    paths-ignore:
-      - "docs/i18n/**"
   workflow_dispatch:
     inputs:
       langs:
