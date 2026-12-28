@@ -1,0 +1,20 @@
+{
+  "name": "theresistance-encyclopedia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency management, verification, and localization harness for The Resistance — Humanity & AI Interaction Encyclopedia.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "status": "node scripts/harness.mjs status",
+    "check": "node scripts/harness.mjs check",
+    "test": "node scripts/harness.mjs check",
+    "build": "node scripts/harness.mjs build",
+    "bump-cache": "node scripts/harness.mjs bump-cache",
+    "serve": "node scripts/harness.mjs serve",
+    "translate": "node scripts/harness.mjs translate",
+    "scaffold": "node scripts/harness.mjs scaffold-volume"
+  }
+}

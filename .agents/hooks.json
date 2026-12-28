@@ -1,0 +1,25 @@
+{
+  "session-orientation": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./hooks/session-start.mjs",
+        "timeout": 10
+      }
+    ]
+  },
+  "subpath-and-generated-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/pre-write-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
