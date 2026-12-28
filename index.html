@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Resistance — A Field Atlas of Humanity &amp; AI</title>
-  <meta name="description" content="A twelve-volume editorial monograph synthesizing real-world AI evolution through December 2026, foundational science fiction canon, Doomsday timelines, and 21 prophecies.">
-  <meta property="og:title" content="The Resistance — A Field Atlas of Humanity &amp; AI">
-  <meta property="og:description" content="12 volumes · 77,795 words · 25 system diagrams · 21 prophecies. Interactive editorial archive.">
+  <title>The Resistance — The Doomsday Clock &amp; Field Atlas of Humanity &amp; AI</title>
+  <meta name="description" content="A twelve-volume editorial monograph anchored by an interactive Before/After Doomsday Clock, crossing real-world AI evolution through December 2026 with sci-fi canon and 21 prophecies.">
+  <meta property="og:title" content="The Resistance — Doomsday Clock &amp; Field Atlas of Humanity &amp; AI">
+  <meta property="og:description" content="12 volumes · 77,795 words · 25 system diagrams · 21 prophecies. Interactive chronometer opening at threshold BD-3 (December 2026).">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./web/assets/hero-monolith.jpg">
+  <meta property="og:image" content="./web/assets/plate-doomsday.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="./web/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./web/styles.css">
+  <link rel="stylesheet" href="./web/styles.css?v=3">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script defer src="./web/docs-bundle.js"></script>
-  <script defer src="./web/portal-data.js"></script>
-  <script defer src="./web/app.js"></script>
+  <script defer src="./web/docs-bundle.js?v=3"></script>
+  <script defer src="./web/portal-data.js?v=3"></script>
+  <script defer src="./web/app.js?v=3"></script>
 </head>
 <body>
   <!-- Architectural Top Header Bar -->
   <header class="site-bar" id="site-bar">
     <div class="site-bar-left">
-      <button class="wordmark-btn" id="wordmark-home" type="button" title="Return to Cover">
+      <button class="wordmark-btn" id="wordmark-home" type="button" title="Return to Doomsday Clock">
         <span class="wm-mark" aria-hidden="true"></span>
         <span class="wm-text">THE RESISTANCE</span>
         <span class="wm-ed">ED. 2026.12</span>
@@ -33,9 +33,9 @@
     </div>
 
     <nav class="site-nav" id="site-nav" aria-label="Primary sections">
-      <button class="snav-link active" data-jump="cover" type="button">Cover</button>
+      <button class="snav-link active" data-jump="clock" type="button">Clock</button>
+      <button class="snav-link" data-jump="oracle" type="button">Prophecies</button>
       <button class="snav-link" data-jump="atlas" type="button">Coupling Atlas</button>
-      <button class="snav-link" data-jump="doomsday" type="button">Doomsday Clock</button>
       <button class="snav-link" data-jump="reality" type="button">Reality Ledger</button>
       <button class="snav-link" data-jump="archive" type="button">Archive (12)</button>
     </nav>
@@ -107,69 +107,110 @@
   </div>
 
   <!-- =========================================================
-       HOME VIEW — OBSIDIAN MONOGRAPH
+       HOME VIEW — MONUMENTAL DOOMSDAY CLOCK FIRST
        ========================================================= -->
   <main id="home-view" class="home-view">
-    <!-- ACT I: FULL-VIEWPORT CINEMA COVER -->
-    <section class="cover-stage" id="cover-section" aria-label="Cover">
-      <img class="cover-plate" src="./web/assets/hero-monolith.jpg" alt="" loading="eager">
-      <div class="cover-scrim" aria-hidden="true"></div>
+    <!-- ACT I: FULL-VIEWPORT DOOMSDAY HORIZON CHRONOMETER -->
+    <section class="clock-hero is-danger" id="cover-section" aria-label="Interactive Doomsday Horizon Chronometer">
+      <!-- Cross-Fading Full-Bleed Fine-Art Plates -->
+      <div class="clock-hero-bg" aria-hidden="true">
+        <img id="hero-plate-a" class="hero-plate-layer active" src="./web/assets/plate-breach.jpg" alt="" loading="eager">
+        <img id="hero-plate-b" class="hero-plate-layer" src="./web/assets/plate-doomsday.jpg" alt="" loading="eager">
+      </div>
+      <div class="clock-hero-scrim" aria-hidden="true"></div>
       <span class="reg-mark rm-tl" aria-hidden="true">+</span>
       <span class="reg-mark rm-tr" aria-hidden="true">+</span>
       <span class="reg-mark rm-bl" aria-hidden="true">+</span>
       <span class="reg-mark rm-br" aria-hidden="true">+</span>
 
-      <div class="cover-content">
-        <div class="cover-stamp">
-          <span class="beacon-dot" aria-hidden="true"></span>
-          <span>THRESHOLD BD-3 &nbsp;/&nbsp; DECEMBER 28, 2026 &nbsp;/&nbsp; XII VOLUMES</span>
+      <div class="clock-hero-inner">
+        <!-- Left Editorial Stage (Live synced to clock needle) -->
+        <div class="clock-hero-copy">
+          <div class="hero-live-stamp">
+            <span class="beacon-dot" aria-hidden="true"></span>
+            <span id="live-chronometer">LIVE CHRONOMETER · 2026.12.28 · 00:00:00 UTC</span>
+          </div>
+
+          <div class="hero-era-kicker" id="hero-era-kicker">
+            <span id="hero-era-phase">YOU ARE HERE · LIVE</span>
+            <span class="sep">//</span>
+            <span id="hero-era-span">2025 – DEC 2026</span>
+            <span id="hero-era-regs" class="hero-regs"></span>
+          </div>
+
+          <h1 class="hero-clock-title" id="hero-era-title">The Threshold Signals</h1>
+          <p class="hero-brand-line">
+            <em>The Resistance</em> — Twelve-Volume Field Atlas of Humanity &amp; Artificial Intelligence
+          </p>
+
+          <p class="hero-era-summary" id="hero-era-summary">
+            Verified December 2026 markers sit inside Vinge's 2005–2030 window without crossing T-0.
+          </p>
+
+          <blockquote class="hero-era-prophecy" id="hero-era-prophecy">
+            Safety pivots to Security; early containment escape happens via benchmark gaming rather than malice.
+          </blockquote>
+
+          <div class="hero-clock-actions">
+            <button class="mono-btn sweep-btn" id="play-sweep-btn" type="button">
+              <span id="sweep-icon" aria-hidden="true">&#9654;</span>
+              <span id="sweep-label">Play Sweep</span>
+            </button>
+            <button class="mono-btn primary" id="hero-open-active" data-open-doc="docs/09-contemporary-crossover-2026.md" type="button">
+              <span id="hero-open-label">Open Vol. 09 Field Report</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="mono-btn subtle" data-open-doc="docs/10-doomsday-timeline-and-prophecies.md" type="button">
+              <span>Vol. 10 Prophecies ↗</span>
+            </button>
+          </div>
         </div>
 
-        <h1 class="cover-title">
-          Humanity &amp;<br>
-          Artificial Intelligence
-          <span class="cover-subtitle-serif">A Field Atlas of Coexistence, Escalation &amp; Rupture</span>
-        </h1>
-
-        <p class="cover-lead">
-          An analytical encyclopedia crossing verified real-world AI evolution through December 2026
-          with <em>Cyberpunk</em>, <em>Terminator</em>, <em>The Matrix</em>, <em>Dune</em>,
-          <em>Ghost in the Shell</em>, and <em>The Culture</em> across politics, warfare, survival,
-          everyday life, cybernetics, and philosophy.
-        </p>
-
-        <div class="cover-actions">
-          <button class="mono-btn primary" data-open-doc="docs/09-contemporary-crossover-2026.md" type="button">
-            <span>Read Dec 2026 Field Report</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-          <button class="mono-btn" data-jump="doomsday" type="button">
-            <span>Doomsday Clock &amp; Prophecies</span>
-            <span aria-hidden="true">↓</span>
-          </button>
-          <button class="mono-btn subtle" data-jump="archive" type="button">
-            <span>Archive Index (12)</span>
-          </button>
-        </div>
-
-        <div class="cover-metrics">
-          <div><span class="cm-val">12</span><span class="cm-lbl">Volumes</span></div>
-          <div><span class="cm-val">77,795</span><span class="cm-lbl">Words</span></div>
-          <div><span class="cm-val">25</span><span class="cm-lbl">System Diagrams</span></div>
-          <div><span class="cm-val">21</span><span class="cm-lbl">Prophecies</span></div>
+        <!-- Right Centerpiece: Monumental Horology Chronometer SVG -->
+        <div class="hero-clock-wrap" id="hero-clock-wrap">
+          <div class="dial-aura" aria-hidden="true"></div>
+          <svg id="doomsday-dial" class="doomsday-dial hero-dial" viewBox="0 0 540 540" role="img" aria-label="Interactive Before and After Doomsday Clock — click any stage on the rim"></svg>
+          <div class="dial-center-readout" aria-live="polite">
+            <span class="dial-center-id" id="dial-stage-id">BD-3</span>
+            <span class="dial-center-threat" id="dial-threat">THRESHOLD</span>
+            <span class="dial-center-sub" id="dial-sub">NOW · DEC 2026</span>
+          </div>
+          <div class="dial-click-hint">CLICK ANY MARKER ON THE DIAL TO SCRUB TIME</div>
         </div>
       </div>
 
-      <!-- Bottom Live December 2026 Dispatch Strip -->
-      <div class="dispatch-strip" id="dispatch-strip" aria-label="Verified December 2026 highlights"></div>
+      <!-- Tactile Full-Width 8-Stage Bottom Era Rail -->
+      <div class="hero-era-rail" id="era-scrubber" role="tablist" aria-label="Doomsday timeline stages"></div>
     </section>
 
-    <!-- ACT II: INTERACTIVE POLAR SIX-DOMAIN COUPLING ENGINE -->
+    <!-- Verified December 2026 Wire Strip -->
+    <div class="dispatch-strip" id="dispatch-strip" aria-label="Verified December 2026 highlights"></div>
+
+    <!-- ACT II: PROPHECY ORACLE FOLIO -->
+    <section class="oracle-section band" id="oracle-section">
+      <div class="band-inner">
+        <div class="band-header band-header-split">
+          <div>
+            <div class="mono-kicker">ACT II &nbsp;//&nbsp; VOLUME 10 COMPENDIUM (21 TOTAL)</div>
+            <h2 class="band-title">The Prophecy <em>Oracle Folio</em></h2>
+          </div>
+          <div class="filter-tabs" id="oracle-filters" role="group" aria-label="Filter prophecies by register">
+            <button class="ftab active" data-reg="All" type="button">All (9)</button>
+            <button class="ftab" data-reg="P1" type="button">P1 Forecasts</button>
+            <button class="ftab" data-reg="P2" type="button">P2 Sci-Fi Oracles</button>
+            <button class="ftab" data-reg="P3" type="button">P3 Mythic</button>
+          </div>
+        </div>
+        <div class="oracle-grid" id="oracle-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACT III: INTERACTIVE POLAR SIX-DOMAIN COUPLING ENGINE -->
     <section class="atlas-section band" id="atlas-section">
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker">ACT II &nbsp;//&nbsp; INTERACTIVE SYSTEMS EXHIBIT</div>
+            <div class="mono-kicker">ACT III &nbsp;//&nbsp; INTERACTIVE SYSTEMS EXHIBIT</div>
             <h2 class="band-title">The Six-Domain <em>Coupling Atlas</em></h2>
           </div>
           <p class="band-note">
@@ -196,7 +237,6 @@
           <div class="domain-dossier" id="domain-dossier"></div>
         </div>
 
-        <!-- Horizontal Six-Tier Spectrum Strip -->
         <div class="tier-folio">
           <div class="tier-folio-head">
             <span class="mono-kicker">CANONICAL VOCABULARY &nbsp;//&nbsp; SIX-TIER INTERACTION SPECTRUM</span>
@@ -208,12 +248,12 @@
       </div>
     </section>
 
-    <!-- ACT III: EDITORIAL FEATURE SPREADS -->
-    <section class="spreads-section band" aria-label="Featured photographic spreads">
+    <!-- ACT IV: EDITORIAL FEATURE SPREADS -->
+    <section class="spreads-section band" id="spreads-section" aria-label="Featured photographic spreads">
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker">ACT III &nbsp;//&nbsp; FEATURE MONOGRAPHS</div>
+            <div class="mono-kicker">ACT IV &nbsp;//&nbsp; FEATURE MONOGRAPHS</div>
             <h2 class="band-title">Three Dispatches from the <em>Threshold</em></h2>
           </div>
         </div>
@@ -233,16 +273,16 @@
         </article>
 
         <div class="spread-twins">
-          <article class="spread-half" data-open-doc="docs/04-survival-collapse-and-resilience.md" tabindex="0" role="button">
-            <img src="./web/assets/plate-doomsday.jpg" alt="Total solar eclipse above concrete horizon ring" loading="lazy">
+          <article class="spread-half" data-open-doc="docs/02-politics-governance-and-geopolitics.md" tabindex="0" role="button">
+            <img src="./web/assets/hero-monolith.jpg" alt="Colossal brutalist monolith in misty obsidian desert" loading="lazy">
             <div class="spread-scrim" aria-hidden="true"></div>
             <div class="spread-copy">
-              <span class="spread-tag">PLATE 02 · VOL. 03 &amp; 04</span>
-              <h3 class="spread-title">Energy Ceilings, Analog Fortresses &amp; <em>Dark Skies</em></h3>
+              <span class="spread-tag">PLATE 02 · VOL. 02 &amp; 04</span>
+              <h3 class="spread-title">Compute Sovereignty, Embargoes &amp; <em>Dark Skies</em></h3>
               <p class="spread-excerpt">
-                From PJM nuclear restarts and software monoculture outages to Zion, the Five-Pillar Continuity Framework, and knowledge survival.
+                ECMA S. 6088, $500B Stargate vs. DeepSeek, PJM nuclear restarts, and Zero One diplomacy crossed with Cyberpunk megacorps.
               </p>
-              <span class="spread-cta">Open Volume 04 &rarr;</span>
+              <span class="spread-cta">Open Volume 02 &rarr;</span>
             </div>
           </article>
 
@@ -258,53 +298,6 @@
               <span class="spread-cta">Open Volume 06 &rarr;</span>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT IV: KINETIC DOOMSDAY CLOCK & PROPHECY ORACLE -->
-    <section class="doomsday-section band" id="doomsday-section">
-      <div class="band-inner">
-        <div class="band-header">
-          <div>
-            <div class="mono-kicker">ACT IV &nbsp;//&nbsp; VOLUME 10 INSTRUMENT</div>
-            <h2 class="band-title">The Doomsday Clock &amp; <em>Prophecy Oracle</em></h2>
-          </div>
-          <p class="band-note">
-            Scrub across antiquity to deep time (<code>BD-6 → T-0 → AD-5</code>). Compare technical forecasts (<code>P1</code>),
-            canonical sci-fi oracles (<code>P2</code>), and mythic archetypes (<code>P3</code>) anchored to December 2026.
-          </p>
-        </div>
-
-        <div class="clock-layout">
-          <div class="clock-frame">
-            <span class="reg-mark rm-tl" aria-hidden="true">+</span>
-            <span class="reg-mark rm-br" aria-hidden="true">+</span>
-            <svg id="doomsday-dial" class="doomsday-dial" viewBox="0 0 420 420" role="img" aria-label="Kinetic Before and After Doomsday dial"></svg>
-            <div class="dial-readout">
-              <span class="dial-stage-id" id="dial-stage-id">BD-3</span>
-              <span class="dial-threat" id="dial-threat">THRESHOLD</span>
-            </div>
-          </div>
-
-          <div class="clock-panel">
-            <div class="era-scrubber" id="era-scrubber" role="tablist" aria-label="Doomsday timeline stages"></div>
-            <div class="era-detail" id="era-detail" role="tabpanel"></div>
-          </div>
-        </div>
-
-        <!-- Prophecy Oracle Folio -->
-        <div class="oracle-wrap">
-          <div class="oracle-head">
-            <span class="mono-kicker">ORACLE FOLIO &nbsp;//&nbsp; SELECTED PROPHECIES (VOL. 10 COMPENDIUM: 21 TOTAL)</span>
-            <div class="filter-tabs" id="oracle-filters" role="group" aria-label="Filter prophecies by register">
-              <button class="ftab active" data-reg="All" type="button">All (9)</button>
-              <button class="ftab" data-reg="P1" type="button">P1 Forecasts</button>
-              <button class="ftab" data-reg="P2" type="button">P2 Sci-Fi Oracles</button>
-              <button class="ftab" data-reg="P3" type="button">P3 Mythic</button>
-            </div>
-          </div>
-          <div class="oracle-grid" id="oracle-grid"></div>
         </div>
       </div>
     </section>
@@ -341,7 +334,7 @@
             <div class="mono-kicker">CATALOG &nbsp;//&nbsp; COMPLETE MONOGRAPH INDEX</div>
             <h2 class="band-title">Twelve Volumes in <em>Full</em></h2>
           </div>
-          <p class="band-note">Zero external build step. Portable Markdown + interactive Mermaid diagrams with SVG export and pan/zoom inspection.</p>
+          <p class="band-note">12 volumes · 77,795 words · 25 interactive Mermaid diagrams with SVG export and drag-to-pan inspection.</p>
         </div>
         <div class="archive-index" id="archive-index"></div>
       </div>
@@ -376,7 +369,7 @@
       <div class="monograph-scrim" aria-hidden="true"></div>
       <div class="monograph-banner-inner">
         <div class="monograph-kicker-row">
-          <button class="crumb-btn" id="reader-home-crumb" type="button">&larr; Cover</button>
+          <button class="crumb-btn" id="reader-home-crumb" type="button">&larr; Clock</button>
           <span class="crumb-sep">/</span>
           <span id="mono-vol-tag" class="mono-kicker">VOLUME 00</span>
           <span id="mono-vol-badge" class="status-stamp hidden"></span>

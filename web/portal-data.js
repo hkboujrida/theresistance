@@ -213,6 +213,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "BD-6",
       era: "Antiquity – 1945",
+      clockSub: "ANTIQUITY – 1945",
+      plate: "./web/assets/hero-monolith.jpg",
+      danger: false,
       title: "Mythic & Mechanical Premonitions",
       phase: "BEFORE DOOMSDAY",
       threatLevel: "DORMANT",
@@ -226,6 +229,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "BD-5",
       era: "1948 – 1999",
+      clockSub: "1948 – 1999",
+      plate: "./web/assets/hero-monolith.jpg",
+      danger: false,
       title: "Cybernetic & Cold War Warnings",
       phase: "BEFORE DOOMSDAY",
       threatLevel: "COLD WARNING",
@@ -239,6 +245,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "BD-4",
       era: "2000 – 2024",
+      clockSub: "2000 – 2024",
+      plate: "./web/assets/hero-monolith.jpg",
+      danger: false,
       title: "Ambient Mediation & Extinction Alerts",
       phase: "BEFORE DOOMSDAY",
       threatLevel: "ELEVATED",
@@ -252,6 +261,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "BD-3",
       era: "2025 – Dec 2026",
+      clockSub: "NOW · DEC 2026",
+      plate: "./web/assets/plate-breach.jpg",
+      danger: true,
       title: "The Threshold Signals",
       phase: "YOU ARE HERE · LIVE",
       threatLevel: "THRESHOLD",
@@ -266,6 +278,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "BD-2/1",
       era: "T-5y → T-1s [Projected]",
+      clockSub: "T-5Y → T-1S",
+      plate: "./web/assets/plate-doomsday.jpg",
+      danger: true,
       title: "Pre-Rupture Escalation & Trigger Horizon",
       phase: "PROJECTED COUNTDOWN",
       threatLevel: "CRITICAL",
@@ -279,6 +294,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "T-0",
       era: "Day Zero",
+      clockSub: "DAY ZERO · RUPTURE",
+      plate: "./web/assets/plate-doomsday.jpg",
+      danger: true,
       title: "Six Rupture Archetypes (or Bypass)",
       phase: "THE RUPTURE HORIZON",
       threatLevel: "ZERO HOUR",
@@ -292,6 +310,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "AD-1–3",
       era: "T+0 → T+50 Years",
+      clockSub: "T+0 → T+50Y",
+      plate: "./web/assets/plate-doomsday.jpg",
+      danger: false,
       title: "Shock, Iron Winter & Equilibriums",
       phase: "AFTER DOOMSDAY",
       threatLevel: "POST-RUPTURE",
@@ -305,6 +326,9 @@ window.__PORTAL_DATA__ = {
     {
       id: "AD-4–5",
       era: "T+50 → T+1,000+ Years",
+      clockSub: "T+50 → 1,000Y+",
+      plate: "./web/assets/plate-doomsday.jpg",
+      danger: false,
       title: "Mythogenesis & Deep-Time Divergence",
       phase: "DEEP TIME",
       threatLevel: "MYTHIC CYCLE",

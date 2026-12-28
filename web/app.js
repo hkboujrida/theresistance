@@ -64,11 +64,26 @@
   const domainDossier = document.getElementById("domain-dossier");
   const tierStrip = document.getElementById("tier-strip");
   const tierPanel = document.getElementById("tier-panel");
+  const heroSection = document.getElementById("cover-section");
+  const heroPlateA = document.getElementById("hero-plate-a");
+  const heroPlateB = document.getElementById("hero-plate-b");
+  const liveChronometer = document.getElementById("live-chronometer");
+  const heroEraPhase = document.getElementById("hero-era-phase");
+  const heroEraSpan = document.getElementById("hero-era-span");
+  const heroEraRegs = document.getElementById("hero-era-regs");
+  const heroEraTitle = document.getElementById("hero-era-title");
+  const heroEraSummary = document.getElementById("hero-era-summary");
+  const heroEraProphecy = document.getElementById("hero-era-prophecy");
+  const heroOpenActive = document.getElementById("hero-open-active");
+  const heroOpenLabel = document.getElementById("hero-open-label");
+  const playSweepBtn = document.getElementById("play-sweep-btn");
+  const sweepIcon = document.getElementById("sweep-icon");
+  const sweepLabel = document.getElementById("sweep-label");
+  const dialSub = document.getElementById("dial-sub");
   const doomsdayDial = document.getElementById("doomsday-dial");
   const dialStageId = document.getElementById("dial-stage-id");
   const dialThreat = document.getElementById("dial-threat");
   const eraScrubber = document.getElementById("era-scrubber");
-  const eraDetail = document.getElementById("era-detail");
   const oracleFilters = document.getElementById("oracle-filters");
   const oracleGrid = document.getElementById("oracle-grid");
   const realityFilters = document.getElementById("reality-filters");
@@ -417,86 +432,221 @@
     renderPanel(activeIdx);
   }
 
+  // Live chronometer & sweep state
+  let sweepTimer = null;
+  let clockInterval = null;
+  let activePlateSlot = "a";
+  let currentHeroPlateSrc = "./web/assets/plate-breach.jpg";
+
+  function updateLiveChronometer() {
+    if (!liveChronometer) return;
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${now.getUTCFullYear()}.${pad(now.getUTCMonth() + 1)}.${pad(now.getUTCDate())} · ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())} UTC`;
+    liveChronometer.textContent = `LIVE CHRONOMETER · ${stamp}`;
+  }
+
+  function swapHeroPlate(src) {
+    if (!src || src === currentHeroPlateSrc) return;
+    currentHeroPlateSrc = src;
+    const incoming = activePlateSlot === "a" ? heroPlateB : heroPlateA;
+    const outgoing = activePlateSlot === "a" ? heroPlateA : heroPlateB;
+    incoming.src = src;
+    incoming.classList.add("active");
+    outgoing.classList.remove("active");
+    activePlateSlot = activePlateSlot === "a" ? "b" : "a";
+  }
+
   // =========================================================================
-  // ACT IV: KINETIC DOOMSDAY DIAL & ORACLE FOLIO
+  // ACT I: MONUMENTAL 540x540 HOROLOGY DOOMSDAY CLOCK
   // =========================================================================
   function buildDoomsdayDial() {
     const nodes = DATA.DOOMSDAY_NODES || [];
     if (!nodes.length) return;
 
-    const cx = 210;
-    const cy = 210;
-    const rOuter = 178;
-    const rTickIn = 160;
+    const cx = 270;
+    const cy = 270;
+    const rOuter = 232;
+    const rTickIn = 212;
+    const rAzimuth = 252;
 
     doomsdayDial.innerHTML = "";
-    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter, fill: "none", stroke: "var(--line-strong)", "stroke-width": "1" }));
-    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter - 26, fill: "none", stroke: "var(--line)", "stroke-width": "1", "stroke-dasharray": "2 4" }));
-    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: 92, fill: "none", stroke: "var(--line)", "stroke-width": "1" }));
 
-    // Fine bezel degree ticks
-    for (let deg = -135; deg <= 135; deg += 5) {
+    // Glow filter
+    const defs = svgEl("defs");
+    const glow = svgEl("filter", { id: "vermilion-glow", x: "-30%", y: "-30%", width: "160%", height: "160%" });
+    glow.appendChild(svgEl("feGaussianBlur", { stdDeviation: "4.5", result: "blur" }));
+    const merge = svgEl("feMerge");
+    merge.appendChild(svgEl("feMergeNode", { in: "blur" }));
+    merge.appendChild(svgEl("feMergeNode", { in: "SourceGraphic" }));
+    glow.appendChild(merge);
+    defs.appendChild(glow);
+    doomsdayDial.appendChild(defs);
+
+    // Slowly counter-rotating outer azimuth ring
+    const orbit = svgEl("g", { class: "azimuth-orbit" });
+    orbit.appendChild(svgEl("circle", { cx, cy, r: rAzimuth, fill: "none", stroke: "var(--line)", "stroke-width": "1", "stroke-dasharray": "2 8" }));
+    for (let deg = 0; deg < 360; deg += 45) {
       const rad = ((deg - 90) * Math.PI) / 180;
-      const major = deg % 30 === 0;
-      const r1 = major ? rTickIn - 8 : rTickIn;
-      const r2 = rOuter - 2;
+      const t = svgEl("text", {
+        x: cx + (rAzimuth + 12) * Math.cos(rad),
+        y: cy + (rAzimuth + 12) * Math.sin(rad) + 3,
+        "text-anchor": "middle",
+        fill: "var(--ink-dim)",
+        "font-family": "var(--font-mono)",
+        "font-size": "7.5",
+        opacity: "0.7",
+      });
+      t.textContent = `${String(deg).padStart(3, "0")}°`;
+      orbit.appendChild(t);
+    }
+    doomsdayDial.appendChild(orbit);
+
+    // Main architectural dial rings
+    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter, fill: "rgba(9,9,11,0.34)", stroke: "var(--line-strong)", "stroke-width": "1.2" }));
+    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter - 28, fill: "none", stroke: "var(--line)", "stroke-width": "1", "stroke-dasharray": "2 5" }));
+    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: 108, fill: "rgba(9,9,11,0.52)", stroke: "var(--line-strong)", "stroke-width": "1" }));
+    doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: 96, fill: "none", stroke: "var(--line)", "stroke-width": "0.8", "stroke-dasharray": "1 4" }));
+
+    // Vernier precision ticks every 2.5 deg across the active arc (-135 to +140)
+    for (let deg = -135; deg <= 140; deg += 2.5) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      const isMajor = deg % 30 === 0;
+      const isMid = deg % 10 === 0;
+      const r1 = isMajor ? rTickIn - 10 : isMid ? rTickIn - 4 : rTickIn + 6;
+      const r2 = rOuter - 3;
+      const isZero = Math.abs(deg - 90) < 0.1;
       doomsdayDial.appendChild(svgEl("line", {
         x1: cx + r1 * Math.cos(rad), y1: cy + r1 * Math.sin(rad),
         x2: cx + r2 * Math.cos(rad), y2: cy + r2 * Math.sin(rad),
-        stroke: deg === 90 ? "var(--signal)" : major ? "var(--ink-muted)" : "var(--line-strong)",
-        "stroke-width": deg === 90 ? "2.4" : major ? "1.5" : "1",
+        stroke: isZero ? "var(--signal)" : deg >= 25 && deg <= 92 ? "rgba(255,77,46,0.68)" : isMajor ? "var(--ink-muted)" : "var(--line-strong)",
+        "stroke-width": isZero ? "2.8" : isMajor ? "1.6" : "0.8",
       }));
     }
 
-    // Highlight arc for T-0 danger zone
-    const dangerStart = ((20 - 90) * Math.PI) / 180;
-    const dangerEnd = ((94 - 90) * Math.PI) / 180;
-    const dr = rOuter + 7;
+    // Glowing Signal-Vermilion Danger Arc (BD-3 → T-0)
+    const dStart = ((26 - 90) * Math.PI) / 180;
+    const dEnd = ((90 - 90) * Math.PI) / 180;
+    const dr = rOuter + 6;
     doomsdayDial.appendChild(svgEl("path", {
-      d: `M ${(cx + dr * Math.cos(dangerStart)).toFixed(1)} ${(cy + dr * Math.sin(dangerStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dangerEnd)).toFixed(1)} ${(cy + dr * Math.sin(dangerEnd)).toFixed(1)}`,
-      fill: "none", stroke: "var(--signal)", "stroke-width": "3", opacity: "0.75",
+      d: `M ${(cx + dr * Math.cos(dStart)).toFixed(1)} ${(cy + dr * Math.sin(dStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dEnd)).toFixed(1)} ${(cy + dr * Math.sin(dEnd)).toFixed(1)}`,
+      fill: "none",
+      stroke: "var(--signal)",
+      "stroke-width": "3.5",
+      filter: "url(#vermilion-glow)",
     }));
 
-    // Node labels around dial
-    nodes.forEach((n) => {
+    // Subtle Archival Gold pre-warning arc (BD-6 → BD-3)
+    const pStart = ((-124 - 90) * Math.PI) / 180;
+    doomsdayDial.appendChild(svgEl("path", {
+      d: `M ${(cx + dr * Math.cos(pStart)).toFixed(1)} ${(cy + dr * Math.sin(pStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dStart)).toFixed(1)} ${(cy + dr * Math.sin(dStart)).toFixed(1)}`,
+      fill: "none",
+      stroke: "var(--gold)",
+      "stroke-width": "1.6",
+      opacity: "0.55",
+    }));
+
+    // Directly clickable Era Nodes on the clock rim
+    const nodeGroups = [];
+    nodes.forEach((n, idx) => {
       const rad = ((n.dialAngle - 90) * Math.PI) / 180;
-      const lr = 132;
-      const tx = cx + lr * Math.cos(rad);
-      const ty = cy + lr * Math.sin(rad) + 3;
-      const t = svgEl("text", {
-        x: tx, y: ty, "text-anchor": "middle",
-        fill: n.id === "T-0" || n.isCurrent ? "var(--signal)" : "var(--ink-dim)",
-        "font-family": "var(--font-mono)", "font-size": "9.2", "font-weight": n.isCurrent || n.id === "T-0" ? "600" : "400",
+      const nr = rOuter - 48;
+      const lr = rOuter - 76;
+      const nx = cx + nr * Math.cos(rad);
+      const ny = cy + nr * Math.sin(rad);
+      const lx = cx + lr * Math.cos(rad);
+      const ly = cy + lr * Math.sin(rad) + 3.5;
+
+      const g = svgEl("g", {
+        class: `dial-node-g${n.isCurrent ? " is-now" : ""}${n.id === "T-0" ? " is-zero" : ""}`,
+        tabindex: "0",
+        role: "button",
+        "aria-label": `${n.id}: ${n.title}`,
       });
-      t.textContent = n.id;
-      doomsdayDial.appendChild(t);
+      g.appendChild(svgEl("circle", { cx: nx, cy: ny, r: 10, class: "dial-node-ring" }));
+      g.appendChild(svgEl("circle", { cx: nx, cy: ny, r: 5, class: "dial-node-dot" }));
+      const txt = svgEl("text", { x: lx, y: ly, "text-anchor": "middle", class: "dial-node-lbl" });
+      txt.textContent = n.id;
+      g.appendChild(txt);
+      g.addEventListener("click", () => { stopSweep(); selectEra(idx); });
+      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); stopSweep(); selectEra(idx); } });
+      doomsdayDial.appendChild(g);
+      nodeGroups.push(g);
     });
 
-    // Rotating Needle Group
+    // Monumental Tapered Counterweighted Chronometer Needle
     const needle = svgEl("g", { class: "dial-needle", id: "dial-needle" });
-    needle.appendChild(svgEl("line", { x1: cx, y1: cy + 28, x2: cx, y2: cy - rOuter + 14, stroke: "var(--signal)", "stroke-width": "2.4" }));
-    needle.appendChild(svgEl("circle", { cx, cy: cy - rOuter + 14, r: 4, fill: "var(--signal)" }));
-    needle.appendChild(svgEl("circle", { cx, cy, r: 7, fill: "var(--ink)", stroke: "var(--bg-elev)", "stroke-width": "2.5" }));
+    needle.appendChild(svgEl("polygon", {
+      points: `${cx - 2.6},${cy - 102} ${cx},${cy - rOuter + 10} ${cx + 2.6},${cy - 102}`,
+      fill: "var(--signal)",
+      filter: "url(#vermilion-glow)",
+    }));
+    needle.appendChild(svgEl("polygon", {
+      points: `${cx - 3.5},${cy + 102} ${cx},${cy + 132} ${cx + 3.5},${cy + 102}`,
+      fill: "var(--ink-muted)",
+      opacity: "0.7",
+    }));
+    needle.appendChild(svgEl("circle", { cx, cy: cy - rOuter + 10, r: 4.2, fill: "#FFFFFF", stroke: "var(--signal)", "stroke-width": "2" }));
     doomsdayDial.appendChild(needle);
 
-    let activeIdx = Math.max(0, nodes.findIndex((n) => n.isCurrent));
+    const homeIdx = Math.max(0, nodes.findIndex((n) => n.isCurrent));
+    let activeIdx = homeIdx;
 
-    function selectEra(idx) {
+    function stopSweep() {
+      if (sweepTimer !== null) {
+        clearTimeout(sweepTimer);
+        sweepTimer = null;
+      }
+      playSweepBtn.classList.remove("playing");
+      sweepIcon.innerHTML = "&#9654;";
+      sweepLabel.textContent = "Play Sweep";
+    }
+
+    function scheduleNextSweep() {
+      const delay = nodes[activeIdx].isCurrent ? 3400 : nodes[activeIdx].id === "T-0" ? 3100 : 2100;
+      sweepTimer = setTimeout(() => {
+        if (activeMode !== "home") { stopSweep(); return; }
+        const next = (activeIdx + 1) % nodes.length;
+        selectEra(next);
+        scheduleNextSweep();
+      }, delay);
+    }
+
+    function toggleSweep() {
+      if (sweepTimer !== null) {
+        stopSweep();
+      } else {
+        playSweepBtn.classList.add("playing");
+        sweepIcon.innerHTML = "&#9632;";
+        sweepLabel.textContent = "Stop Sweep";
+        selectEra((activeIdx + 1) % nodes.length);
+        scheduleNextSweep();
+      }
+    }
+
+    function selectEra(idx, opts = {}) {
       activeIdx = idx;
       const n = nodes[idx];
-      needle.style.transform = `rotate(${n.dialAngle}deg)`;
+      if (!opts.skipNeedle) {
+        needle.style.transform = `rotate(${n.dialAngle}deg)`;
+      }
       dialStageId.textContent = n.id;
       dialThreat.textContent = n.threatLevel;
-      eraScrubber.querySelectorAll(".era-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      dialSub.textContent = n.clockSub || n.era;
+      heroSection.classList.toggle("is-danger", Boolean(n.danger));
+      swapHeroPlate(n.plate);
 
-      const regs = n.registers.map((r) => `<span class="stamp ${STAMP_MAP[r] || "stamp-ac"}">${esc(r)}</span>`).join(" ");
-      eraDetail.innerHTML =
-        `<div class="ed-top"><span class="ed-phase">${esc(n.phase)} &nbsp;//&nbsp; ${esc(n.era)}</span><div>${regs}</div></div>` +
-        `<h3 class="ed-title">${esc(n.id)} — ${esc(n.title)}</h3>` +
-        `<p class="ed-summary">${esc(n.summary)}</p>` +
-        `<div class="ed-prophecy">${esc(n.prophecy)}</div>` +
-        `<button type="button" class="mono-btn primary" data-open-doc="${esc(n.doc)}">${esc(n.docLabel)} ↗</button>`;
-      eraDetail.querySelector("[data-open-doc]").addEventListener("click", (ev) => navigateToDoc(ev.currentTarget.dataset.openDoc));
+      heroEraPhase.textContent = n.phase;
+      heroEraSpan.textContent = n.era;
+      heroEraRegs.innerHTML = n.registers.map((r) => `<span class="stamp ${STAMP_MAP[r] || "stamp-ac"}">${esc(r)}</span>`).join(" ");
+      heroEraTitle.textContent = n.title;
+      heroEraSummary.textContent = n.summary;
+      heroEraProphecy.textContent = n.prophecy;
+      heroOpenActive.dataset.openDoc = n.doc;
+      heroOpenLabel.textContent = n.docLabel;
+
+      nodeGroups.forEach((g, i) => g.classList.toggle("active", i === idx));
+      eraScrubber.querySelectorAll(".era-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
     }
 
     eraScrubber.innerHTML = "";
@@ -505,10 +655,30 @@
       btn.type = "button";
       btn.className = `era-btn${n.isCurrent ? " is-now" : ""}`;
       btn.innerHTML = `<span class="era-id">${esc(n.id)}</span><span class="era-span">${esc(n.isCurrent ? "NOW · DEC 2026" : n.era)}</span>`;
-      btn.addEventListener("click", () => selectEra(idx));
+      btn.addEventListener("click", () => { stopSweep(); selectEra(idx); });
       eraScrubber.appendChild(btn);
     });
-    selectEra(activeIdx);
+
+    playSweepBtn.addEventListener("click", toggleSweep);
+
+    // Dramatic opening sweep from BD-6 (-124 deg) locking onto BD-3 (+26 deg)
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      selectEra(homeIdx);
+    } else {
+      needle.style.transition = "none";
+      needle.style.transform = `rotate(${nodes[0].dialAngle}deg)`;
+      selectEra(homeIdx, { skipNeedle: true });
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          needle.style.transition = "transform 1.65s cubic-bezier(0.16, 1, 0.3, 1)";
+          needle.style.transform = `rotate(${nodes[homeIdx].dialAngle}deg)`;
+        }, 160);
+      });
+    }
+
+    updateLiveChronometer();
+    if (!clockInterval) clockInterval = setInterval(updateLiveChronometer, 1000);
   }
 
   function buildOracleFolio() {
@@ -937,7 +1107,7 @@
     readerView.classList.add("hidden");
     readerView.classList.remove("zen");
     toggleZenBtn.classList.remove("active");
-    siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === "cover"));
+    siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === "clock"));
     document.title = "The Resistance — A Field Atlas of Humanity & AI";
     syncDrawerActive();
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1073,7 +1243,7 @@
   document.querySelectorAll("[data-jump]").forEach((el) => {
     el.addEventListener("click", () => {
       const target = el.dataset.jump;
-      const map = { cover: "cover-section", atlas: "atlas-section", doomsday: "doomsday-section", reality: "reality-section", archive: "archive-section" };
+      const map = { clock: "cover-section", oracle: "oracle-section", atlas: "atlas-section", reality: "reality-section", archive: "archive-section" };
       navigateToHome(map[target] || "cover-section");
       siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === target));
     });
