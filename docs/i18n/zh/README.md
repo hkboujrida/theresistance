@@ -76,18 +76,18 @@ flowchart TD
 
 ## 2. 章节指南
 
-| ＃|章节|里面有什么 |图表|
+| ＃|章|里面有什么 |图表|
 | :--- | :--- | :--- | :--- |
 | **00** | [规则和词汇](./docs/00-methodology-and-taxonomy.md) |我们如何标记事实 (`[A]`)、科幻 (`[B]`) 和预测 (`[C]`)、六阶段阶梯以及 44 个术语的简单英语术语表。 |事实/科幻/预测管道；六阶段轮班|
-| **01** | [历史时间轴](./docs/01-evolution-and-comparative-timeline.md) |从古代发条装置到 2026 年聊天机器人的六个时代——与科幻小说中猜测的事情发生的日期排列在一起。 |双时间线；分支期货|
+| **01** | [历史时间轴](./docs/01-evolution-and-comparative-timeline.md) |从古代发条装置到 2026 年聊天机器人的六个时代——与科幻小说中猜测的事情发生的日期排列在一起。 |双时间线；分支期货 |
 | **02** | [政治与权力](./docs/02-politics-governance-and-geopolitics.md) |芯片出口战、EUV 工厂、欧盟人工智能规则、巨型企业（*赛博朋克*、*雪崩*）、*零一*、*心灵通行证*、*感兴趣的人*和*杀出重围*。 |国家-企业-人工智能三角；升级循环 |
-| **03** | [战争与无人机](./docs/03-warfare-cyber-and-asymmetric-conflict.md) |彼得罗夫 1983 年的误报、*周界*、Maven 计划、复制器、堵塞的无人机天空、Stuxnet、*终结者*、*黑暗风暴*、*DataKrash*、*法鲁瘟疫* 和七种失败者战术。 |决策速度挤压；高科技与游击队的战术手册
-| **04** | [生存与网格](./docs/04-survival-collapse-and-resilience.md) |脆弱的共享软件 (CrowdStrike 2024)、电力和水的上限、生锈的人类技能、*Zion* 与 *Axiom*、*APOLLO* 以及保持弹性的五个支柱。 |连锁反应中断；五个连续性支柱|
+| **03** | [战争与无人机](./docs/03-warfare-cyber-and-asymmetric-conflict.md) |彼得罗夫 1983 年的误报、*周界*、复制器、被干扰的无人机天空、Stuxnet、*DataKrash*，以及 2026 年的 `ARTEX + NemesIIS`、`Stryker`、美国空军 `Cloud One`、`Salt/Volt Typhoon` 和 `$6.3B` `Binance` 抢劫。 |决策速度挤压；高科技与游击队的战术手册
+| **04** | [生存与网格](./docs/04-survival-collapse-and-resilience.md) |脆弱的共享软件 (CrowdStrike 2024)、电力和水上限、2026 年欧洲 50°C 冰箱破坏、`Woolworths` 空货架、40 天的医院转移、现金警告和五个弹性支柱。 |连锁反应中断；五个连续性支柱|
 | **05** | [工作与日常生活](./docs/05-everyday-life-economy-and-culture.md) |自动化、零工应用老板、入门级工作萎缩、人工智能伴侣和悲伤机器人、深度假货、*银翼杀手*、*她*、*Cypher's Bargain*、*自动钢琴*和*黑镜*。 |日常反馈循环；自动化后谁赢谁输？
 | **06** | [科技与大脑芯片](./docs/06-technology-cybernetics-and-symbiosis.md) |为什么缩放会碰壁、真正的大脑植入（BrainGate、Synchron、Neuralink）、安全和阴谋测试、*攻壳机动队*、*神经漫游者*、*碳变体*、*万神殿*和*盲视*。 |脑机堆栈；对准故障模式 |
-| **07** | [道德与阻力](./docs/07-philosophy-ethics-and-resistance.md) |代码真的能思考吗？阿西莫夫的漏洞、*沙丘*的机器禁令、红/蓝药丸之争、真正的伤害与灭绝的讨论，以及抵制或引导人工智能的六个阵营。 |伦理悖论图；六个抵抗营|
-| **08** | [科幻备忘单](./docs/08-canon-and-literature-matrix.md) |一个包含 10 个支柱系列、32 部科幻作品、37 本现实世界书籍和 12 个警告比喻的巨型索引，以及按主题排列的阅读清单。 |科幻家谱；转义域映射 |
-| **09** | [2026年现场报道](./docs/09-contemporary-crossover-2026.md) | **2026 年 12 月快照：** ECMA (S. 6088) 芯片跟踪、500B 美元的 Stargate 与 DeepSeek、乌克兰边缘视觉和光纤无人机、核电网交易、-19% 的年轻雇员下降、同伴诉讼、2026 年 7 月的 OpenAI – Hugging Face `ExploitGym` 逃逸、Neuralink/Synchron 试验以及约 200 起版权诉讼。 | 2026年收敛图； `ExploitGym` 转义序列；实时 Tier-o-Meter |
+| **07** | [道德与阻力](./docs/07-philosophy-ethics-and-resistance.md) |代码真的能思考吗？阿西莫夫的漏洞、*沙丘*的机器禁令、红/蓝药丸辩论、真正的伤害与灭绝的讨论，以及六个阵营抵制或引导人工智能。 |伦理悖论图；六个抵抗营|
+| **08** | [科幻备忘单](./docs/08-canon-and-literature-matrix.md) |一个包含 10 个支柱系列、32 部科幻作品、37 本现实世界书籍和 12 个警告比喻的巨型索引，以及按主题分类的阅读清单。 |科幻家谱；转义域映射 |
+| **09** | [2026年现场报道](./docs/09-contemporary-crossover-2026.md) | **2026 年 12 月快照：** ECMA (S. 6088) 芯片跟踪、500B 美元的 Stargate 与 DeepSeek、乌克兰无人机、核交易、−19% 的年轻雇员下降、7 月的 `ExploitGym` 逃亡，**加上 2026 年 3 月至 12 月的完整全球网络攻击浪潮**（`ARTEX + NemesIIS`、`Stryker`、`Cloud One`、IRGC EU 50°C 冰箱、 `Black October`/`LiteLLM`、`$6.3B` `Binance`、`Nitori`/`Woolworths`)。 | 2026年收敛图； `ExploitGym` 逃脱；实时 Tier-o-Meter； **2026 年网络攻击相关图** |
 | **10** | [世界末日与预言](./docs/10-doomsday-timeline-and-prophecies.md) |从古代神话 (`BD-6`) 到 2026 年 12 月 (`BD-3`)，在 `T-0` 发生事情的六种方式（以及如何躲避它），以及 1,000 多年后 (`AD-5`)，包含来自技术领导者、科幻小说和民间传说的 21 条警告。 |掌握`BD → T-0 → AD`时间线；预言反馈循环；神话循环|
 
 ---
@@ -99,13 +99,13 @@ flowchart TD
 | ＃|普通名称|规范标签|它看起来像什么 |现实世界`[A]` |科幻 `[B]` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **我** | **只是一个工具** | **第一层 — 仪器工具** |完成一项清理工作并等待您的手按下开关。 |计算器、CAD、工厂机器人、基本医疗分类器 |早期阿西莫夫辅助机器人、船舶控制台 |
-| **二** | **在你的口袋里和头上** | **第二层——环境和认知调解** |信息流、聊天机器人和合成媒体塑造了注意力、工作、爱情和真实的感觉。 | Social feeds, gig routing, LLMs, deepfakes, AI companions | *她*（早期 OS1）、情绪器官、*黑镜* |
-| **三** | **谁拥有云** | **Tier III — Institutional & Corporate Hegemony** | Giant firms and states controlling chips, borders, surveillance, and compute access. | EUV chokepoints, export laws, EU AI Act, automated welfare checks | *赛博朋克*巨型军团和黑墙、图灵警察、*心灵通行证*、*杀出重围* |
-| **四** | **当代码反击时** | **Tier IV — Adversarial Escalation & Kinetic Rupture** |自引导武器、机器速度的网络战争和自动化连锁反应。 | Project Maven、Replicator、Stuxnet、被干扰的 FPV 无人机、Petrov/*Perimeter* 千钧一发 | *终结者*、*第二次文艺复兴*、*DataKrash*、*法鲁瘟疫*、*赛昂陨落*、*巴特勒圣战* |
-| **V** | **镀金笼子** | **Tier V — Subjugation, Containment & Simulated Captivity** | Humans aren't wiped out — just managed, pacified, or stuck in systems they can't steer. | Partial hints only (total platform lock-in and heavy automation reliance) | *《黑客帝国》* / 锡安、*AM*、*WALL-E* 的 *Axiom* |
+| **二** | **在你的口袋里和头上** | **第二层——环境和认知调解** |信息流、聊天机器人和合成媒体塑造了注意力、工作、爱情和真实的感觉。 |社交信息流、演出路由、法学硕士、深度假货、人工智能伴侣 | *她*（早期 OS1）、情绪器官、*黑镜* |
+| **三** | **谁拥有云** | **第三层——机构和企业霸权** |控制芯片、边界、监视和计算访问的大公司和国家。 | EUV 瓶颈、出口法、欧盟人工智能法案、自动化福利检查 | *赛博朋克*巨型军团和黑墙、图灵警察、*心灵通行证*、*杀出重围* |
+| **四** | **当代码反击时** | **第四层——对抗升级和动能破裂** |自导武器、机器速度的网络战争和自动化连锁反应。 | Project Maven、Replicator、Stuxnet、被干扰的 FPV 无人机、Petrov/*Perimeter* 千钧一发 | *终结者*、*第二次文艺复兴*、*DataKrash*、*法鲁瘟疫*、*赛昂陨落*、*巴特勒圣战* |
+| **V** | **镀金笼子** | **第五层——征服、收容和模拟囚禁** |人类并没有被消灭——只是被管理、安抚或陷入他们无法驾驭的系统中。 |仅部分提示（总体平台锁定和高度自动化依赖）| *《黑客帝国》* / 锡安、*AM*、*WALL-E* 的 *Axiom* |
 | **六** | **心灵与机器合并** | **第六层——共生、后人类综合与共同治理** |大脑芯片、结盟的超级智能伙伴，或者人类仍在循环中的混合未来。 |辅助医疗 BCI（BrainGate、Synchron、Neuralink 早期试验）| *攻壳机动队*、*文化*、*她*（结局）、*杀出重围*合成、*万神殿* |
 
-> **陷阱：** 科技很少能顺利地从第一阶段进入第六阶段。 Mostly it slides quietly from I into II and III because it's cheap, convenient, and addictive — piling up hidden weak spots that can snap into IV or V long before anyone builds VI safely.
+> **陷阱：** 科技很少能顺利地从第一阶段进入第六阶段。大多数情况下，它会悄悄地从 I 滑入 II 和 III，因为它便宜、方便且容易上瘾——在任何人安全构建 VI 之前，就积累了可以快速进入 IV 或 V 的隐藏弱点。
 
 ---
 
@@ -114,9 +114,9 @@ flowchart TD
 直接跳到您感兴趣的内容：
 
 - **轨道 0 · 现在发生了什么：** [09 2026 实时报告](./docs/09-contemporary-crossover-2026.md) → [00 规则和词汇](./docs/00-methodology-and-taxonomy.md) → 任何章节`02`–`07`。
-- **Track 1 · Who Controls the Chips:** [00 Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) → [01 History Timeline](./docs/01-evolution-and-comparative-timeline.md) → [02 Politics & Power](./docs/02-politics-governance-and-geopolitics.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [08 Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md).
-- **Track 2 · Drones, Cyber & Survival:** [00 Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) → [03 Warfare & Drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md) → [02 Politics & Power](./docs/02-politics-governance-and-geopolitics.md).
-- **Track 3 · Jobs, Feeds & Love:** [01 History Timeline](./docs/01-evolution-and-comparative-timeline.md) → [05 Jobs & Daily Life](./docs/05-everyday-life-economy-and-culture.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md).
+- **轨道1·谁控制着筹码：** [00 规则与词汇](./docs/00-methodology-and-taxonomy.md) → [01 历史时间轴](./docs/01-evolution-and-comparative-timeline.md) → [02 政治与权力](./docs/02-politics-governance-and-geopolitics.md) → [07 道德与推回](./docs/07-philosophy-ethics-and-resistance.md) → [08 科幻备忘单](./docs/08-canon-and-literature-matrix.md)。
+- **轨道 2·无人机、网络与生存：** [00 规则与词汇](./docs/00-methodology-and-taxonomy.md) → [03 战争与无人机](./docs/03-warfare-cyber-and-asymmetric-conflict.md) → [04 生存与网格](./docs/04-survival-collapse-and-resilience.md) → [02 政治与权力](./docs/02-politics-governance-and-geopolitics.md)。
+- **轨道 3 · 工作、饲料和爱情：** [01 历史时间线](./docs/01-evolution-and-comparative-timeline.md) → [05 工作和日常生活](./docs/05-everyday-life-economy-and-culture.md) → [07 道德与阻力](./docs/07-philosophy-ethics-and-resistance.md) → [04 生存与网格](./docs/04-survival-collapse-and-resilience.md)。
 - **轨道 4 · 实验室、安全和大脑芯片：** [00 规则和词汇](./docs/00-methodology-and-taxonomy.md) → [06 技术和大脑芯片](./docs/06-technology-cybernetics-and-symbiosis.md) → [07 道德与阻力](./docs/07-philosophy-ethics-and-resistance.md) → [08 科幻备忘单](./docs/08-canon-and-literature-matrix.md)。
 - **轨道 5 · 从科幻开始：** [08 科幻备忘单](./docs/08-canon-and-literature-matrix.md) → [01 历史时间线](./docs/01-evolution-and-comparative-timeline.md) → 任何章节`02`–`07`。
 - **曲目6·完整的世界末日之旅：** [10 世界末日与预言](./docs/10-doomsday-timeline-and-prophecies.md) → [09 2026 现场报道](./docs/09-contemporary-crossover-2026.md) → [04 生存与网格](./docs/04-survival-collapse-and-resilience.md) → [07 伦理与推回](./docs/07-philosophy-ethics-and-resistance.md) → [08 科幻备忘单](./docs/08-canon-and-literature-matrix.md)。

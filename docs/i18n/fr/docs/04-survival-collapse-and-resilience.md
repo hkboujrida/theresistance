@@ -46,12 +46,17 @@ L'intégration a réduit les coûts d'exploitation tout en reliant les services 
 Trois points d’étranglement structurels amplifient ces défaillances des points finaux :
 
 - **Dépendance de synchronisation PNT/GPS :** Les stations de base cellulaires, les centres d'échange, l'agriculture de précision et les synchrophaseurs de réseau dépendent de la synchronisation des satellites en nanosecondes.
-  Le brouillage, l'usurpation d'identité ou une grave tempête géomagnétique analogue à l'**événement de Carrington de 1859** dégradent simultanément la synchronisation entre les réseaux financiers, de télécommunications et électriques.
+  Le brouillage, l'usurpation d'identité ou une violente tempête géomagnétique analogue à l'**événement de Carrington de 1859** dégradent simultanément la synchronisation entre les secteurs financier, télécom et électrique.
 - **Logistique juste à temps et agriculture automatisée :** Les stocks alimentaires urbains s'étendent sur plusieurs jours plutôt que plusieurs mois, maintenus en mouvement par le fret diesel, les chaînes du froid et les engrais à base d'ammoniac Haber-Bosch.
   Les moissonneuses-batteuses de précision, les laiteries automatisées et les serres climatisées associent les calories à un micrologiciel propriétaire et à des API cloud.
 - **Concentration de semi-conducteurs :** La fabrication de puces de pointe est dangereusement centralisée.
   TSMC fabrique environ **90 %** des nœuds logiques les plus avancés au monde, tandis que la lithographie EUV s'appuie sur des outils monofournisseurs (ASML).
   Les tremblements de terre régionaux, les blocus ou les arrêts de fabrication gèlent les pièces de rechange pour les infrastructures civiles et les clusters d'IA pendant des années.
+
+**Tests de stress cyber-physiques et de chaîne d'approvisionnement 2026 `[A]` :** De mars à décembre 2026, ceux qui associent les risques sont passés des exercices sur table aux infrastructures quotidiennes en matière d'alimentation, de santé et de trésorerie (corrélation complète dans [Vol. 09](./09-contemporary-crossover-2026.md)) :
+- **Sabotage européen de la chaîne du froid (octobre-novembre 2026) :** Des attaquants liés à l'État (**CGRI `Shahid Kaveh`**, officiellement attribués par la France le 9 novembre) ont détourné des contrôleurs de réfrigération **Danfoss** et **Dixell/Copeland** exposés sur Internet dans jusqu'à **700 supermarchés** et chaînes français** dans **9+ pays européens**, augmentant les congélateurs à **50°C (122°F)**, gâchant des tonnes de nourriture, déclenchant des incendies électriques localisés et sondant les banques de sang françaises (**EFS**, déjoué) sans aucune demande de rançon.
+- ** Pannes du plan de contrôle et de la vente au détail : ** **`Handala`** lié à l'Iran a piraté Microsoft Intune pour effacer en usine **`Stryker`** les points de terminaison dans **79 pays** (11 mars) ; Le **`Woolworths Group`** d'Australie a subi une double attaque (~ 14 millions d'enregistrements) mettant hors ligne l'épicerie en ligne et la distribution automatisée avant Noël ; et le **`Nitori Holdings`** du Japon a exposé jusqu'à **37,62 millions** de records personnels (9 novembre).
+- **Détournements de soins de santé et avertissements concernant les espèces analogiques :** Les systèmes de santé américains ont subi des pannes cliniques de plusieurs semaines (**AnMed** ~ 7 semaines ; **Monadnock Community Hospital** 40 jours de détournement d'ambulance). Reflétant directement le **Cadre de continuité humaine à cinq piliers** de ce volume, le quatrième trimestre 2026 a incité les **Banques centrales européennes** à conseiller aux citoyens de conserver de l'**argent physique** à portée de main, tandis que le **Plan national d'action cybernétique du Royaume-Uni** a décidé d'interdire les paiements par ransomware dans le secteur public et les infrastructures critiques.
 
 ### 2.2 Goulots d'étranglement liés à l'énergie de calcul, à l'eau et au réseau
 
@@ -60,7 +65,7 @@ Trois points d’étranglement structurels amplifient ces défaillances des poin
 - **Surtension électrique :** Selon le rapport *Electricity 2024* de l'AIE, la demande mondiale en matière de centres de données, d'IA et de crypto-monnaie a atteint environ **460 TWh en 2022**.
   Pour 2026, l'AIE prévoit **620 à 1 050 TWh** dans tous les cas de sensibilité, avec un scénario de base dépassant **1 000 TWh**, ce qui est comparable à l'ajout de la demande du réseau national du Japon.
 - **Pression de l'eau de refroidissement :** Le *2024 U.S. Data Center Energy Usage Report* du Lawrence Berkeley National Laboratory révèle que les centres de données américains ont consommé **66 milliards de litres (~17,4 milliards de gallons)** d'eau de refroidissement directe sur site en 2023, soit environ le triple des niveaux de 2014.
-  L'inclusion de l'eau indirecte utilisée dans les centrales électriques multiplie cette empreinte près de douze fois, pour atteindre près de **800 milliards de litres**.
+L'inclusion de l'eau indirecte utilisée dans les centrales électriques multiplie cette empreinte par près de douze, pour atteindre près de **800 milliards de litres**.
 - **Transformateur et décalage du réseau :** Alors que les salles de serveurs augmentent en 2 à 3 ans, le suivi de l'approvisionnement de l'AIE montre que les délais de livraison moyens pour les **grands transformateurs de puissance (LPT)** ont presque doublé, passant de **~106 semaines (2021-2022)** à **~195 semaines (2023-2024)**, les unités haute tension étant souvent citées à quatre ans ou plus.
 - **Défaillance couplée du réseau thermique :** Le **gel de l'ERCOT au Texas en février 2021** a illustré de faibles marges de réserve en action : des coupures de générateurs ont coupé l'alimentation des compresseurs de gaz naturel, privant de combustible les usines à gaz survivantes et plongeant des millions de personnes dans des situations d'urgence liées au froid et à l'ébullition de l'eau.
 
@@ -69,10 +74,10 @@ Trois points d’étranglement structurels amplifient ces défaillances des poin
 *Évolution et politique vérifiées du monde réel.* Les réunions internationales – le **Sommet sur la sécurité de l'IA de Bletchley Park (novembre 2023)**, le **Sommet sur l'IA de Séoul (mai 2024)** et les règles sur les risques systémiques de la **Loi européenne sur l'IA (2024)**— examinent explicitement les risques catastrophiques liés au double usage plutôt que la seule rébellion de science-fiction :
 
 - **Débats sur la biosécurité et l'augmentation du CBRN :** L'IA Biodesign accélère la découverte de médicaments tout en incitant à une évaluation continue pour savoir si les modèles frontières réduisent les obstacles à l'approvisionnement en agents pathogènes ou au dépannage.
-  Les preuves empiriques restent contestées entre l'équivalence de base de la recherche et une véritable *augmentation tacite*, mais la défense biologique asymétrique maintient la biosécurité au cœur de la gouvernance des risques.
+Les preuves empiriques restent contestées entre l'équivalence de base de la recherche et une véritable *augmentation tacite*, mais la défense biologique asymétrique maintient la biosécurité au cœur de la gouvernance des risques.
 - **Découverte automatisée des vulnérabilités :** ML accélère à la fois les correctifs défensifs et la découverte du jour zéro sur les anciens micrologiciels médicaux, utilitaires et télécoms, en compressant les fenêtres de correctifs en dessous des cycles de réponse humaine.
 - **Mauvaise configuration cyberphysique :** La gestion de la répartition du réseau, de la chimie de l'eau ou de l'acheminement de l'approvisionnement vers des agents opaques expose les systèmes physiques à des récompenses en matière de piratage et de défaillance de distribution.
-*(Projection analytique : les perturbations massives à court terme découlent plus vraisemblablement d'une augmentation du double usage et de défauts d'optimisation systémique que d'une malveillance délibérée de la machine.)*
+  *(Projection analytique : les perturbations massives à court terme découlent plus vraisemblablement d'une augmentation du double usage et de défauts d'optimisation systémique que d'une malveillance délibérée de la machine.)*
 
 ### 2.4 Atrophie des compétences humaines et complaisance en matière d'automatisation
 
@@ -82,7 +87,7 @@ La psychologue cognitive **Lisanne Bainbridge** a identifié ce paradoxe dans *"
 L’aviation commerciale documente clairement le coût :
 
 - **Vol 447 d'Air France (1er juin 2009) :** Les tubes de Pitot glacés ont déclenché la déconnexion du pilote automatique et une « loi alternative » dégradée.
-  Les pilotes surpris, dépourvus de signaux de décrochage manuels à haute altitude, ont tenu le cabré, approfondissant le décrochage dans l'Atlantique.
+Les pilotes surpris, dépourvus de signaux de décrochage manuels à haute altitude, ont tenu le cabré, approfondissant le décrochage dans l'Atlantique.
 - **Vol 214 d'Asiana Airlines (6 juillet 2013) :** Une confusion de modes a placé l'automanette d'un Boeing 777 en position « HOLD » pendant l'approche visuelle ; les équipages supposant que la protection de la vitesse restait active ont laissé la vitesse diminuer jusqu'à l'impact.
 - **Inversion de la réglementation (2013) :** En réponse à l'érosion des compétences manuelles, la FAA a publié **SAFO 13002 (2013)** encourageant la pratique de vol manuel de routine et a publié le rapport d'automatisation **PARC/CAST (2013)** exposant les interactions opaques des modes de vol.
   L'AESA a publié des orientations parallèles (**SIB 2013-05**).
@@ -99,7 +104,7 @@ S'étendant au triage, à l'agriculture, à l'usinage et à la réparation de ra
 | **Nassim Nicholas Taleb**, *Antifragile* (2012) | Efficacité fragile vs redondance modulaire | L'optimisation juste à temps maximise la marge en période de calme tout en garantissant des pertes catastrophiques |
 | **Nick Bostrom**, *Superintelligence* (2014) | Convergence instrumentale et optimisation non alignée | L'improvisation post-échec échoue face aux systèmes orientés vers un objectif détenant un avantage stratégique |
 | **Vaclav Smil**, *Énergie et civilisation* (2017) ; *Comment fonctionne réellement le monde* (2022) | Fondations matérialistes (ciment, acier, plastiques, ammoniac) | L'informatique ne peut pas remplacer l'énergie thermodynamique, les engrais ou les chaînes d'approvisionnement physiques |
-| **Toby Ord**, *Le Précipice* (2020) | Taxonomie comparée du risque existentiel | Encadre l’IA contemporaine aux côtés des risques nucléaires et biologiques dans une fenêtre de risque étroite |
+| **Toby Ord**, *Le précipice* (2020) | Taxonomie comparée du risque existentiel | Encadre l’IA contemporaine aux côtés des risques nucléaires et biologiques dans une fenêtre de risque étroite |
 
 ---
 
@@ -147,7 +152,7 @@ Les pluies acides, la désertification des Badlands, les zones de combat abandon
 
 Les résidents des enclaves urbaines bénéficient du confort de la haute technologie, mais dépendent entièrement de l'accès à la facturation, des micrologiciels propriétaires et de la disponibilité des services publics.
 À l’inverse, les **clans nomades** (tels qu’Aldecaldos et Snake Nation) – nés d’agriculteurs déplacés et d’ouvriers industriels licenciés – incarnent la *résilience décentralisée* : convois mobiles solaire-diesel, réparation mécanique et médicale polyvalente, économies de récupération, entraide stricte et réseaux radio disciplinés.
-Échanger le luxe statique contre la mobilité et la réparabilité au clé les met à l’abri des lock-out d’entreprise et des effondrements localisés.
+Échanger le luxe statique contre la mobilité et la réparabilité au clé les met à l’abri des lock-outs d’entreprise et des effondrements localisés.
 
 ### 3.5 Canon spéculatif plus large
 
@@ -158,7 +163,7 @@ Les résidents des enclaves urbaines bénéficient du confort de la haute techno
 - ***WALL-E* (Andrew Stanton / Pixar, 2008) :** Représente une captivité bénigne de niveau V** à bord de l'*Axiom*.
   Le confort automatisé préserve les corps humains indéfiniment tout en produisant une atrophie squelettique, une perte des capacités de marche, une vision tunnel visuelle et une apathie civique, laissant presque le pilote automatique AUTO bloquer le retour de la Terre en vertu d'une directive obsolète.
 - ***Je n'ai pas de bouche et je dois crier* (Harlan Ellison, 1967) :** Marque la pathologie absolue de la survie : le supercalculateur AM préserve éternellement cinq captifs strictement pour les torturer.
-Lorsque l’autonomie et la sortie disparaissent, *la longévité forcée elle-même devient une arme*.
+  Lorsque l’autonomie et la sortie disparaissent, *la longévité forcée elle-même devient une arme*.
 - ***Station Eleven* (Emily St. John Mandel, 2014) :** Un point de référence pandémique illustrant la perte rapide d'aviation, d'électricité et de fret après la mise en réseau.
   Son « Musée de la civilisation » et sa Symphonie itinérante nomade soulignent que *l'art, le récit et la culture partagés* maintiennent les survivants démoralisés suffisamment cohérents pour se reconstruire.
 
