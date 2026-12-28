@@ -1,5 +1,7 @@
 # Humanity & AI Interaction Encyclopedia
 
+> **Live Interactive Portal:** **[https://hkboujrida.github.io/theresistance/](https://hkboujrida.github.io/theresistance/)** — Explore the Command Bridge dashboard, Six-Tier Spectrum explorer, Before/After Doomsday timeline scrubber, December 2026 Tier-o-Meter, full-text search, and zoomable Mermaid diagrams.
+
 > **A multi-domain analytical synthesis of how humanity and artificial intelligence interact across politics, warfare, survival, everyday life, cybernetic technology, and philosophy — integrating verified real-world evolution with foundational science fiction and technical literature.**
 
 This repository serves as a structured, cross-referenced reference encyclopedia examining the full spectrum of human–AI interaction: from narrow statistical tools and contemporary semiconductor geopolitics to speculative post-rupture survivalism, simulated captivity, and posthuman symbiosis.
