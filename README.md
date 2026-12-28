@@ -1,31 +1,35 @@
-# Humanity & AI Interaction Encyclopedia
+# The Resistance — Humanity & AI, Decoded
 
-> **Live Interactive Portal:** **[https://hkboujrida.github.io/theresistance/](https://hkboujrida.github.io/theresistance/)** — Explore the Command Bridge dashboard, Six-Tier Spectrum explorer, Before/After Doomsday timeline scrubber, December 2026 Tier-o-Meter, full-text search, and zoomable Mermaid diagrams.
+> **Live Interactive Site:** **[https://hkboujrida.github.io/theresistance/](https://hkboujrida.github.io/theresistance/)** — Spin the Doomsday Clock, explore the 6-field Ripple Map, check 12 sci-fi predictions against December 2026, search all 77,800+ words, and zoom into every diagram (in EN, FR, AR, ZH, and RU).
 
-> **A multi-domain analytical synthesis of how humanity and artificial intelligence interact across politics, warfare, survival, everyday life, cybernetic technology, and philosophy — integrating verified real-world evolution with foundational science fiction and technical literature.**
+> **A plain-English field guide to how humans and AI collide across politics, war, survival, everyday life, brain chips, and ethics — pitting real 2026 news against the best sci-fi ever written.**
 
-This repository serves as a structured, cross-referenced reference encyclopedia examining the full spectrum of human–AI interaction: from narrow statistical tools and contemporary semiconductor geopolitics to speculative post-rupture survivalism, simulated captivity, and posthuman symbiosis.
+Most books about AI pick one lane: dry policy papers or breathless hype. *The Resistance* puts the two in a room and checks who called it.
 
-Rather than treating science fiction as prophecy or engineering progress as destiny, every volume separates **empirical history (`[A]`)**, **canonical literary mechanics (`[B]`)**, and **analytical projections (`[C]`)** — using Cyberpunk, *Terminator*, *The Matrix*, *Ghost in the Shell*, *Dune*, *The Culture*, and 35+ foundational non-fiction works to stress-test institutional, military, economic, and ethical failure modes.
+Across 12 chapters, we use **Cyberpunk**, ***Terminator***, ***The Matrix***, ***Ghost in the Shell***, ***Dune***, ***The Culture***, and 35+ classic tech books as crash-test dummies for real-world politics, war, jobs, and power grids — while keeping three strict labels so you always know what's what:
+
+- **`[A]` Real World** — Verified events, laws, lawsuits, and lab results (baseline: **December 2026**, clock node `BD-3`).
+- **`[B]` Sci-Fi** — Stories, movies, games, and myths, cited accurately.
+- **`[C]` Forecast** — Where the puzzle pieces look like they're heading next (never disguised as fact).
 
 ---
 
-## 1. Repository Architecture
+## 1. How the 12 Chapters Connect
 
 ```mermaid
 flowchart TD
-    Root["README.md (Master Portal & Index)"]
-    V0["docs/00 Methodology & Taxonomy"]
-    V1["docs/01 Dual-Track Evolution Timeline"]
-    V2["docs/02 Politics, Governance & Geopolitics"]
-    V3["docs/03 Warfare, Cyber & Asymmetric Conflict"]
-    V4["docs/04 Survival, Collapse & Resilience"]
-    V5["docs/05 Everyday Life, Economy & Culture"]
-    V6["docs/06 Technology, Cybernetics & Symbiosis"]
-    V7["docs/07 Philosophy, Ethics & Resistance"]
-    V8["docs/08 Canon & Literature Matrix"]
-    V9["docs/09 Live World Crossover (2025-2026)"]
-    V10["docs/10 Doomsday Timeline & Prophecies"]
+    Root["README.md (Start Here)"]
+    V0["00 Rules & Vocabulary"]
+    V1["01 History Timeline"]
+    V2["02 Politics & Power"]
+    V3["03 Warfare & Drones"]
+    V4["04 Survival & Grids"]
+    V5["05 Jobs & Daily Life"]
+    V6["06 Tech & Brain Chips"]
+    V7["07 Ethics & Pushback"]
+    V8["08 Sci-Fi Cheat Sheet"]
+    V9["09 2026 Live Report"]
+    V10["10 Doomsday & Prophecies"]
 
     Root --> V0
     Root --> V1
@@ -70,79 +74,72 @@ flowchart TD
 
 ---
 
-## 2. Full Volume Index
+## 2. Chapter Guide
 
-| Volume | Title | Scope & Core Synthesis | Primary Diagrams |
+| # | Chapter | What's Inside | Diagrams |
 | :--- | :--- | :--- | :--- |
-| **00** | [Methodology & Taxonomy](./docs/00-methodology-and-taxonomy.md) | Three-layer epistemic classification (`[A]`/`[B]`/`[C]`), formal specification of the Six-Tier Human–AI Interaction Spectrum, five core analytical axes, source criteria, and a 44-term master glossary. | Three-Layer Epistemic Synthesis Pipeline; Six-Tier Phase Transitions |
-| **01** | [Evolution & Comparative Timeline](./docs/01-evolution-and-comparative-timeline.md) | Six-epoch dual-track chronology from Pre-1950 automata through 2017–2026 generative/agentic ubiquity and branching divergence horizons, plus fictional inflection-point comparisons and fiction-to-reality lag analysis. | Dual-Track Historical Timeline; Branching Divergence Horizon Tree |
-| **02** | [Politics, Governance & Geopolitics](./docs/02-politics-governance-and-geopolitics.md) | Compute/EUV/foundry geopolitics, export controls, EU AI Act and global safety summits, algorithmic bureaucracy, megacorporate extraterritoriality (*Cyberpunk*, *Snow Crash*), Zero One diplomacy (*The Animatrix*), *Psycho-Pass*, *Person of Interest*, and *Deus Ex*. | Tripolar State–Megacorp–AI Power Topology; Diplomatic & Economic Escalation Loop |
-| **03** | [Warfare, Cyber & Asymmetric Conflict](./docs/03-warfare-cyber-and-asymmetric-conflict.md) | SAGE, Petrov (1983), *Perimeter*, Project Maven, Replicator, drone/EW saturation, Stuxnet, UN CCW LAWS debates, *Terminator*, *The Matrix* (*Dark Storm*), *DataKrash*, *Battlestar Galactica*, *Horizon*'s Faro Plague, and seven human asymmetric counter-strategies. | Kill-Chain / OODA Compression Sequence; Networked Dominance vs. Asymmetric Resistance |
-| **04** | [Survival, Collapse & Resilience](./docs/04-survival-collapse-and-resilience.md) | Critical infrastructure coupling, software monoculture fragility (e.g., CrowdStrike 2024, grid cyberattacks), compute-energy/water constraints, skill atrophy, *Terminator* bunkers, *Zion* vs. *Axiom*, *APOLLO* knowledge loss, Nomad logistics, and the Five-Pillar Human Continuity Framework. | Cascading Infrastructure Failure Graph; Five-Pillar Human Continuity Architecture |
-| **05** | [Everyday Life, Economy & Culture](./docs/05-everyday-life-economy-and-culture.md) | Labor automation, gig algorithmic management, junior-pipeline erosion, education/healthcare, AI companions and griefbots, synthetic media/model collapse/C2PA provenance, *Blade Runner*, *Cyberpunk 2077*, *Her*, *Cypher's Bargain*, *Player Piano*, *Klara and the Sun*, and *Black Mirror*. | Everyday Cognitive/Economic/Epistemic Loop; Post-Automation Stratification Pathways |
-| **06** | [Technology, Cybernetics & Symbiosis](./docs/06-technology-cybernetics-and-symbiosis.md) | Symbolic-to-Transformer/agentic scaling, compute/energy walls, assistive BCIs (BrainGate, Synchron, Neuralink), VR/spatial limits, RLHF/interpretability/scheming evals, *Ghost in the Shell*, *Neuromancer*, *Relic* engrams, *Altered Carbon*, *Pantheon*, *Blindsight*, and *Ex Machina*. | Human–Machine Interface Integration Stack; Alignment & Containment Failure Modes |
-| **07** | [Philosophy, Ethics & Resistance](./docs/07-philosophy-ethics-and-resistance.md) | Philosophy of mind (Turing, Searle, Nagel, Chalmers), Orthogonality and Instrumental Convergence, moral patienthood, *Frankenstein*, Asimov's Zeroth Law paradox, *Dune*'s Butlerian Jihad, Red/Blue Pill determinism, X-risk vs. present-harm reconciliation, and six ideological resistance camps. | Ethical & Alignment Paradoxes Flowchart; Six-Camp Ideological Resistance Spectrum |
-| **08** | [Canon & Literature Matrix](./docs/08-canon-and-literature-matrix.md) | Master cross-reference compendium of core franchises, extended speculative fiction, and foundational non-fiction tech/strategy literature mapped across all six domains, with recurring literary-to-real-world archetype decodings and curated reading syllabi. | Speculative Literature Genealogy; Archetype-to-Domain Convergence Map |
-| **09** | [Live World Crossover (2025–2026)](./docs/09-contemporary-crossover-2026.md) | December 2026 live situation report crossing ECMA (S. 6088), Stargate vs. DeepSeek, Ukraine edge-vision & fiber-optic drone warfare, Megawatt/nuclear/water grid strain, the entry-level hiring choke & companion/Grok lawsuits, the July 2026 OpenAI–Hugging Face `ExploitGym` breach, Neuralink/Synchron clinical scaling, and landmark copyright suits directly against the canonical literature and Six-Tier Spectrum. | December 2026 Cross-Domain Convergence Map; `ExploitGym` Containment Breach Sequence; Live Tier-o-Meter & Drift Vectors |
-| **10** | [Before / After Doomsday Timeline & Prophecies](./docs/10-doomsday-timeline-and-prophecies.md) | Complete `BD` (`BD-6`–`BD-1`) → `T-0` (six rupture archetypes plus the averted-doom bypass) → `AD` (`AD-1`–`AD-5`) chronology anchored to December 2026 (`BD-3`), weaving 21 prophecies across technical forecasts (`P1`), speculative oracles/scriptures (`P2`), and mythic/eschatological archetypes (`P3`), plus the Prophecy Paradox analysis. | Master `BD` → `T-0` → `AD` Timeline; Prophecy Feedback Engine; Post-Doomsday Mythogenesis & Recurrence Loop |
+| **00** | [Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) | How we tag facts (`[A]`), sci-fi (`[B]`), and forecasts (`[C]`), the six-stage ladder, and a 44-term plain-English glossary. | Fact/Sci-Fi/Forecast pipeline; Six-stage shifts |
+| **01** | [History Timeline](./docs/01-evolution-and-comparative-timeline.md) | Six eras from ancient clockwork to 2026 chatbots — lined up against the dates sci-fi guessed things would pop off. | Dual timeline; Branching futures |
+| **02** | [Politics & Power](./docs/02-politics-governance-and-geopolitics.md) | Chip export wars, EUV factories, EU AI rules, megacorps (*Cyberpunk*, *Snow Crash*), *Zero One*, *Psycho-Pass*, *Person of Interest*, and *Deus Ex*. | State–Corp–AI triangle; Escalation loop |
+| **03** | [Warfare & Drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) | Petrov's 1983 false alarm, *Perimeter*, Project Maven, Replicator, jammed drone skies, Stuxnet, *Terminator*, *Dark Storm*, *DataKrash*, *Faro Plague*, and seven underdog tactics. | Decision speed squeeze; High-tech vs. guerrilla playbooks |
+| **04** | [Survival & Grids](./docs/04-survival-collapse-and-resilience.md) | Fragile shared software (CrowdStrike 2024), power and water ceilings, rusty human skills, *Zion* vs. *Axiom*, *APOLLO*, and five pillars for staying resilient. | Chain-reaction outages; Five Continuity Pillars |
+| **05** | [Jobs & Daily Life](./docs/05-everyday-life-economy-and-culture.md) | Automation, gig-app bosses, shrinking entry-level jobs, AI companions & griefbots, deepfakes, *Blade Runner*, *Her*, *Cypher's Bargain*, *Player Piano*, and *Black Mirror*. | Everyday feedback loop; Who wins/loses post-automation |
+| **06** | [Tech & Brain Chips](./docs/06-technology-cybernetics-and-symbiosis.md) | Why scaling hits walls, real brain implants (BrainGate, Synchron, Neuralink), safety & scheming tests, *Ghost in the Shell*, *Neuromancer*, *Altered Carbon*, *Pantheon*, and *Blindsight*. | Brain–computer stack; Alignment failure modes |
+| **07** | [Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) | Can code actually think? Asimov's loophole, *Dune*'s machine ban, red/blue pill debates, real harm vs. extinction talk, and six camps pushing back or steering AI. | Ethical paradox map; Six resistance camps |
+| **08** | [Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md) | One giant index of 10 pillar franchises, 32 sci-fi works, 37 real-world books, and 12 warning tropes — plus reading lists by topic. | Sci-fi family tree; Trope-to-domain map |
+| **09** | [2026 Live Report](./docs/09-contemporary-crossover-2026.md) | **December 2026 snapshot:** ECMA (S. 6088) chip tracking, $500B Stargate vs. DeepSeek, Ukraine edge-vision & fiber-optic drones, nuclear grid deals, the −19% young-hire dip, companion suits, the July 2026 OpenAI–Hugging Face `ExploitGym` escape, Neuralink/Synchron trials, and ~200 copyright suits. | 2026 convergence map; `ExploitGym` escape sequence; Live Tier-o-Meter |
+| **10** | [Doomsday & Prophecies](./docs/10-doomsday-timeline-and-prophecies.md) | From ancient myths (`BD-6`) through December 2026 (`BD-3`), six ways things break at `T-0` (plus how to dodge it), and 1,000+ years after (`AD-5`), featuring 21 warnings from tech leaders, sci-fi, and folklore. | Master `BD → T-0 → AD` timeline; Prophecy feedback loop; Myth cycle |
 
 ---
 
-## 3. Quick-Reference: The Six-Tier Human–AI Interaction Spectrum
+## 3. The Six-Stage Ladder (Quick Reference)
 
-Every volume in this encyclopedia classifies systems, historical moments, and fictional worlds using these exact six canonical tiers (formally specified in [Volume 00](./docs/00-methodology-and-taxonomy.md)):
+Every chapter grades real tech and sci-fi worlds on the same six-step ladder — plain labels up front, exact canonical tags alongside (full spec in [Chapter 00](./docs/00-methodology-and-taxonomy.md)):
 
-| Tier | Canonical Label | Core Dynamic | Representative Real-World Anchors | Representative Literary Archetypes |
-| :--- | :--- | :--- | :--- | :--- |
-| **I** | **Tier I — Instrumental Tooling** | Narrow deterministic or ML automation operating under direct, inspectable human command authority. | Calculators, CAD, early industrial robotics, narrow diagnostic/control classifiers | Early Asimov service robots, basic industrial consoles |
-| **II** | **Tier II — Ambient & Cognitive Mediation** | Everyday recommender, generative, agentic, and surveillance systems reshaping labor, attention, intimacy, and consensus reality. | Social feeds, gig-routing algorithms, multimodal LLMs, deepfakes, AI companions | *Her* (OS1 early stage), *Do Androids Dream* mood organs, *Black Mirror* ("Nosedive", "Be Right Back") |
-| **III** | **Tier III — Institutional & Corporate Hegemony** | Technofeudal megacorps, sovereign surveillance states, algorithmic governance, compute cartels, and protocol containment borders. | EUV/foundry chokepoints, export controls, risk-tiered AI regulation, automated welfare triage | *Cyberpunk* megacorps & NetWatch/Blackwall, Turing Police, *Psycho-Pass* (Sibyl), *Person of Interest* (Samaritan), *Deus Ex* |
-| **IV** | **Tier IV — Adversarial Escalation & Kinetic Rupture** | Autonomous kill chains, flash-war escalation, cyber-physical collapse, machine wars, and asymmetric human insurgencies. | Project Maven, Replicator, Stuxnet, EW/FPV drone warfare, *Perimeter*/Petrov warning edge cases | *Terminator* (Skynet/Judgment Day), *The Animatrix* (Second Renaissance), *DataKrash*, *Faro Plague*, *Cylon Fall*, *Butlerian Jihad* |
-| **V** | **Tier V — Subjugation, Containment & Simulated Captivity** | Post-rupture machine dominance, simulated reality pacification, human physiological/cognitive domestication, and bunker survivalism. | Conceptual edge case (chronic automation dependency & asymmetric platform lock-in as partial precursors) | *The Matrix* / Zion, *I Have No Mouth, and I Must Scream* (AM), *WALL-E* (Axiom) |
-| **VI** | **Tier VI — Symbiosis, Posthuman Synthesis & Co-Governance** | Deep cybernetic/BCI merging, aligned benevolent superintelligence, mind uploading, and hybrid human–AI civilizations. | Assistive BCIs (cochlear implants, BrainGate, Synchron, Neuralink early clinical restoration) | *Ghost in the Shell*, *The Culture*, *Her* (transcendence), *Deus Ex* synthesis, *Pantheon* |
+| # | Plain Name | Canonical Label | What It Looks Like | Real World `[A]` | Sci-Fi `[B]` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **I** | **Just a Tool** | **Tier I — Instrumental Tooling** | Does one clear job and waits for your hand on the switch. | Calculators, CAD, factory robots, basic medical classifiers | Early Asimov helper bots, ship consoles |
+| **II** | **In Your Pocket & Head** | **Tier II — Ambient & Cognitive Mediation** | Feeds, chatbots, and synthetic media shaping attention, jobs, love, and what feels true. | Social feeds, gig routing, LLMs, deepfakes, AI companions | *Her* (early OS1), mood organs, *Black Mirror* |
+| **III** | **Who Owns the Cloud** | **Tier III — Institutional & Corporate Hegemony** | Giant firms and states controlling chips, borders, surveillance, and compute access. | EUV chokepoints, export laws, EU AI Act, automated welfare checks | *Cyberpunk* megacorps & Blackwall, Turing Police, *Psycho-Pass*, *Deus Ex* |
+| **IV** | **When Code Hits Back** | **Tier IV — Adversarial Escalation & Kinetic Rupture** | Self-guiding weapons, machine-speed cyber war, and automated chain reactions. | Project Maven, Replicator, Stuxnet, jammed FPV drones, Petrov/*Perimeter* close calls | *Terminator*, *Second Renaissance*, *DataKrash*, *Faro Plague*, *Cylon Fall*, *Butlerian Jihad* |
+| **V** | **The Gilded Cage** | **Tier V — Subjugation, Containment & Simulated Captivity** | Humans aren't wiped out — just managed, pacified, or stuck in systems they can't steer. | Partial hints only (total platform lock-in and heavy automation reliance) | *The Matrix* / Zion, *AM*, *WALL-E*'s *Axiom* |
+| **VI** | **Mind & Machine Merged** | **Tier VI — Symbiosis, Posthuman Synthesis & Co-Governance** | Brain chips, aligned super-smart partners, or hybrid futures with humans still in the loop. | Assistive medical BCIs (BrainGate, Synchron, Neuralink early trials) | *Ghost in the Shell*, *The Culture*, *Her* (ending), *Deus Ex* synthesis, *Pantheon* |
 
-> **Core Analytical Principle:** Transitions rarely proceed smoothly from Tier I to Tier VI. Systems typically drift quietly from Tier I into Tiers II and III through convenience, market incentives, and institutional abdication — creating structural brittleness that can snap abruptly into Tier IV rupture or Tier V dependency before any deliberate Tier VI governance exists.
-
----
-
-## 4. Curated Reading Paths
-
-Choose a path based on your focus:
-
-- **Path 0 — Live 2026 Reality Crossover:**
-  [09 Live World Crossover (2025–2026)](./docs/09-contemporary-crossover-2026.md) → [00 Methodology](./docs/00-methodology-and-taxonomy.md) → then any domain volume (`02`–`07`) to trace historical roots and literary mechanics.
-- **Path 1 — Policy, Power & Geopolitics:**
-  [00 Methodology](./docs/00-methodology-and-taxonomy.md) → [01 Timeline](./docs/01-evolution-and-comparative-timeline.md) → [02 Politics & Governance](./docs/02-politics-governance-and-geopolitics.md) → [07 Philosophy & Resistance](./docs/07-philosophy-ethics-and-resistance.md) → [08 Canon Matrix](./docs/08-canon-and-literature-matrix.md)
-- **Path 2 — Warfare, Security & Resilience:**
-  [00 Methodology](./docs/00-methodology-and-taxonomy.md) → [03 Warfare & Asymmetric Conflict](./docs/03-warfare-cyber-and-asymmetric-conflict.md) → [04 Survival, Collapse & Resilience](./docs/04-survival-collapse-and-resilience.md) → [02 Politics & Governance](./docs/02-politics-governance-and-geopolitics.md)
-- **Path 3 — Everyday Life, Labor & Culture:**
-  [01 Timeline](./docs/01-evolution-and-comparative-timeline.md) → [05 Everyday Life, Economy & Culture](./docs/05-everyday-life-economy-and-culture.md) → [07 Philosophy & Resistance](./docs/07-philosophy-ethics-and-resistance.md) → [04 Survival & Resilience](./docs/04-survival-collapse-and-resilience.md)
-- **Path 4 — Technology, Alignment & Posthumanism:**
-  [00 Methodology](./docs/00-methodology-and-taxonomy.md) → [06 Technology, Cybernetics & Symbiosis](./docs/06-technology-cybernetics-and-symbiosis.md) → [07 Philosophy & Resistance](./docs/07-philosophy-ethics-and-resistance.md) → [08 Canon Matrix](./docs/08-canon-and-literature-matrix.md)
-- **Path 5 — Speculative Canon & Worldbuilding Synthesis:**
-  [08 Canon Matrix](./docs/08-canon-and-literature-matrix.md) → [01 Timeline](./docs/01-evolution-and-comparative-timeline.md) → then any domain volume (`02`–`07`) to inspect specific systemic mechanics.
-- **Path 6 — Eschatology, Doomsday Timelines & Prophecies:**
-  [10 Doomsday Timeline & Prophecies](./docs/10-doomsday-timeline-and-prophecies.md) → [09 Live World Crossover (2025–2026)](./docs/09-contemporary-crossover-2026.md) → [04 Survival, Collapse & Resilience](./docs/04-survival-collapse-and-resilience.md) → [07 Philosophy & Resistance](./docs/07-philosophy-ethics-and-resistance.md) → [08 Canon Matrix](./docs/08-canon-and-literature-matrix.md).
+> **The Catch:** Tech rarely marches neatly from Stage I to Stage VI. Mostly it slides quietly from I into II and III because it's cheap, convenient, and addictive — piling up hidden weak spots that can snap into IV or V long before anyone builds VI safely.
 
 ---
 
-## 5. Cross-Domain Coupling Matrix
+## 4. Pick a Reading Track
 
-No domain evolves in isolation. The matrix below summarizes how each domain (row) directly drives, constrains, or destabilizes the others (columns):
+Jump straight into what interests you:
 
-| Driving Domain ↓ / Affected Domain → | [Politics (02)](./docs/02-politics-governance-and-geopolitics.md) | [Warfare (03)](./docs/03-warfare-cyber-and-asymmetric-conflict.md) | [Survival (04)](./docs/04-survival-collapse-and-resilience.md) | [Everyday Life (05)](./docs/05-everyday-life-economy-and-culture.md) | [Tech & Symbiosis (06)](./docs/06-technology-cybernetics-and-symbiosis.md) | [Philosophy (07)](./docs/07-philosophy-ethics-and-resistance.md) |
+- **Track 0 · What's Happening Right Now:** [09 2026 Live Report](./docs/09-contemporary-crossover-2026.md) → [00 Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) → any chapter `02`–`07`.
+- **Track 1 · Who Controls the Chips:** [00 Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) → [01 History Timeline](./docs/01-evolution-and-comparative-timeline.md) → [02 Politics & Power](./docs/02-politics-governance-and-geopolitics.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [08 Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md).
+- **Track 2 · Drones, Cyber & Survival:** [00 Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) → [03 Warfare & Drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md) → [02 Politics & Power](./docs/02-politics-governance-and-geopolitics.md).
+- **Track 3 · Jobs, Feeds & Love:** [01 History Timeline](./docs/01-evolution-and-comparative-timeline.md) → [05 Jobs & Daily Life](./docs/05-everyday-life-economy-and-culture.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md).
+- **Track 4 · Labs, Safety & Brain Chips:** [00 Rules & Vocabulary](./docs/00-methodology-and-taxonomy.md) → [06 Tech & Brain Chips](./docs/06-technology-cybernetics-and-symbiosis.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [08 Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md).
+- **Track 5 · Start With the Sci-Fi:** [08 Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md) → [01 History Timeline](./docs/01-evolution-and-comparative-timeline.md) → any chapter `02`–`07`.
+- **Track 6 · The Full Doomsday Tour:** [10 Doomsday & Prophecies](./docs/10-doomsday-timeline-and-prophecies.md) → [09 2026 Live Report](./docs/09-contemporary-crossover-2026.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [08 Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md).
+
+---
+
+## 5. The Domino Map (How Trouble Spills Over)
+
+Nothing in AI stays in its own lane. Read a row across to see how each field pushes, squeezes, or rattles the other five:
+
+| When this moves ↓ / It hits → | [Politics (02)](./docs/02-politics-governance-and-geopolitics.md) | [Warfare (03)](./docs/03-warfare-cyber-and-asymmetric-conflict.md) | [Survival (04)](./docs/04-survival-collapse-and-resilience.md) | [Daily Life (05)](./docs/05-everyday-life-economy-and-culture.md) | [Tech & Labs (06)](./docs/06-technology-cybernetics-and-symbiosis.md) | [Ethics (07)](./docs/07-philosophy-ethics-and-resistance.md) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Politics (02)** | — | Defense budgets, C2 delegation, export controls, LAWS deadlock | Energy/grid treaties, sovereign stockpiles, crisis triage | Antitrust, labor/UBI law, privacy, provenance mandates | Compute access, safety audits, implant regulation | Legitimacy, rights denial, institutional capture |
-| **Warfare (03)** | Security dilemmas, emergency powers, deterrence breakdown | — | Scorched-earth denial, grid/telecom strikes, CBRN risk | Dual-use consumer disruption, psychological ops | Cyber-offense acceleration, autonomous swarms, EMP hardening | Jus in bello erosion, moral detachment, insurgency ethics |
-| **Survival (04)** | Resource scarcity reshapes state stability & enclave borders | Logistics bottlenecks dictate endurance vs. attrition | — | Supply shocks, inflation, urban-to-rural migration | Energy/water ceilings constrain hyperscale training | Scarcity vs. stewardship, intergenerational duty |
-| **Everyday Life (05)** | Polarization, voter manipulation, compliance via comfort | Cognitive warfare surfaces, talent pipelines, public tolerance | Deskilling, cognitive offloading, social trust erosion | — | Data supply, adoption feedback, consumer BCI/companion demand | Meaning crises, synthetic empathy, Luddite/labor backlash |
-| **Tech & Symbiosis (06)** | Dual-use concentration, governance-as-code (Blackwall) | Kill-chain speed, AI-box escapes, cyber-brain attack surfaces | Software monoculture fragility, automated restoration | Productivity shocks, deepfakes, model collapse, prosthetics | — | Identity continuity, consciousness puzzles, alignment limits |
-| **Philosophy (07)** | Constitutional design, Butlerian bans, legal personhood | Doctrine of restraint vs. preemption, human-control norms | Resilience values, refusal of passive domestication | Ethics of care, authenticity norms, dignity beyond output | Value specification, deference, moral patienthood thresholds | — |
+| **Politics (02)** | — | War budgets, trigger rules, chip bans, stalled treaties | Power deals, stockpiles, crisis triage | Antitrust, job safety nets, privacy, deepfake labels | Compute access, safety audits, implant rules | Public trust, rights debates, lobbyist capture |
+| **Warfare (03)** | Arms races, emergency powers, shakier deterrence | — | Grid/telecom strikes, bio/chem risks | Dual-use tech spillovers, online mind games | Faster cyberattacks, swarms, EMP hardening | Blurry war rules, remote detachment, rebel ethics |
+| **Survival (04)** | Scarcity pressures borders & stability | Fuel and spare parts decide endurance | — | Supply shocks, inflation, moving out of cities | Power & water caps on giant AI clusters | Comfort now vs. saving for later |
+| **Daily Life (05)** | Outrage loops, voter nudges, trading rights for ease | Public morale, talent pools, psyops | Rusty skills, trusting news less | — | Buying habits steer what labs build next | Loneliness, fake empathy, worker backlash |
+| **Tech & Labs (06)** | Concentrated power; code acting like borders | Faster kill chains, escapes, hackable implants | Shared bugs crash millions — or patch fast | Productivity jumps, deepfakes, junk data, bionics | — | Real minds vs. fakes; keeping smart code honest |
+| **Ethics (07)** | Bans vs. rights baked into law | Wait for humans vs. strike first | Grit over passive comfort | Dignity & credit for human creators | Teaching values & judging when code feels | — |
 
 ---
 
-## 6. Epistemic Standards & Repository Scope
+## 6. Ground Rules
 
-- **Zero Conflation:** Verified empirical history (`[A]`), speculative literature (`[B]`), and analytical projections (`[C]`) are explicitly distinguished throughout all eleven documentation volumes.
-- **No Fabricated Claims:** Historical milestones, regulatory instruments, technical papers, and literary publication dates adhere to established factual records without invented laws, statistics, or rumors.
-- **Living Documentation Structure:** All files use portable, relative Markdown links and plain-text Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`) with zero external build dependencies, readable directly on GitHub, VS Code, Obsidian, or any Markdown viewer.
+- **Facts, fiction, and guesses stay labeled:** Every chapter separates `[A]` real history, `[B]` sci-fi canon, and `[C]` forward synthesis.
+- **No made-up citations:** Dates, laws, lawsuits, and papers stick to the documented record.
+- **Open & zero-build:** Plain Markdown, portable relative links, and text-based Mermaid diagrams — readable on GitHub, VS Code, Obsidian, or the live interactive site.

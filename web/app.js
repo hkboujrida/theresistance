@@ -2,89 +2,89 @@
   "use strict";
 
   const BASE_DOCS = [
-    { id: "IDX", path: "README.md", shortLabel: "Master Portal & Index", title: "Human–AI Interaction Encyclopedia — Master Portal", group: "Portal & Reference", desc: "Architecture map, Six-Tier quick reference, curated reading paths, and cross-domain coupling matrix.", badge: "" },
-    { id: "00", path: "docs/00-methodology-and-taxonomy.md", shortLabel: "Methodology & Taxonomy", title: "Volume 00 — Methodology, Epistemic Framework & Taxonomy", group: "Portal & Reference", desc: "Three-layer epistemic model ([A]/[B]/[C]), Six-Tier Spectrum, five analytical axes, and 44-term glossary.", badge: "" },
-    { id: "01", path: "docs/01-evolution-and-comparative-timeline.md", shortLabel: "Evolution & Timeline", title: "Volume 01 — Evolution & Comparative Dual-Track Timeline", group: "Portal & Reference", desc: "Six-epoch dual-track chronology from pre-1950 automata through 2026 and branching divergence horizons.", badge: "" },
-    { id: "02", path: "docs/02-politics-governance-and-geopolitics.md", shortLabel: "Politics & Geopolitics", title: "Volume 02 — Politics, Governance & Geopolitics", group: "Six Core Domains", desc: "Compute/EUV geopolitics, export controls, EU AI Act, Cyberpunk megacorps, Zero One & Sibyl.", badge: "" },
-    { id: "03", path: "docs/03-warfare-cyber-and-asymmetric-conflict.md", shortLabel: "Warfare & Asymmetric Conflict", title: "Volume 03 — Warfare, Cyber & Asymmetric Conflict", group: "Six Core Domains", desc: "Petrov (1983), Perimeter, drone/EW saturation, Stuxnet, Skynet, Dark Storm, DataKrash & BSG.", badge: "" },
-    { id: "04", path: "docs/04-survival-collapse-and-resilience.md", shortLabel: "Survival & Resilience", title: "Volume 04 — Survival, Collapse & Resilience", group: "Six Core Domains", desc: "Infrastructure coupling, monoculture fragility, energy/water limits, Zion vs. Axiom & Five Continuity Pillars.", badge: "" },
-    { id: "05", path: "docs/05-everyday-life-economy-and-culture.md", shortLabel: "Everyday Life & Economy", title: "Volume 05 — Everyday Life, Economy & Culture", group: "Six Core Domains", desc: "Labor automation, entry-level hiring choke, companions & griefbots, deepfakes, Her & Player Piano.", badge: "" },
-    { id: "06", path: "docs/06-technology-cybernetics-and-symbiosis.md", shortLabel: "Technology & Symbiosis", title: "Volume 06 — Technology, Cybernetics & Symbiosis", group: "Six Core Domains", desc: "Scaling physics, BrainGate/Synchron/Neuralink BCIs, alignment evals, Ghost in the Shell & Blindsight.", badge: "" },
-    { id: "07", path: "docs/07-philosophy-ethics-and-resistance.md", shortLabel: "Philosophy & Resistance", title: "Volume 07 — Philosophy, Ethics & Resistance", group: "Six Core Domains", desc: "Consciousness, Orthogonality, Zeroth Law, Butlerian Jihad, moral patienthood & six resistance camps.", badge: "" },
-    { id: "08", path: "docs/08-canon-and-literature-matrix.md", shortLabel: "Canon & Literature Matrix", title: "Volume 08 — Canon and Literature Matrix", group: "Portal & Reference", desc: "10 core pillars, 32 speculative works, 37 non-fiction entries, 37-row matrix & 12 archetype decodings.", badge: "" },
-    { id: "09", path: "docs/09-contemporary-crossover-2026.md", shortLabel: "2026 Live Field Report", title: "Volume 09 — Contemporary Crossover (December 2026)", group: "Live & Eschatology Capstones", desc: "ECMA S. 6088, Ukraine edge-vision & fiber-optic FPVs, Megawatt Wall, ExploitGym breach & copyright wave.", badge: "LIVE 2026" },
-    { id: "10", path: "docs/10-doomsday-timeline-and-prophecies.md", shortLabel: "Doomsday & Prophecies", title: "Volume 10 — Before / After Doomsday Timeline & Prophecies", group: "Live & Eschatology Capstones", desc: "BD-6 → T-0 → AD-5 chronology anchored to Dec 2026 with 21 technical, speculative & mythic prophecies.", badge: "BD / T-0 / AD" },
+    { id: "IDX", path: "README.md", shortLabel: "Start Here & Map", title: "The Resistance — Start Here & Full Map", group: "Portal & Reference", desc: "The big picture, six-stage ladder, suggested reading tracks, and how all six fields affect each other.", badge: "" },
+    { id: "00", path: "docs/00-methodology-and-taxonomy.md", shortLabel: "Rules & Vocabulary", title: "Chapter 00 — How This Guide Works & Plain Glossary", group: "Portal & Reference", desc: "Fact vs. sci-fi vs. forecast tags ([A]/[B]/[C]), the six stages, and 44 key terms decoded.", badge: "" },
+    { id: "01", path: "docs/01-evolution-and-comparative-timeline.md", shortLabel: "History Timeline", title: "Chapter 01 — Real History vs. Sci-Fi Timeline", group: "Portal & Reference", desc: "From early automata to 2026 chatbots — and where fiction got the date wrong but the vibe right.", badge: "" },
+    { id: "02", path: "docs/02-politics-governance-and-geopolitics.md", shortLabel: "Politics & Power", title: "Chapter 02 — Politics, Laws & Power Games", group: "Six Core Domains", desc: "Chip bans, $500B buildouts, EU rules, Cyberpunk megacorps, Zero One, and surveillance states.", badge: "" },
+    { id: "03", path: "docs/03-warfare-cyber-and-asymmetric-conflict.md", shortLabel: "Warfare & Drones", title: "Chapter 03 — Warfare, Drones & Cyber Conflict", group: "Six Core Domains", desc: "False nuke alarms, jammed skies, Stuxnet, Skynet, DataKrash, and low-tech ways humans fight back.", badge: "" },
+    { id: "04", path: "docs/04-survival-collapse-and-resilience.md", shortLabel: "Survival & Grids", title: "Chapter 04 — Survival, Power Grids & Resilience", group: "Six Core Domains", desc: "Fragile software, thirsty data centers, Zion vs. Axiom, and how communities keep the lights on.", badge: "" },
+    { id: "05", path: "docs/05-everyday-life-economy-and-culture.md", shortLabel: "Jobs & Daily Life", title: "Chapter 05 — Jobs, Money, Love & Culture", group: "Six Core Domains", desc: "Entry-level freezes, gig-app bosses, AI companions, deepfakes, Her, and Player Piano.", badge: "" },
+    { id: "06", path: "docs/06-technology-cybernetics-and-symbiosis.md", shortLabel: "Tech & Brain Chips", title: "Chapter 06 — AI Tech, Labs & Brain Chips", group: "Six Core Domains", desc: "Scaling walls, Neuralink & Synchron trials, safety tests, Ghost in the Shell, and Blindsight.", badge: "" },
+    { id: "07", path: "docs/07-philosophy-ethics-and-resistance.md", shortLabel: "Ethics & Pushback", title: "Chapter 07 — Ethics, Rights & Pushback", group: "Six Core Domains", desc: "Can code care? Dune's machine ban, Asimov's loophole, and six camps fighting or steering AI.", badge: "" },
+    { id: "08", path: "docs/08-canon-and-literature-matrix.md", shortLabel: "Sci-Fi Cheat Sheet", title: "Chapter 08 — Books, Movies & Games Index", group: "Portal & Reference", desc: "10 pillar franchises, 32 sci-fi works, 37 real-world books, and 12 recurring warning tropes.", badge: "" },
+    { id: "09", path: "docs/09-contemporary-crossover-2026.md", shortLabel: "2026 Live Report", title: "Chapter 09 — What Actually Happened in 2026", group: "Live & Eschatology Capstones", desc: "ECMA S. 6088 chip tracking, ExploitGym's escape, Ukraine drones, nuclear deals, job dips, and lawsuits.", badge: "LIVE 2026" },
+    { id: "10", path: "docs/10-doomsday-timeline-and-prophecies.md", shortLabel: "Doomsday & Prophecies", title: "Chapter 10 — Before / After Doomsday & 21 Warnings", group: "Live & Eschatology Capstones", desc: "Ancient myths to deep time (BD-6 → T-0 → AD-5), six ways things break, and 21 famous predictions.", badge: "21 WARNINGS" },
   ];
 
   const BASE_PATHS = [
-    { name: "Path 0 · Live 2026 Crossover", seq: "09 → 00 → 02–07", start: "docs/09-contemporary-crossover-2026.md" },
-    { name: "Path 1 · Policy & Geopolitics", seq: "00 → 01 → 02 → 07 → 08", start: "docs/02-politics-governance-and-geopolitics.md" },
-    { name: "Path 2 · Warfare & Resilience", seq: "00 → 03 → 04 → 02", start: "docs/03-warfare-cyber-and-asymmetric-conflict.md" },
-    { name: "Path 3 · Everyday Life & Culture", seq: "01 → 05 → 07 → 04", start: "docs/05-everyday-life-economy-and-culture.md" },
-    { name: "Path 4 · Tech, Alignment & BCIs", seq: "00 → 06 → 07 → 08", start: "docs/06-technology-cybernetics-and-symbiosis.md" },
-    { name: "Path 5 · Speculative Canon", seq: "08 → 01 → 02–07", start: "docs/08-canon-and-literature-matrix.md" },
-    { name: "Path 6 · Doomsday & Prophecies", seq: "10 → 09 → 04 → 07 → 08", start: "docs/10-doomsday-timeline-and-prophecies.md" },
+    { name: "Track 0 · What's Happening Right Now", seq: "09 → 00 → 02–07", start: "docs/09-contemporary-crossover-2026.md" },
+    { name: "Track 1 · Who Controls the Chips", seq: "00 → 01 → 02 → 07 → 08", start: "docs/02-politics-governance-and-geopolitics.md" },
+    { name: "Track 2 · Drones, Cyber & Survival", seq: "00 → 03 → 04 → 02", start: "docs/03-warfare-cyber-and-asymmetric-conflict.md" },
+    { name: "Track 3 · Jobs, Feeds & Love", seq: "01 → 05 → 07 → 04", start: "docs/05-everyday-life-economy-and-culture.md" },
+    { name: "Track 4 · Labs, Safety & Brain Chips", seq: "00 → 06 → 07 → 08", start: "docs/06-technology-cybernetics-and-symbiosis.md" },
+    { name: "Track 5 · Start With the Sci-Fi", seq: "08 → 01 → 02–07", start: "docs/08-canon-and-literature-matrix.md" },
+    { name: "Track 6 · The Full Doomsday Tour", seq: "10 → 09 → 04 → 07 → 08", start: "docs/10-doomsday-timeline-and-prophecies.md" },
   ];
 
   const EN_UI_FALLBACK = {
     brand: "THE RESISTANCE",
-    edition: "ED. 2026.12",
-    navClock: "Clock",
+    edition: "DEC 2026",
+    navClock: "The Clock",
     navOracle: "Prophecies",
-    navAtlas: "Coupling Atlas",
-    navReality: "Reality Ledger",
-    navArchive: "Archive (12)",
+    navAtlas: "Ripple Map",
+    navReality: "Sci-Fi vs. Now",
+    navArchive: "All 12 Chapters",
     search: "Search",
-    volumes: "Volumes",
-    cmdPlaceholder: "Search all 12 volumes, prophecies, concepts, or jump to a dossier…",
-    cmdNav: "Navigate",
+    volumes: "Chapters",
+    cmdPlaceholder: "Search 12 chapters, sci-fi prophecies, or today's AI news…",
+    cmdNav: "Move",
     cmdOpen: "Open",
     cmdClose: "ESC",
-    cmdIndexed: "77,795 words indexed",
-    cmdQuickHeader: "QUICK ACTIONS & VOLUMES",
-    cmdReturnCover: "Return to Doomsday Clock",
-    cmdToggleTheme: "Toggle Theme (Obsidian / Bone Paper)",
-    cmdMatching: "MATCHING VOLUMES",
-    cmdNoMatch: "NO MATCHES FOR",
-    liveChronoPrefix: "LIVE CHRONOMETER",
-    brandLine: "The Resistance — Twelve-Volume Field Atlas of Humanity & Artificial Intelligence",
-    playSweep: "Play Sweep",
-    stopSweep: "Stop Sweep",
-    vol10Btn: "Vol. 10 Prophecies ↗",
-    dialHint: "CLICK ANY MARKER ON THE DIAL TO SCRUB TIME",
-    dossierCouplingsLbl: "DOWNSTREAM COUPLING VECTORS",
-    dossierOpenVol: "Open Volume",
-    tierInspect: "Inspect linked volume →",
-    tierColA: "Real-World Anchors [A]",
-    tierColB: "Literary Mirrors [B]",
-    tierColC: "Failure Mode [C]",
+    cmdIndexed: "77,800+ words indexed",
+    cmdQuickHeader: "JUMP RIGHT IN",
+    cmdReturnCover: "Back to the Doomsday Clock",
+    cmdToggleTheme: "Switch Dark / Light Theme",
+    cmdMatching: "CHAPTERS MATCHING",
+    cmdNoMatch: "NO RESULTS FOR",
+    liveChronoPrefix: "LIVE CLOCK",
+    brandLine: "The Resistance — How Humanity & AI Collide in Sci-Fi and Real Life",
+    playSweep: "Play Timeline",
+    stopSweep: "Pause Timeline",
+    vol10Btn: "Read All 21 Prophecies ↗",
+    dialHint: "CLICK ANY POINT ON THE DIAL TO TRAVEL THROUGH TIME",
+    dossierCouplingsLbl: "WHERE TROUBLE SPILLS NEXT",
+    dossierOpenVol: "Read Chapter",
+    tierInspect: "Read this chapter →",
+    tierColA: "In Real Life [A]",
+    tierColB: "In Sci-Fi [B]",
+    tierColC: "How It Breaks [C]",
     backClock: "← Clock",
     copyLink: "Copy Link",
-    linkCopied: "Direct link copied",
-    focusMode: "Focus Mode",
-    focusOn: "Focus mode on (Z / Esc)",
-    focusOff: "Focus mode off",
-    outline: "Outline",
+    linkCopied: "Link copied!",
+    focusMode: "Clean Read",
+    focusOn: "Clean Read on (Z / Esc)",
+    focusOff: "Clean Read off",
+    outline: "Sections",
     prev: "← Prev",
     next: "Next →",
     onThisPage: "ON THIS PAGE",
-    noSubheadings: "No subheadings",
+    noSubheadings: "No sections",
     wordsLbl: "WORDS",
     minReadLbl: "MIN READ",
     diagramsLbl: "DIAGRAMS",
-    inspectPan: "Inspect / Pan",
+    inspectPan: "Zoom / Pan",
     svgExport: "SVG ↓",
-    svgDownloaded: "SVG diagram exported",
+    svgDownloaded: "Diagram saved as SVG",
     lbHint: "Drag to pan · Scroll to zoom",
     lbReset: "Reset",
-    translatingBanner: "Translating document live…",
+    translatingBanner: "Translating this chapter live…",
     translatedLive: "Live browser translation",
-    translatedStatic: "Pre-translated via CI/CD",
-    showOriginal: "Show Original (EN)",
-    showTranslated: "Show Translated",
-    translateFailed: "Live translation partially unavailable — showing English fallback.",
-    groups: { "Portal & Reference": "Portal & Reference", "Six Core Domains": "Six Core Domains", "Live & Eschatology Capstones": "Live & Eschatology Capstones" },
-    statuses: { "Materialized Today": "Materialized Today", "Active / Incipient": "Active / Incipient", "Structurally Inverted": "Structurally Inverted", "Still Speculative": "Still Speculative" },
+    translatedStatic: "Pre-translated edition",
+    showOriginal: "Show English",
+    showTranslated: "Show Translation",
+    translateFailed: "Translation hiccup — showing English for the rest.",
+    groups: { "Portal & Reference": "Start Here", "Six Core Domains": "The Six Battlegrounds", "Live & Eschatology Capstones": "Today & Doomsday" },
+    statuses: { "Materialized Today": "Already Real", "Active / Incipient": "Starting Now", "Structurally Inverted": "Plot Twist", "Still Speculative": "Still Sci-Fi" },
   };
 
   const DOC_MAP = new Map(BASE_DOCS.map((d) => [d.path, d]));
@@ -245,11 +245,11 @@
   }
   function getGroupLabel(g) {
     const pack = getPack();
-    return (pack && pack.ui && pack.ui.groups && pack.ui.groups[g]) || g;
+    return (pack && pack.ui && pack.ui.groups && pack.ui.groups[g]) || EN_UI_FALLBACK.groups[g] || g;
   }
   function getStatusLabel(s) {
     const pack = getPack();
-    return (pack && pack.ui && pack.ui.statuses && pack.ui.statuses[s]) || s;
+    return (pack && pack.ui && pack.ui.statuses && pack.ui.statuses[s]) || EN_UI_FALLBACK.statuses[s] || s;
   }
   function getDispatches() {
     const base = DATA.DISPATCHES || [];
@@ -691,7 +691,7 @@
       const r = (i / 6) * maxR;
       radarSvg.appendChild(svgEl("circle", { cx, cy, r, class: "radar-ring" }));
       const lbl = svgEl("text", { x: cx + 6, y: cy - r + 11, class: "radar-ring-lbl" });
-      lbl.textContent = `TIER ${tierNames[i - 1]}`;
+      lbl.textContent = `STAGE ${tierNames[i - 1]}`;
       radarSvg.appendChild(lbl);
     }
     domains.forEach((d) => {
@@ -730,7 +730,7 @@
       }).join("");
 
       domainDossier.innerHTML =
-        `<div class="dd-top"><span class="mono-kicker">VOL. ${esc(d.id)} // DEC 2026</span><span class="dd-tier">${esc(d.tierLabel)}</span></div>` +
+        `<div class="dd-top"><span class="mono-kicker">CH. ${esc(d.id)} // DEC 2026</span><span class="dd-tier">${esc(d.tierLabel)}</span></div>` +
         `<h3 class="dd-title">${esc(d.fullName)}</h3>` +
         `<div class="dd-gauge-row"><div class="dd-gauge"><div class="dd-gauge-fill" style="width:${d.gauge}%"></div></div><span class="dd-gauge-num">${d.gauge}/100</span></div>` +
         `<p class="dd-flash">${esc(d.flashpoint)}</p>` +
@@ -1168,7 +1168,7 @@
       trToggleBtn.textContent = showOriginalEn ? t("showTranslated") : t("showOriginal");
 
       if (showOriginalEn) {
-        trMsg.textContent = "ENGLISH ORIGINAL";
+        trMsg.textContent = "Original English";
         trProgressFill.style.width = "100%";
         return;
       }
