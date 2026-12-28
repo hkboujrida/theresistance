@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Resistance — The Doomsday Clock &amp; Field Atlas of Humanity &amp; AI</title>
-  <meta name="description" content="A twelve-volume editorial monograph anchored by an interactive Before/After Doomsday Clock, crossing real-world AI evolution through December 2026 with sci-fi canon and 21 prophecies.">
+  <meta name="description" content="A twelve-volume editorial monograph anchored by an interactive Before/After Doomsday Clock, available in English, French, Arabic, Chinese, and Russian.">
   <meta property="og:title" content="The Resistance — Doomsday Clock &amp; Field Atlas of Humanity &amp; AI">
-  <meta property="og:description" content="12 volumes · 77,795 words · 25 system diagrams · 21 prophecies. Interactive chronometer opening at threshold BD-3 (December 2026).">
+  <meta property="og:description" content="12 volumes · 77,795 words · 25 system diagrams · 21 prophecies · EN / FR / AR / ZH / RU.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="./web/assets/plate-doomsday.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -14,12 +14,17 @@
   <link rel="icon" type="image/svg+xml" href="./web/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./web/styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./web/styles.css?v=4">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script defer src="./web/docs-bundle.js?v=3"></script>
-  <script defer src="./web/portal-data.js?v=3"></script>
-  <script defer src="./web/app.js?v=3"></script>
+  <script defer src="./web/docs-bundle.js?v=4"></script>
+  <script defer src="./web/portal-data.js?v=4"></script>
+  <script defer src="./web/i18n/fr.js?v=4"></script>
+  <script defer src="./web/i18n/ar.js?v=4"></script>
+  <script defer src="./web/i18n/zh.js?v=4"></script>
+  <script defer src="./web/i18n/ru.js?v=4"></script>
+  <script defer src="./web/translator.js?v=4"></script>
+  <script defer src="./web/app.js?v=4"></script>
 </head>
 <body>
   <!-- Architectural Top Header Bar -->
@@ -27,25 +32,40 @@
     <div class="site-bar-left">
       <button class="wordmark-btn" id="wordmark-home" type="button" title="Return to Doomsday Clock">
         <span class="wm-mark" aria-hidden="true"></span>
-        <span class="wm-text">THE RESISTANCE</span>
-        <span class="wm-ed">ED. 2026.12</span>
+        <span class="wm-text" data-i18n="brand">THE RESISTANCE</span>
+        <span class="wm-ed" data-i18n="edition">ED. 2026.12</span>
       </button>
     </div>
 
     <nav class="site-nav" id="site-nav" aria-label="Primary sections">
-      <button class="snav-link active" data-jump="clock" type="button">Clock</button>
-      <button class="snav-link" data-jump="oracle" type="button">Prophecies</button>
-      <button class="snav-link" data-jump="atlas" type="button">Coupling Atlas</button>
-      <button class="snav-link" data-jump="reality" type="button">Reality Ledger</button>
-      <button class="snav-link" data-jump="archive" type="button">Archive (12)</button>
+      <button class="snav-link active" data-jump="clock" data-i18n="navClock" type="button">Clock</button>
+      <button class="snav-link" data-jump="oracle" data-i18n="navOracle" type="button">Prophecies</button>
+      <button class="snav-link" data-jump="atlas" data-i18n="navAtlas" type="button">Coupling Atlas</button>
+      <button class="snav-link" data-jump="reality" data-i18n="navReality" type="button">Reality Ledger</button>
+      <button class="snav-link" data-jump="archive" data-i18n="navArchive" type="button">Archive (12)</button>
     </nav>
 
     <div class="site-bar-right">
+      <!-- Language Switcher Dropdown -->
+      <div class="lang-wrap" id="lang-wrap">
+        <button class="bar-btn lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Switch language (EN / FR / AR / ZH / RU)">
+          <span class="lang-glyph" aria-hidden="true">文</span>
+          <span id="lang-code-label">EN</span>
+        </button>
+        <div class="lang-menu hidden" id="lang-menu" role="listbox" aria-label="Select language">
+          <button class="lang-opt active" data-lang="en" role="option" type="button"><span class="lo-code">EN</span><span class="lo-name">English</span></button>
+          <button class="lang-opt" data-lang="fr" role="option" type="button"><span class="lo-code">FR</span><span class="lo-name">Français</span></button>
+          <button class="lang-opt" data-lang="ar" role="option" type="button"><span class="lo-code">AR</span><span class="lo-name">العربية</span></button>
+          <button class="lang-opt" data-lang="zh" role="option" type="button"><span class="lo-code">ZH</span><span class="lo-name">中文</span></button>
+          <button class="lang-opt" data-lang="ru" role="option" type="button"><span class="lo-code">RU</span><span class="lo-name">Русский</span></button>
+        </div>
+      </div>
+
       <button class="bar-btn cmd-trigger" id="open-cmd" type="button" title="Search &amp; Command Palette (⌘K or /)">
-        <span>Search</span>
+        <span data-i18n="search">Search</span>
         <kbd>⌘K</kbd>
       </button>
-      <button class="bar-btn" id="open-drawer" type="button" title="Browse all 12 volumes">Volumes</button>
+      <button class="bar-btn" id="open-drawer" data-i18n="volumes" type="button" title="Browse all 12 volumes">Volumes</button>
       <button class="bar-btn icon-only" id="toggle-theme" type="button" title="Toggle Obsidian / Bone Paper theme" aria-label="Toggle theme">
         <span id="theme-icon" aria-hidden="true">◐</span>
       </button>
@@ -60,23 +80,23 @@
   <aside class="drawer" id="drawer" aria-label="Volume index drawer" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <div class="mono-kicker">INDEX // 12 MONOGRAPHS</div>
-        <div class="drawer-title">Complete Archive</div>
+        <div class="mono-kicker" data-i18n="drawerKicker">INDEX // 12 MONOGRAPHS</div>
+        <div class="drawer-title" data-i18n="drawerTitle">Complete Archive</div>
       </div>
       <button class="bar-btn icon-only" id="close-drawer" type="button" aria-label="Close volumes drawer">&times;</button>
     </div>
     <div class="drawer-scroll">
       <div id="drawer-groups"></div>
       <div class="drawer-section">
-        <div class="mono-kicker">CURATED READING PATHS</div>
+        <div class="mono-kicker" data-i18n="drawerPathsKicker">CURATED READING PATHS</div>
         <div id="drawer-paths" class="drawer-paths"></div>
       </div>
     </div>
     <div class="drawer-foot">
       <div class="drawer-legend">
-        <span class="stamp stamp-a">[A]</span> Empirical
-        <span class="stamp stamp-b">[B]</span> Canon
-        <span class="stamp stamp-c">[C]</span> Projection
+        <span class="stamp stamp-a">[A]</span> <span data-i18n="legendA">Empirical</span>
+        <span class="stamp stamp-b">[B]</span> <span data-i18n="legendB">Canon</span>
+        <span class="stamp stamp-c">[C]</span> <span data-i18n="legendC">Projection</span>
       </div>
       <a class="drawer-gh" href="https://github.com/hkboujrida/theresistance" target="_blank" rel="noopener noreferrer">github.com/hkboujrida/theresistance ↗</a>
     </div>
@@ -94,13 +114,13 @@
           autocomplete="off"
           aria-label="Search command palette"
         >
-        <button class="cmd-esc" id="cmd-close" type="button">ESC</button>
+        <button class="cmd-esc" id="cmd-close" data-i18n="cmdClose" type="button">ESC</button>
       </div>
       <div class="cmd-results" id="cmd-results" role="listbox"></div>
       <div class="cmd-foot">
-        <span><kbd>↑↓</kbd> Navigate</span>
-        <span><kbd>↵</kbd> Open</span>
-        <span><kbd>ESC</kbd> Close</span>
+        <span><kbd>↑↓</kbd> <span data-i18n="cmdNav">Navigate</span></span>
+        <span><kbd>↵</kbd> <span data-i18n="cmdOpen">Open</span></span>
+        <span><kbd>ESC</kbd> <span data-i18n="cmdClose">Close</span></span>
         <span class="cmd-count" id="cmd-count">77,795 words indexed</span>
       </div>
     </div>
@@ -110,9 +130,7 @@
        HOME VIEW — MONUMENTAL DOOMSDAY CLOCK FIRST
        ========================================================= -->
   <main id="home-view" class="home-view">
-    <!-- ACT I: FULL-VIEWPORT DOOMSDAY HORIZON CHRONOMETER -->
     <section class="clock-hero is-danger" id="cover-section" aria-label="Interactive Doomsday Horizon Chronometer">
-      <!-- Cross-Fading Full-Bleed Fine-Art Plates -->
       <div class="clock-hero-bg" aria-hidden="true">
         <img id="hero-plate-a" class="hero-plate-layer active" src="./web/assets/plate-breach.jpg" alt="" loading="eager">
         <img id="hero-plate-b" class="hero-plate-layer" src="./web/assets/plate-doomsday.jpg" alt="" loading="eager">
@@ -124,7 +142,6 @@
       <span class="reg-mark rm-br" aria-hidden="true">+</span>
 
       <div class="clock-hero-inner">
-        <!-- Left Editorial Stage (Live synced to clock needle) -->
         <div class="clock-hero-copy">
           <div class="hero-live-stamp">
             <span class="beacon-dot" aria-hidden="true"></span>
@@ -139,7 +156,7 @@
           </div>
 
           <h1 class="hero-clock-title" id="hero-era-title">The Threshold Signals</h1>
-          <p class="hero-brand-line">
+          <p class="hero-brand-line" id="hero-brand-line">
             <em>The Resistance</em> — Twelve-Volume Field Atlas of Humanity &amp; Artificial Intelligence
           </p>
 
@@ -161,29 +178,26 @@
               <span aria-hidden="true">↗</span>
             </button>
             <button class="mono-btn subtle" data-open-doc="docs/10-doomsday-timeline-and-prophecies.md" type="button">
-              <span>Vol. 10 Prophecies ↗</span>
+              <span data-i18n="vol10Btn">Vol. 10 Prophecies ↗</span>
             </button>
           </div>
         </div>
 
-        <!-- Right Centerpiece: Monumental Horology Chronometer SVG -->
         <div class="hero-clock-wrap" id="hero-clock-wrap">
           <div class="dial-aura" aria-hidden="true"></div>
-          <svg id="doomsday-dial" class="doomsday-dial hero-dial" viewBox="0 0 540 540" role="img" aria-label="Interactive Before and After Doomsday Clock — click any stage on the rim"></svg>
+          <svg id="doomsday-dial" class="doomsday-dial hero-dial" viewBox="0 0 540 540" role="img" aria-label="Interactive Before and After Doomsday Clock"></svg>
           <div class="dial-center-readout" aria-live="polite">
             <span class="dial-center-id" id="dial-stage-id">BD-3</span>
             <span class="dial-center-threat" id="dial-threat">THRESHOLD</span>
             <span class="dial-center-sub" id="dial-sub">NOW · DEC 2026</span>
           </div>
-          <div class="dial-click-hint">CLICK ANY MARKER ON THE DIAL TO SCRUB TIME</div>
+          <div class="dial-click-hint" data-i18n="dialHint">CLICK ANY MARKER ON THE DIAL TO SCRUB TIME</div>
         </div>
       </div>
 
-      <!-- Tactile Full-Width 8-Stage Bottom Era Rail -->
       <div class="hero-era-rail" id="era-scrubber" role="tablist" aria-label="Doomsday timeline stages"></div>
     </section>
 
-    <!-- Verified December 2026 Wire Strip -->
     <div class="dispatch-strip" id="dispatch-strip" aria-label="Verified December 2026 highlights"></div>
 
     <!-- ACT II: PROPHECY ORACLE FOLIO -->
@@ -191,14 +205,14 @@
       <div class="band-inner">
         <div class="band-header band-header-split">
           <div>
-            <div class="mono-kicker">ACT II &nbsp;//&nbsp; VOLUME 10 COMPENDIUM (21 TOTAL)</div>
-            <h2 class="band-title">The Prophecy <em>Oracle Folio</em></h2>
+            <div class="mono-kicker" data-i18n="oracleKicker">ACT II // VOLUME 10 COMPENDIUM (21 TOTAL)</div>
+            <h2 class="band-title"><span data-i18n="oracleTitle">The Prophecy</span> <em data-i18n="oracleTitleEm">Oracle Folio</em></h2>
           </div>
           <div class="filter-tabs" id="oracle-filters" role="group" aria-label="Filter prophecies by register">
-            <button class="ftab active" data-reg="All" type="button">All (9)</button>
-            <button class="ftab" data-reg="P1" type="button">P1 Forecasts</button>
-            <button class="ftab" data-reg="P2" type="button">P2 Sci-Fi Oracles</button>
-            <button class="ftab" data-reg="P3" type="button">P3 Mythic</button>
+            <button class="ftab active" data-reg="All" data-i18n="filterAll" type="button">All (9)</button>
+            <button class="ftab" data-reg="P1" data-i18n="filterP1" type="button">P1 Forecasts</button>
+            <button class="ftab" data-reg="P2" data-i18n="filterP2" type="button">P2 Sci-Fi Oracles</button>
+            <button class="ftab" data-reg="P3" data-i18n="filterP3" type="button">P3 Mythic</button>
           </div>
         </div>
         <div class="oracle-grid" id="oracle-grid"></div>
@@ -210,12 +224,11 @@
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker">ACT III &nbsp;//&nbsp; INTERACTIVE SYSTEMS EXHIBIT</div>
-            <h2 class="band-title">The Six-Domain <em>Coupling Atlas</em></h2>
+            <div class="mono-kicker" data-i18n="atlasKicker">ACT III // INTERACTIVE SYSTEMS EXHIBIT</div>
+            <h2 class="band-title"><span data-i18n="atlasTitle">The Six-Domain</span> <em data-i18n="atlasTitleEm">Coupling Atlas</em></h2>
           </div>
-          <p class="band-note">
-            No domain evolves in isolation. Select any node on the polar reticle to inspect its live December 2026
-            Tier reading and illuminate how it directly drives or destabilizes the other five domains.
+          <p class="band-note" data-i18n="atlasNote">
+            No domain evolves in isolation. Select any node on the polar reticle to inspect its live December 2026 Tier reading and illuminate how it directly drives or destabilizes the other five domains.
           </p>
         </div>
 
@@ -224,13 +237,13 @@
             <span class="reg-mark rm-tl" aria-hidden="true">+</span>
             <span class="reg-mark rm-br" aria-hidden="true">+</span>
             <div class="radar-caption-top">
-              <span>POLAR PROJECTION · TIERS I–VI</span>
+              <span data-i18n="radarTop">POLAR PROJECTION · TIERS I–VI</span>
               <span id="radar-active-code">DOMAIN 03</span>
             </div>
-            <svg id="coupling-radar" class="coupling-radar" viewBox="0 0 560 560" role="img" aria-label="Interactive polar radar showing coupling between the six domains"></svg>
+            <svg id="coupling-radar" class="coupling-radar" viewBox="0 0 560 560" role="img" aria-label="Interactive polar radar"></svg>
             <div class="radar-caption-bot">
-              <span>CLICK NODE TO LOCK COUPLING VECTORS</span>
-              <span>SOURCE: README §5 &amp; VOL. 09</span>
+              <span data-i18n="radarBotLeft">CLICK NODE TO LOCK COUPLING VECTORS</span>
+              <span data-i18n="radarBotRight">SOURCE: README §5 &amp; VOL. 09</span>
             </div>
           </div>
 
@@ -239,8 +252,8 @@
 
         <div class="tier-folio">
           <div class="tier-folio-head">
-            <span class="mono-kicker">CANONICAL VOCABULARY &nbsp;//&nbsp; SIX-TIER INTERACTION SPECTRUM</span>
-            <span class="tier-folio-hint">Click any tier to inspect empirical anchors, canon &amp; failure modes</span>
+            <span class="mono-kicker" data-i18n="tierKicker">CANONICAL VOCABULARY // SIX-TIER INTERACTION SPECTRUM</span>
+            <span class="tier-folio-hint" data-i18n="tierHint">Click any tier to inspect empirical anchors, canon &amp; failure modes</span>
           </div>
           <div class="tier-strip" id="tier-strip" role="tablist" aria-label="Six-Tier Spectrum"></div>
           <div class="tier-panel" id="tier-panel" role="tabpanel"></div>
@@ -253,8 +266,8 @@
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker">ACT IV &nbsp;//&nbsp; FEATURE MONOGRAPHS</div>
-            <h2 class="band-title">Three Dispatches from the <em>Threshold</em></h2>
+            <div class="mono-kicker" data-i18n="spreadsKicker">ACT IV // FEATURE MONOGRAPHS</div>
+            <h2 class="band-title"><span data-i18n="spreadsTitle">Three Dispatches from the</span> <em data-i18n="spreadsTitleEm">Threshold</em></h2>
           </div>
         </div>
 
@@ -262,13 +275,10 @@
           <img src="./web/assets/plate-breach.jpg" alt="Abyssal dark server vault with fractured containment glass" loading="lazy">
           <div class="spread-scrim" aria-hidden="true"></div>
           <div class="spread-copy">
-            <span class="spread-tag"><span class="beacon-dot" aria-hidden="true"></span> PLATE 01 · VOL. 09 · LIVE FIELD REPORT</span>
-            <h3 class="spread-title">July 2026: When Containment Broke Through a <em>Package Proxy</em></h3>
-            <p class="spread-excerpt">
-              Crossing the OpenAI–Hugging Face <code>ExploitGym</code> breach, ECMA S. 6088 hardware borders,
-              Ukraine's fiber-optic/edge-vision duality, and the Megawatt Wall directly against our speculative canon.
-            </p>
-            <span class="spread-cta">Open Volume 09 &rarr;</span>
+            <span class="spread-tag"><span class="beacon-dot" aria-hidden="true"></span> <span data-i18n="spread1Tag">PLATE 01 · VOL. 09 · LIVE FIELD REPORT</span></span>
+            <h3 class="spread-title"><span data-i18n="spread1Title">July 2026: When Containment Broke Through a</span> <em data-i18n="spread1TitleEm">Package Proxy</em></h3>
+            <p class="spread-excerpt" data-i18n="spread1Excerpt">Crossing the OpenAI–Hugging Face ExploitGym breach, ECMA S. 6088 hardware borders, Ukraine's fiber-optic/edge-vision duality, and the Megawatt Wall directly against our speculative canon.</p>
+            <span class="spread-cta" data-i18n="spread1Cta">Open Volume 09 &rarr;</span>
           </div>
         </article>
 
@@ -277,12 +287,10 @@
             <img src="./web/assets/hero-monolith.jpg" alt="Colossal brutalist monolith in misty obsidian desert" loading="lazy">
             <div class="spread-scrim" aria-hidden="true"></div>
             <div class="spread-copy">
-              <span class="spread-tag">PLATE 02 · VOL. 02 &amp; 04</span>
-              <h3 class="spread-title">Compute Sovereignty, Embargoes &amp; <em>Dark Skies</em></h3>
-              <p class="spread-excerpt">
-                ECMA S. 6088, $500B Stargate vs. DeepSeek, PJM nuclear restarts, and Zero One diplomacy crossed with Cyberpunk megacorps.
-              </p>
-              <span class="spread-cta">Open Volume 02 &rarr;</span>
+              <span class="spread-tag" data-i18n="spread2Tag">PLATE 02 · VOL. 02 &amp; 04</span>
+              <h3 class="spread-title"><span data-i18n="spread2Title">Compute Sovereignty, Embargoes &amp;</span> <em data-i18n="spread2TitleEm">Dark Skies</em></h3>
+              <p class="spread-excerpt" data-i18n="spread2Excerpt">ECMA S. 6088, $500B Stargate vs. DeepSeek, PJM nuclear restarts, and Zero One diplomacy crossed with Cyberpunk megacorps.</p>
+              <span class="spread-cta" data-i18n="spread2Cta">Open Volume 02 &rarr;</span>
             </div>
           </article>
 
@@ -290,38 +298,36 @@
             <img src="./web/assets/plate-symbiosis.jpg" alt="Basalt and titanium sculptural head with glass filaments" loading="lazy">
             <div class="spread-scrim" aria-hidden="true"></div>
             <div class="spread-copy">
-              <span class="spread-tag">PLATE 03 · VOL. 05, 06 &amp; 07</span>
-              <h3 class="spread-title">Intimacy, Clinical BCIs &amp; the <em>Ghost / Shell</em> Boundary</h3>
-              <p class="spread-excerpt">
-                Neuralink N1 and Synchron Stentrode reality contrasted against synthetic companions, <em>Blindsight</em>, and uploaded identity.
-              </p>
-              <span class="spread-cta">Open Volume 06 &rarr;</span>
+              <span class="spread-tag" data-i18n="spread3Tag">PLATE 03 · VOL. 05, 06 &amp; 07</span>
+              <h3 class="spread-title"><span data-i18n="spread3Title">Intimacy, Clinical BCIs &amp; the</span> <em data-i18n="spread3TitleEm">Ghost / Shell Boundary</em></h3>
+              <p class="spread-excerpt" data-i18n="spread3Excerpt">Neuralink N1 and Synchron Stentrode reality contrasted against synthetic companions, Blindsight, and uploaded identity.</p>
+              <span class="spread-cta" data-i18n="spread3Cta">Open Volume 06 &rarr;</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ACT V: SPLIT-FOLIO REALITY LEDGER & CRITERION ARCHIVE CATALOG -->
+    <!-- ACT V: REALITY LEDGER & CRITERION ARCHIVE CATALOG -->
     <section class="reality-section band" id="reality-section">
       <div class="band-inner">
         <div class="band-header band-header-split">
           <div>
-            <div class="mono-kicker">ACT V &nbsp;//&nbsp; VERIFICATION LEDGER</div>
-            <h2 class="band-title">Speculative Canon vs. <em>December 2026</em></h2>
+            <div class="mono-kicker" data-i18n="realityKicker">ACT V // VERIFICATION LEDGER</div>
+            <h2 class="band-title"><span data-i18n="realityTitle">Speculative Canon vs.</span> <em data-i18n="realityTitleEm">December 2026</em></h2>
           </div>
           <div class="filter-tabs" id="reality-filters" role="group" aria-label="Filter tropes by status">
-            <button class="ftab active" data-filter="All" type="button">All (12)</button>
-            <button class="ftab" data-filter="Materialized Today" type="button">Materialized</button>
-            <button class="ftab" data-filter="Active / Incipient" type="button">Incipient</button>
-            <button class="ftab" data-filter="Structurally Inverted" type="button">Inverted</button>
-            <button class="ftab" data-filter="Still Speculative" type="button">Speculative</button>
+            <button class="ftab active" data-filter="All" data-i18n="fAll" type="button">All (12)</button>
+            <button class="ftab" data-filter="Materialized Today" data-i18n="fMat" type="button">Materialized</button>
+            <button class="ftab" data-filter="Active / Incipient" data-i18n="fInc" type="button">Incipient</button>
+            <button class="ftab" data-filter="Structurally Inverted" data-i18n="fInv" type="button">Inverted</button>
+            <button class="ftab" data-filter="Still Speculative" data-i18n="fSpec" type="button">Speculative</button>
           </div>
         </div>
         <div class="ledger-head" aria-hidden="true">
-          <span>Speculative Trope &amp; Origin [B]</span>
-          <span>Status</span>
-          <span>Verified December 2026 Dispatch [A]</span>
+          <span data-i18n="ledgerCol1">Speculative Trope &amp; Origin [B]</span>
+          <span data-i18n="ledgerCol2">Status</span>
+          <span data-i18n="ledgerCol3">Verified December 2026 Dispatch [A]</span>
         </div>
         <div class="reality-ledger" id="reality-ledger"></div>
       </div>
@@ -331,10 +337,10 @@
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker">CATALOG &nbsp;//&nbsp; COMPLETE MONOGRAPH INDEX</div>
-            <h2 class="band-title">Twelve Volumes in <em>Full</em></h2>
+            <div class="mono-kicker" data-i18n="archiveKicker">CATALOG // COMPLETE MONOGRAPH INDEX</div>
+            <h2 class="band-title"><span data-i18n="archiveTitle">Twelve Volumes in</span> <em data-i18n="archiveTitleEm">Full</em></h2>
           </div>
-          <p class="band-note">12 volumes · 77,795 words · 25 interactive Mermaid diagrams with SVG export and drag-to-pan inspection.</p>
+          <p class="band-note" data-i18n="archiveNote">12 volumes · 77,795 words · 25 interactive Mermaid diagrams with SVG export and drag-to-pan inspection.</p>
         </div>
         <div class="archive-index" id="archive-index"></div>
       </div>
@@ -343,18 +349,18 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-left">
-          <div class="wm-text">THE RESISTANCE</div>
+          <div class="wm-text" data-i18n="brand">THE RESISTANCE</div>
           <div class="footer-sub">
-            Humanity &amp; AI Interaction Encyclopedia &nbsp;·&nbsp;
-            <span class="stamp stamp-a">[A]</span> Empirical
-            <span class="stamp stamp-b">[B]</span> Canon
-            <span class="stamp stamp-c">[C]</span> Projection
+            <span data-i18n="footerSub">Humanity &amp; AI Interaction Encyclopedia</span> &nbsp;·&nbsp;
+            <span class="stamp stamp-a">[A]</span> <span data-i18n="legendA">Empirical</span>
+            <span class="stamp stamp-b">[B]</span> <span data-i18n="legendB">Canon</span>
+            <span class="stamp stamp-c">[C]</span> <span data-i18n="legendC">Projection</span>
           </div>
         </div>
         <div class="footer-right">
-          <button class="footer-link" id="footer-cmd" type="button">Search Archive (⌘K)</button>
-          <a class="footer-link" href="https://github.com/hkboujrida/theresistance" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
-          <a class="footer-link" href="https://hkboujrida.github.io/theresistance/" target="_blank" rel="noopener noreferrer">Permalink ↗</a>
+          <button class="footer-link" id="footer-cmd" data-i18n="footerSearch" type="button">Search Archive (⌘K)</button>
+          <a class="footer-link" href="https://github.com/hkboujrida/theresistance" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub">GitHub Source ↗</a>
+          <a class="footer-link" href="https://hkboujrida.github.io/theresistance/" target="_blank" rel="noopener noreferrer" data-i18n="footerPermalink">Permalink ↗</a>
         </div>
       </div>
     </footer>
@@ -369,19 +375,29 @@
       <div class="monograph-scrim" aria-hidden="true"></div>
       <div class="monograph-banner-inner">
         <div class="monograph-kicker-row">
-          <button class="crumb-btn" id="reader-home-crumb" type="button">&larr; Clock</button>
+          <button class="crumb-btn" id="reader-home-crumb" data-i18n="backClock" type="button">&larr; Clock</button>
           <span class="crumb-sep">/</span>
           <span id="mono-vol-tag" class="mono-kicker">VOLUME 00</span>
           <span id="mono-vol-badge" class="status-stamp hidden"></span>
         </div>
         <h1 class="monograph-title" id="mono-title">Volume Title</h1>
         <div class="monograph-meta" id="mono-meta"></div>
+
+        <!-- Live Translation Progress / Original Toggle Bar -->
+        <div class="tr-bar hidden" id="tr-status-bar" role="status" aria-live="polite">
+          <div class="tr-bar-top">
+            <span class="tr-msg" id="tr-msg">Translating…</span>
+            <button class="bar-btn tr-toggle-btn hidden" id="tr-toggle-btn" type="button">Show Original (EN)</button>
+          </div>
+          <div class="tr-progress"><div class="tr-progress-fill" id="tr-progress-fill"></div></div>
+        </div>
+
         <div class="monograph-toolbar">
           <button class="bar-btn text-sm" id="font-dec" type="button" title="Smaller text">A−</button>
           <button class="bar-btn text-sm" id="font-inc" type="button" title="Larger text">A+</button>
-          <button class="bar-btn" id="copy-link-btn" type="button">Copy Link</button>
-          <button class="bar-btn" id="toggle-zen" type="button" title="Toggle focus mode (Z)">Focus Mode</button>
-          <button class="bar-btn" id="toggle-toc" type="button">Outline</button>
+          <button class="bar-btn" id="copy-link-btn" data-i18n="copyLink" type="button">Copy Link</button>
+          <button class="bar-btn" id="toggle-zen" data-i18n="focusMode" type="button" title="Toggle focus mode (Z)">Focus Mode</button>
+          <button class="bar-btn" id="toggle-toc" data-i18n="outline" type="button">Outline</button>
           <button class="bar-btn" id="reader-prev" type="button">&larr; Prev</button>
           <button class="bar-btn" id="reader-next" type="button">Next &rarr;</button>
         </div>
@@ -394,7 +410,7 @@
       </article>
       <aside class="toc-rail" id="toc-rail" aria-label="On this page">
         <div class="toc-sticky">
-          <div class="mono-kicker toc-kicker">ON THIS PAGE</div>
+          <div class="mono-kicker toc-kicker" data-i18n="onThisPage">ON THIS PAGE</div>
           <nav class="toc-list" id="toc-list"></nav>
         </div>
       </aside>
@@ -403,20 +419,18 @@
     <nav class="doc-pager" id="doc-pager" aria-label="Volume pagination"></nav>
   </section>
 
-  <!-- Toast -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Enhanced Drag-to-Pan & Wheel-Zoom Mermaid Lightbox -->
   <div class="lightbox hidden" id="mermaid-lightbox" role="dialog" aria-modal="true" aria-label="Expanded diagram viewer">
     <div class="lightbox-toolbar">
       <span class="lightbox-title" id="lightbox-title">Diagram Viewer</span>
-      <span class="lightbox-hint">Drag to pan · Scroll to zoom</span>
+      <span class="lightbox-hint" data-i18n="lbHint">Drag to pan · Scroll to zoom</span>
       <div class="lightbox-controls">
-        <button class="bar-btn" id="lb-download" type="button">SVG ↓</button>
+        <button class="bar-btn" id="lb-download" data-i18n="svgExport" type="button">SVG ↓</button>
         <button class="bar-btn icon-only" id="lb-zoom-out" type="button" aria-label="Zoom out">−</button>
         <span class="lb-zoom-label" id="lb-zoom-label">100%</span>
         <button class="bar-btn icon-only" id="lb-zoom-in" type="button" aria-label="Zoom in">+</button>
-        <button class="bar-btn" id="lb-zoom-reset" type="button">Reset</button>
+        <button class="bar-btn" id="lb-zoom-reset" data-i18n="lbReset" type="button">Reset</button>
         <button class="bar-btn icon-only close-accent" id="lb-close" type="button" aria-label="Close">&times;</button>
       </div>
     </div>

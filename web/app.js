@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DOCS = [
+  const BASE_DOCS = [
     { id: "IDX", path: "README.md", shortLabel: "Master Portal & Index", title: "Human–AI Interaction Encyclopedia — Master Portal", group: "Portal & Reference", desc: "Architecture map, Six-Tier quick reference, curated reading paths, and cross-domain coupling matrix.", badge: "" },
     { id: "00", path: "docs/00-methodology-and-taxonomy.md", shortLabel: "Methodology & Taxonomy", title: "Volume 00 — Methodology, Epistemic Framework & Taxonomy", group: "Portal & Reference", desc: "Three-layer epistemic model ([A]/[B]/[C]), Six-Tier Spectrum, five analytical axes, and 44-term glossary.", badge: "" },
     { id: "01", path: "docs/01-evolution-and-comparative-timeline.md", shortLabel: "Evolution & Timeline", title: "Volume 01 — Evolution & Comparative Dual-Track Timeline", group: "Portal & Reference", desc: "Six-epoch dual-track chronology from pre-1950 automata through 2026 and branching divergence horizons.", badge: "" },
@@ -16,7 +16,7 @@
     { id: "10", path: "docs/10-doomsday-timeline-and-prophecies.md", shortLabel: "Doomsday & Prophecies", title: "Volume 10 — Before / After Doomsday Timeline & Prophecies", group: "Live & Eschatology Capstones", desc: "BD-6 → T-0 → AD-5 chronology anchored to Dec 2026 with 21 technical, speculative & mythic prophecies.", badge: "BD / T-0 / AD" },
   ];
 
-  const READING_PATHS = [
+  const BASE_PATHS = [
     { name: "Path 0 · Live 2026 Crossover", seq: "09 → 00 → 02–07", start: "docs/09-contemporary-crossover-2026.md" },
     { name: "Path 1 · Policy & Geopolitics", seq: "00 → 01 → 02 → 07 → 08", start: "docs/02-politics-governance-and-geopolitics.md" },
     { name: "Path 2 · Warfare & Resilience", seq: "00 → 03 → 04 → 02", start: "docs/03-warfare-cyber-and-asymmetric-conflict.md" },
@@ -26,19 +26,84 @@
     { name: "Path 6 · Doomsday & Prophecies", seq: "10 → 09 → 04 → 07 → 08", start: "docs/10-doomsday-timeline-and-prophecies.md" },
   ];
 
-  const DOC_MAP = new Map(DOCS.map((d) => [d.path, d]));
-  const ORDER = DOCS.map((d) => d.path);
+  const EN_UI_FALLBACK = {
+    brand: "THE RESISTANCE",
+    edition: "ED. 2026.12",
+    navClock: "Clock",
+    navOracle: "Prophecies",
+    navAtlas: "Coupling Atlas",
+    navReality: "Reality Ledger",
+    navArchive: "Archive (12)",
+    search: "Search",
+    volumes: "Volumes",
+    cmdPlaceholder: "Search all 12 volumes, prophecies, concepts, or jump to a dossier…",
+    cmdNav: "Navigate",
+    cmdOpen: "Open",
+    cmdClose: "ESC",
+    cmdIndexed: "77,795 words indexed",
+    cmdQuickHeader: "QUICK ACTIONS & VOLUMES",
+    cmdReturnCover: "Return to Doomsday Clock",
+    cmdToggleTheme: "Toggle Theme (Obsidian / Bone Paper)",
+    cmdMatching: "MATCHING VOLUMES",
+    cmdNoMatch: "NO MATCHES FOR",
+    liveChronoPrefix: "LIVE CHRONOMETER",
+    brandLine: "The Resistance — Twelve-Volume Field Atlas of Humanity & Artificial Intelligence",
+    playSweep: "Play Sweep",
+    stopSweep: "Stop Sweep",
+    vol10Btn: "Vol. 10 Prophecies ↗",
+    dialHint: "CLICK ANY MARKER ON THE DIAL TO SCRUB TIME",
+    dossierCouplingsLbl: "DOWNSTREAM COUPLING VECTORS",
+    dossierOpenVol: "Open Volume",
+    tierInspect: "Inspect linked volume →",
+    tierColA: "Real-World Anchors [A]",
+    tierColB: "Literary Mirrors [B]",
+    tierColC: "Failure Mode [C]",
+    backClock: "← Clock",
+    copyLink: "Copy Link",
+    linkCopied: "Direct link copied",
+    focusMode: "Focus Mode",
+    focusOn: "Focus mode on (Z / Esc)",
+    focusOff: "Focus mode off",
+    outline: "Outline",
+    prev: "← Prev",
+    next: "Next →",
+    onThisPage: "ON THIS PAGE",
+    noSubheadings: "No subheadings",
+    wordsLbl: "WORDS",
+    minReadLbl: "MIN READ",
+    diagramsLbl: "DIAGRAMS",
+    inspectPan: "Inspect / Pan",
+    svgExport: "SVG ↓",
+    svgDownloaded: "SVG diagram exported",
+    lbHint: "Drag to pan · Scroll to zoom",
+    lbReset: "Reset",
+    translatingBanner: "Translating document live…",
+    translatedLive: "Live browser translation",
+    translatedStatic: "Pre-translated via CI/CD",
+    showOriginal: "Show Original (EN)",
+    showTranslated: "Show Translated",
+    translateFailed: "Live translation partially unavailable — showing English fallback.",
+    groups: { "Portal & Reference": "Portal & Reference", "Six Core Domains": "Six Core Domains", "Live & Eschatology Capstones": "Live & Eschatology Capstones" },
+    statuses: { "Materialized Today": "Materialized Today", "Active / Incipient": "Active / Incipient", "Structurally Inverted": "Structurally Inverted", "Still Speculative": "Still Speculative" },
+  };
+
+  const DOC_MAP = new Map(BASE_DOCS.map((d) => [d.path, d]));
+  const ORDER = BASE_DOCS.map((d) => d.path);
   const STAMP_MAP = {
     "[A]": "stamp-a", "[B]": "stamp-b", "[C]": "stamp-c", "[A/C]": "stamp-ac", "[B/C]": "stamp-bc",
     "P1": "stamp-a", "P2": "stamp-b", "P3": "stamp-c", "BD-3": "stamp-doom", "T-0": "stamp-doom",
   };
   const DATA = window.__PORTAL_DATA__ || {};
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const SUPPORTED_LANGS = ["en", "fr", "ar", "zh", "ru"];
 
   // DOM refs
   const scrollRule = document.getElementById("scroll-rule");
   const wordmarkHome = document.getElementById("wordmark-home");
   const siteNav = document.getElementById("site-nav");
+  const langBtn = document.getElementById("lang-btn");
+  const langCodeLabel = document.getElementById("lang-code-label");
+  const langMenu = document.getElementById("lang-menu");
   const openCmdBtn = document.getElementById("open-cmd");
   const openDrawerBtn = document.getElementById("open-drawer");
   const closeDrawerBtn = document.getElementById("close-drawer");
@@ -58,12 +123,6 @@
 
   const homeView = document.getElementById("home-view");
   const readerView = document.getElementById("reader-view");
-  const dispatchStrip = document.getElementById("dispatch-strip");
-  const radarSvg = document.getElementById("coupling-radar");
-  const radarActiveCode = document.getElementById("radar-active-code");
-  const domainDossier = document.getElementById("domain-dossier");
-  const tierStrip = document.getElementById("tier-strip");
-  const tierPanel = document.getElementById("tier-panel");
   const heroSection = document.getElementById("cover-section");
   const heroPlateA = document.getElementById("hero-plate-a");
   const heroPlateB = document.getElementById("hero-plate-b");
@@ -72,6 +131,7 @@
   const heroEraSpan = document.getElementById("hero-era-span");
   const heroEraRegs = document.getElementById("hero-era-regs");
   const heroEraTitle = document.getElementById("hero-era-title");
+  const heroBrandLine = document.getElementById("hero-brand-line");
   const heroEraSummary = document.getElementById("hero-era-summary");
   const heroEraProphecy = document.getElementById("hero-era-prophecy");
   const heroOpenActive = document.getElementById("hero-open-active");
@@ -84,6 +144,12 @@
   const dialStageId = document.getElementById("dial-stage-id");
   const dialThreat = document.getElementById("dial-threat");
   const eraScrubber = document.getElementById("era-scrubber");
+  const dispatchStrip = document.getElementById("dispatch-strip");
+  const radarSvg = document.getElementById("coupling-radar");
+  const radarActiveCode = document.getElementById("radar-active-code");
+  const domainDossier = document.getElementById("domain-dossier");
+  const tierStrip = document.getElementById("tier-strip");
+  const tierPanel = document.getElementById("tier-panel");
   const oracleFilters = document.getElementById("oracle-filters");
   const oracleGrid = document.getElementById("oracle-grid");
   const realityFilters = document.getElementById("reality-filters");
@@ -96,6 +162,10 @@
   const monoVolBadge = document.getElementById("mono-vol-badge");
   const monoTitle = document.getElementById("mono-title");
   const monoMeta = document.getElementById("mono-meta");
+  const trStatusBar = document.getElementById("tr-status-bar");
+  const trMsg = document.getElementById("tr-msg");
+  const trToggleBtn = document.getElementById("tr-toggle-btn");
+  const trProgressFill = document.getElementById("tr-progress-fill");
   const readerGrid = document.getElementById("reader-grid");
   const docContent = document.getElementById("doc-content");
   const docPager = document.getElementById("doc-pager");
@@ -117,11 +187,15 @@
   const lbZoomIn = document.getElementById("lb-zoom-in");
   const lbZoomOut = document.getElementById("lb-zoom-out");
   const lbZoomReset = document.getElementById("lb-zoom-reset");
-  const lbZoomLabel = document.getElementById("lb-zoom-label");
   const lbClose = document.getElementById("lb-close");
+  const lbZoomLabel = document.getElementById("lb-zoom-label");
 
+  // App state
+  let currentLang = "en";
   let activeMode = "home";
   let currentPath = "README.md";
+  let showOriginalEn = false;
+  let activeTrAbort = null;
   let currentDiagrams = [];
   let activeLightboxEntry = null;
   let mermaidLibPromise = null;
@@ -130,39 +204,105 @@
   let readerSize = 16.5;
   let toastTimer = null;
 
-  // Lightbox pan/zoom state
-  let lbScale = 1;
-  let lbX = 0;
-  let lbY = 0;
-  let lbDragging = false;
-  let lbStartX = 0;
-  let lbStartY = 0;
+  let activeEraIdx = 3; // BD-3
+  let activeDomainId = "03"; // Warfare
+  let activeTierIdx = 1; // Tier II
+  let activeOracleReg = "All";
+  let activeRealityFilter = "All";
 
-  // Command palette state
+  let sweepTimer = null;
+  let clockInterval = null;
+  let activePlateSlot = "a";
+  let currentHeroPlateSrc = "./web/assets/plate-breach.jpg";
+
+  let lbScale = 1, lbX = 0, lbY = 0, lbDragging = false, lbStartX = 0, lbStartY = 0;
   let cmdItems = [];
   let cmdSelectedIdx = 0;
+
+  // Store original EN HTML nodes for data-i18n revert
+  const enI18nDefaults = {};
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    enI18nDefaults[el.dataset.i18n] = el.textContent;
+  });
+
+  // Translation helpers
+  function getPack() {
+    if (currentLang === "en") return null;
+    return (window.__I18N__ && window.__I18N__[currentLang]) || null;
+  }
+  function t(key) {
+    const pack = getPack();
+    if (pack && pack.ui && pack.ui[key] !== undefined) return pack.ui[key];
+    if (EN_UI_FALLBACK[key] !== undefined) return EN_UI_FALLBACK[key];
+    return enI18nDefaults[key] || key;
+  }
+  function getDocInfo(path) {
+    const base = DOC_MAP.get(path);
+    const pack = getPack();
+    const loc = pack && pack.docs && pack.docs[path];
+    if (!loc) return base;
+    return { ...base, shortLabel: loc.shortLabel || base.shortLabel, title: loc.title || base.title, desc: loc.desc || base.desc, badge: loc.badge !== undefined ? loc.badge : base.badge };
+  }
+  function getGroupLabel(g) {
+    const pack = getPack();
+    return (pack && pack.ui && pack.ui.groups && pack.ui.groups[g]) || g;
+  }
+  function getStatusLabel(s) {
+    const pack = getPack();
+    return (pack && pack.ui && pack.ui.statuses && pack.ui.statuses[s]) || s;
+  }
+  function getDispatches() {
+    const base = DATA.DISPATCHES || [];
+    const loc = getPack()?.dispatches;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i] } : item));
+  }
+  function getDoomsdayNodes() {
+    const base = DATA.DOOMSDAY_NODES || [];
+    const loc = getPack()?.doomsday;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i], id: item.id, dialAngle: item.dialAngle, plate: item.plate, danger: item.danger, isCurrent: item.isCurrent, doc: item.doc, registers: item.registers } : item));
+  }
+  function getProphecies() {
+    const base = DATA.PROPHECY_DECK || [];
+    const loc = getPack()?.prophecies;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i], register: item.register, doc: item.doc } : item));
+  }
+  function getDomains() {
+    const base = DATA.COUPLING_MATRIX || [];
+    const loc = getPack()?.domains;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i], id: item.id, angleDeg: item.angleDeg, tierNum: item.tierNum, gauge: item.gauge, doc: item.doc, plate: item.plate } : item));
+  }
+  function getTiers() {
+    const base = DATA.TIERS || [];
+    const loc = getPack()?.tiers;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i], num: item.num, doc: item.doc } : item));
+  }
+  function getReality() {
+    const base = DATA.REALITY_CARDS || [];
+    const loc = getPack()?.reality;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i], status: item.status, doc: item.doc } : item));
+  }
+  function getPaths() {
+    const loc = getPack()?.paths;
+    return BASE_PATHS.map((p, i) => (loc && loc[i] ? { ...p, name: loc[i].name || p.name } : p));
+  }
 
   function esc(str) {
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
     return el;
   }
-
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.remove("hidden");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2300);
   }
-
   function slugify(text) {
-    return text.toLowerCase().trim().replace(/[`*_~]/g, "").replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+    return text.toLowerCase().trim().replace(/[`*_~]/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s+/g, "-").replace(/-+/g, "-");
   }
-
   function resolveRelativePath(baseDocPath, href) {
     const clean = href.split("#")[0].split("?")[0];
     if (!clean || /^(https?:|mailto:|file:|data:)/i.test(clean)) return null;
@@ -171,12 +311,10 @@
     const out = [...base];
     for (const part of clean.replace(/\\/g, "/").split("/")) {
       if (!part || part === ".") continue;
-      if (part === "..") { if (out.length) out.pop(); }
-      else out.push(part);
+      if (part === "..") { if (out.length) out.pop(); } else out.push(part);
     }
     return out.join("/");
   }
-
   function parseRoute() {
     const h = window.location.hash || "";
     const m = h.match(/^#doc=(.+)$/);
@@ -195,13 +333,61 @@
 
   function initPrefs() {
     let theme = "dark";
+    let lang = "en";
     try {
       theme = localStorage.getItem("res_mono_theme") || "dark";
       const fs = parseFloat(localStorage.getItem("res_mono_fs"));
       if (Number.isFinite(fs)) setFontSize(fs);
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      const savedLang = localStorage.getItem("res_mono_lang");
+      if (urlLang && SUPPORTED_LANGS.includes(urlLang)) lang = urlLang;
+      else if (savedLang && SUPPORTED_LANGS.includes(savedLang)) lang = savedLang;
     } catch { /* ignore */ }
     document.documentElement.setAttribute("data-theme", theme);
     themeIcon.textContent = theme === "dark" ? "◐" : "◑";
+    currentLang = lang;
+  }
+
+  function applyStaticUiStrings() {
+    const pack = getPack();
+    const dir = pack?.meta?.dir || "ltr";
+    document.documentElement.setAttribute("lang", currentLang);
+    document.documentElement.setAttribute("dir", dir);
+    langCodeLabel.textContent = currentLang.toUpperCase();
+    langMenu.querySelectorAll(".lang-opt").forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      el.textContent = currentLang === "en" ? enI18nDefaults[k] : t(k);
+    });
+    cmdInput.placeholder = t("cmdPlaceholder");
+    heroBrandLine.textContent = t("brandLine");
+    if (sweepTimer === null) sweepLabel.textContent = t("playSweep");
+    else sweepLabel.textContent = t("stopSweep");
+    updateLiveChronometer();
+  }
+
+  function setLanguage(lang) {
+    if (!SUPPORTED_LANGS.includes(lang)) return;
+    currentLang = lang;
+    showOriginalEn = false;
+    try { localStorage.setItem("res_mono_lang", lang); } catch { /* ignore */ }
+    langMenu.classList.add("hidden");
+    langBtn.setAttribute("aria-expanded", "false");
+
+    applyStaticUiStrings();
+    buildDrawer();
+    buildDispatchStrip();
+    buildDoomsdayDial({ skipIntroSweep: true });
+    buildOracleFolio();
+    buildCouplingRadar();
+    buildTierStrip();
+    buildRealityLedger();
+    buildArchiveIndex();
+
+    if (activeMode === "doc") {
+      showDoc(currentPath);
+    }
   }
 
   function toggleTheme() {
@@ -214,16 +400,8 @@
   }
 
   // Drawer
-  function openDrawer() {
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-    drawerBackdrop.classList.remove("hidden");
-  }
-  function closeDrawer() {
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-    drawerBackdrop.classList.add("hidden");
-  }
+  function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); drawerBackdrop.classList.remove("hidden"); }
+  function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.add("hidden"); }
 
   function buildDrawer() {
     const groups = ["Portal & Reference", "Six Core Domains", "Live & Eschatology Capstones"];
@@ -231,24 +409,22 @@
     for (const g of groups) {
       const h = document.createElement("div");
       h.className = "drawer-group-title";
-      h.textContent = g;
+      h.textContent = getGroupLabel(g);
       drawerGroups.appendChild(h);
-      for (const doc of DOCS.filter((d) => d.group === g)) {
+      for (const base of BASE_DOCS.filter((d) => d.group === g)) {
+        const doc = getDocInfo(base.path);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "drawer-item";
         btn.dataset.path = doc.path;
-        const badgeHtml = doc.badge
-          ? `<span class="drawer-tag${doc.id === "10" ? " gold" : ""}">${esc(doc.badge)}</span>`
-          : "";
+        const badgeHtml = doc.badge ? `<span class="drawer-tag${doc.id === "10" ? " gold" : ""}">${esc(doc.badge)}</span>` : "";
         btn.innerHTML = `<span class="drawer-num">${esc(doc.id)}</span><span class="drawer-label">${esc(doc.shortLabel)}</span>${badgeHtml}`;
         btn.addEventListener("click", () => { navigateToDoc(doc.path); closeDrawer(); });
         drawerGroups.appendChild(btn);
       }
     }
-
     drawerPaths.innerHTML = "";
-    for (const rp of READING_PATHS) {
+    for (const rp of getPaths()) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "drawer-path-btn";
@@ -256,6 +432,7 @@
       btn.addEventListener("click", () => { navigateToDoc(rp.start); closeDrawer(); });
       drawerPaths.appendChild(btn);
     }
+    syncDrawerActive();
   }
 
   function syncDrawerActive() {
@@ -264,13 +441,10 @@
     });
   }
 
-  // =========================================================================
-  // ACT I: DISPATCH STRIP
-  // =========================================================================
+  // Dispatch Strip
   function buildDispatchStrip() {
-    const list = DATA.DISPATCHES || [];
     dispatchStrip.innerHTML = "";
-    for (const item of list) {
+    for (const item of getDispatches()) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "dispatch-cell";
@@ -282,168 +456,11 @@
     }
   }
 
-  // =========================================================================
-  // ACT II: INTERACTIVE POLAR SIX-DOMAIN COUPLING RADAR
-  // =========================================================================
-  function buildCouplingRadar() {
-    const domains = DATA.COUPLING_MATRIX || [];
-    if (!domains.length) return;
-    const cx = 280;
-    const cy = 280;
-    const maxR = 198;
-    const ringCount = 6;
-    const tierNames = ["I", "II", "III", "IV", "V", "VI"];
-
-    const coords = new Map();
-    domains.forEach((d) => {
-      const rad = (d.angleDeg * Math.PI) / 180;
-      const r = (d.tierNum / 6) * maxR;
-      coords.set(d.id, {
-        x: cx + r * Math.cos(rad),
-        y: cy + r * Math.sin(rad),
-        lx: cx + (maxR + 34) * Math.cos(rad),
-        ly: cy + (maxR + 34) * Math.sin(rad),
-        ax: cx + maxR * Math.cos(rad),
-        ay: cy + maxR * Math.sin(rad),
-        anchor: Math.cos(rad) > 0.25 ? "start" : Math.cos(rad) < -0.25 ? "end" : "middle",
-      });
-    });
-
-    radarSvg.innerHTML = "";
-    // Concentric rings
-    for (let i = 1; i <= ringCount; i += 1) {
-      const r = (i / ringCount) * maxR;
-      radarSvg.appendChild(svgEl("circle", { cx, cy, r, class: "radar-ring" }));
-      const lbl = svgEl("text", { x: cx + 6, y: cy - r + 11, class: "radar-ring-lbl" });
-      lbl.textContent = `TIER ${tierNames[i - 1]}`;
-      radarSvg.appendChild(lbl);
-    }
-    // Radial axes
-    domains.forEach((d) => {
-      const c = coords.get(d.id);
-      radarSvg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: c.ax, y2: c.ay, class: "radar-axis" }));
-    });
-    // Center reticle
-    radarSvg.appendChild(svgEl("circle", { cx, cy, r: 3, fill: "var(--ink-dim)" }));
-
-    // Coupling Bezier arcs layer
-    const arcGroup = svgEl("g", { id: "radar-arcs" });
-    const arcs = [];
-    for (let i = 0; i < domains.length; i += 1) {
-      for (let j = i + 1; j < domains.length; j += 1) {
-        const a = domains[i];
-        const b = domains[j];
-        const ca = coords.get(a.id);
-        const cb = coords.get(b.id);
-        const mx = (ca.x + cb.x) / 2;
-        const my = (ca.y + cb.y) / 2;
-        const pullX = mx + (cx - mx) * 0.42;
-        const pullY = my + (cy - my) * 0.42;
-        const path = svgEl("path", {
-          d: `M ${ca.x.toFixed(1)} ${ca.y.toFixed(1)} Q ${pullX.toFixed(1)} ${pullY.toFixed(1)} ${cb.x.toFixed(1)} ${cb.y.toFixed(1)}`,
-          class: "radar-arc",
-        });
-        arcGroup.appendChild(path);
-        arcs.push({ el: path, a: a.id, b: b.id });
-      }
-    }
-    radarSvg.appendChild(arcGroup);
-
-    // Domain Nodes
-    const nodeGroups = new Map();
-    domains.forEach((d) => {
-      const c = coords.get(d.id);
-      const g = svgEl("g", { class: "radar-node-g", tabindex: "0", role: "button", "aria-label": d.fullName });
-      g.appendChild(svgEl("circle", { cx: c.x, cy: c.y, r: 22, class: "radar-node-halo" }));
-      g.appendChild(svgEl("circle", { cx: c.x, cy: c.y, r: 7, class: "radar-node-dot" }));
-      const txt = svgEl("text", { x: c.lx, y: c.ly + 4, "text-anchor": c.anchor, class: "radar-node-txt" });
-      txt.textContent = `${d.id} ${d.name}`;
-      g.appendChild(txt);
-      g.addEventListener("click", () => selectDomain(d.id));
-      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectDomain(d.id); } });
-      radarSvg.appendChild(g);
-      nodeGroups.set(d.id, g);
-    });
-
-    const byId = new Map(domains.map((d) => [d.id, d]));
-
-    function selectDomain(id) {
-      const d = byId.get(id);
-      if (!d) return;
-      radarActiveCode.textContent = `DOMAIN ${d.id}`;
-      nodeGroups.forEach((g, nid) => g.classList.toggle("active", nid === id));
-      arcs.forEach((arc) => arc.el.classList.toggle("hot", arc.a === id || arc.b === id));
-
-      const couplingRows = Object.entries(d.couplings)
-        .map(([tid, desc]) => {
-          const td = byId.get(tid);
-          return `<div class="dd-c-row"><span class="dd-c-target">→ ${esc(tid)} ${esc(td ? td.name : "")}</span><span class="dd-c-desc">${esc(desc)}</span></div>`;
-        })
-        .join("");
-
-      domainDossier.innerHTML =
-        `<div class="dd-top"><span class="mono-kicker">VOLUME ${esc(d.id)} // DEC 2026</span><span class="dd-tier">${esc(d.tierLabel)}</span></div>` +
-        `<h3 class="dd-title">${esc(d.fullName)}</h3>` +
-        `<div class="dd-gauge-row"><div class="dd-gauge"><div class="dd-gauge-fill" style="width:${d.gauge}%"></div></div><span class="dd-gauge-num">${d.gauge}/100</span></div>` +
-        `<p class="dd-flash">${esc(d.flashpoint)}</p>` +
-        `<div class="dd-mirror">${esc(d.mirror)}</div>` +
-        `<div class="mono-kicker dd-couplings-lbl">DOWNSTREAM COUPLING VECTORS</div>` +
-        `<div class="dd-couplings">${couplingRows}</div>` +
-        `<button type="button" class="mono-btn primary dd-cta" data-open-doc="${esc(d.doc)}">Open Volume ${esc(d.id)} ↗</button>`;
-
-      domainDossier.querySelector("[data-open-doc]").addEventListener("click", (ev) => {
-        navigateToDoc(ev.currentTarget.dataset.openDoc);
-      });
-    }
-
-    selectDomain("03"); // Default spotlight on Warfare (highest active Dec 2026 tier vector)
-  }
-
-  // Horizontal Six-Tier Spectrum Strip
-  function buildTierStrip() {
-    const tiers = DATA.TIERS || [];
-    if (!tiers.length) return;
-    let activeIdx = 1;
-
-    function renderPanel(idx) {
-      const t = tiers[idx];
-      tierPanel.innerHTML =
-        `<div class="tp-main"><h3>${esc(t.label)}</h3><p>${esc(t.summary)}</p><button type="button" class="tp-link" data-open-doc="${esc(t.doc)}">Inspect linked volume &rarr;</button></div>` +
-        `<div><div class="tp-col-k">Real-World Anchors [A]</div><div class="tp-col-v">${esc(t.realWorld)}</div></div>` +
-        `<div><div class="tp-col-k">Literary Mirrors [B]</div><div class="tp-col-v">${esc(t.literary)}</div></div>` +
-        `<div><div class="tp-col-k">Failure Mode [C]</div><div class="tp-col-v">${esc(t.failureMode)}</div></div>`;
-      tierPanel.querySelector("[data-open-doc]").addEventListener("click", (ev) => navigateToDoc(ev.currentTarget.dataset.openDoc));
-    }
-
-    tierStrip.innerHTML = "";
-    tiers.forEach((t, idx) => {
-      const short = t.label.split("—")[1]?.trim() || t.label;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `tier-cell${idx === activeIdx ? " active" : ""}`;
-      btn.innerHTML = `<span class="tc-num">${esc(t.num)}</span><span class="tc-name">${esc(short)}</span><span class="tc-status">${esc(t.status)}</span>`;
-      btn.addEventListener("click", () => {
-        activeIdx = idx;
-        tierStrip.querySelectorAll(".tier-cell").forEach((c, i) => c.classList.toggle("active", i === idx));
-        renderPanel(idx);
-      });
-      tierStrip.appendChild(btn);
-    });
-    renderPanel(activeIdx);
-  }
-
-  // Live chronometer & sweep state
-  let sweepTimer = null;
-  let clockInterval = null;
-  let activePlateSlot = "a";
-  let currentHeroPlateSrc = "./web/assets/plate-breach.jpg";
-
   function updateLiveChronometer() {
     if (!liveChronometer) return;
     const now = new Date();
     const pad = (n) => String(n).padStart(2, "0");
-    const stamp = `${now.getUTCFullYear()}.${pad(now.getUTCMonth() + 1)}.${pad(now.getUTCDate())} · ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())} UTC`;
-    liveChronometer.textContent = `LIVE CHRONOMETER · ${stamp}`;
+    liveChronometer.textContent = `${t("liveChronoPrefix")} · ${now.getUTCFullYear()}.${pad(now.getUTCMonth() + 1)}.${pad(now.getUTCDate())} · ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())} UTC`;
   }
 
   function swapHeroPlate(src) {
@@ -457,22 +474,21 @@
     activePlateSlot = activePlateSlot === "a" ? "b" : "a";
   }
 
-  // =========================================================================
-  // ACT I: MONUMENTAL 540x540 HOROLOGY DOOMSDAY CLOCK
-  // =========================================================================
-  function buildDoomsdayDial() {
-    const nodes = DATA.DOOMSDAY_NODES || [];
+  function stopSweep() {
+    if (sweepTimer !== null) { clearTimeout(sweepTimer); sweepTimer = null; }
+    playSweepBtn.classList.remove("playing");
+    sweepIcon.innerHTML = "&#9654;";
+    sweepLabel.textContent = t("playSweep");
+  }
+
+  // Doomsday Clock
+  let selectEraFn = null;
+  function buildDoomsdayDial(opts = {}) {
+    const nodes = getDoomsdayNodes();
     if (!nodes.length) return;
-
-    const cx = 270;
-    const cy = 270;
-    const rOuter = 232;
-    const rTickIn = 212;
-    const rAzimuth = 252;
-
+    const cx = 270, cy = 270, rOuter = 232, rTickIn = 212, rAzimuth = 252;
     doomsdayDial.innerHTML = "";
 
-    // Glow filter
     const defs = svgEl("defs");
     const glow = svgEl("filter", { id: "vermilion-glow", x: "-30%", y: "-30%", width: "160%", height: "160%" });
     glow.appendChild(svgEl("feGaussianBlur", { stdDeviation: "4.5", result: "blur" }));
@@ -483,32 +499,21 @@
     defs.appendChild(glow);
     doomsdayDial.appendChild(defs);
 
-    // Slowly counter-rotating outer azimuth ring
     const orbit = svgEl("g", { class: "azimuth-orbit" });
     orbit.appendChild(svgEl("circle", { cx, cy, r: rAzimuth, fill: "none", stroke: "var(--line)", "stroke-width": "1", "stroke-dasharray": "2 8" }));
     for (let deg = 0; deg < 360; deg += 45) {
       const rad = ((deg - 90) * Math.PI) / 180;
-      const t = svgEl("text", {
-        x: cx + (rAzimuth + 12) * Math.cos(rad),
-        y: cy + (rAzimuth + 12) * Math.sin(rad) + 3,
-        "text-anchor": "middle",
-        fill: "var(--ink-dim)",
-        "font-family": "var(--font-mono)",
-        "font-size": "7.5",
-        opacity: "0.7",
-      });
-      t.textContent = `${String(deg).padStart(3, "0")}°`;
-      orbit.appendChild(t);
+      const tx = svgEl("text", { x: cx + (rAzimuth + 12) * Math.cos(rad), y: cy + (rAzimuth + 12) * Math.sin(rad) + 3, "text-anchor": "middle", fill: "var(--ink-dim)", "font-family": "var(--font-mono)", "font-size": "7.5", opacity: "0.7" });
+      tx.textContent = `${String(deg).padStart(3, "0")}°`;
+      orbit.appendChild(tx);
     }
     doomsdayDial.appendChild(orbit);
 
-    // Main architectural dial rings
     doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter, fill: "rgba(9,9,11,0.34)", stroke: "var(--line-strong)", "stroke-width": "1.2" }));
     doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter - 28, fill: "none", stroke: "var(--line)", "stroke-width": "1", "stroke-dasharray": "2 5" }));
     doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: 108, fill: "rgba(9,9,11,0.52)", stroke: "var(--line-strong)", "stroke-width": "1" }));
     doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: 96, fill: "none", stroke: "var(--line)", "stroke-width": "0.8", "stroke-dasharray": "1 4" }));
 
-    // Vernier precision ticks every 2.5 deg across the active arc (-135 to +140)
     for (let deg = -135; deg <= 140; deg += 2.5) {
       const rad = ((deg - 90) * Math.PI) / 180;
       const isMajor = deg % 30 === 0;
@@ -524,45 +529,21 @@
       }));
     }
 
-    // Glowing Signal-Vermilion Danger Arc (BD-3 → T-0)
     const dStart = ((26 - 90) * Math.PI) / 180;
     const dEnd = ((90 - 90) * Math.PI) / 180;
-    const dr = rOuter + 6;
-    doomsdayDial.appendChild(svgEl("path", {
-      d: `M ${(cx + dr * Math.cos(dStart)).toFixed(1)} ${(cy + dr * Math.sin(dStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dEnd)).toFixed(1)} ${(cy + dr * Math.sin(dEnd)).toFixed(1)}`,
-      fill: "none",
-      stroke: "var(--signal)",
-      "stroke-width": "3.5",
-      filter: "url(#vermilion-glow)",
-    }));
-
-    // Subtle Archival Gold pre-warning arc (BD-6 → BD-3)
     const pStart = ((-124 - 90) * Math.PI) / 180;
-    doomsdayDial.appendChild(svgEl("path", {
-      d: `M ${(cx + dr * Math.cos(pStart)).toFixed(1)} ${(cy + dr * Math.sin(pStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dStart)).toFixed(1)} ${(cy + dr * Math.sin(dStart)).toFixed(1)}`,
-      fill: "none",
-      stroke: "var(--gold)",
-      "stroke-width": "1.6",
-      opacity: "0.55",
-    }));
+    const dr = rOuter + 6;
+    doomsdayDial.appendChild(svgEl("path", { d: `M ${(cx + dr * Math.cos(dStart)).toFixed(1)} ${(cy + dr * Math.sin(dStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dEnd)).toFixed(1)} ${(cy + dr * Math.sin(dEnd)).toFixed(1)}`, fill: "none", stroke: "var(--signal)", "stroke-width": "3.5", filter: "url(#vermilion-glow)" }));
+    doomsdayDial.appendChild(svgEl("path", { d: `M ${(cx + dr * Math.cos(pStart)).toFixed(1)} ${(cy + dr * Math.sin(pStart)).toFixed(1)} A ${dr} ${dr} 0 0 1 ${(cx + dr * Math.cos(dStart)).toFixed(1)} ${(cy + dr * Math.sin(dStart)).toFixed(1)}`, fill: "none", stroke: "var(--gold)", "stroke-width": "1.6", opacity: "0.55" }));
 
-    // Directly clickable Era Nodes on the clock rim
     const nodeGroups = [];
     nodes.forEach((n, idx) => {
       const rad = ((n.dialAngle - 90) * Math.PI) / 180;
-      const nr = rOuter - 48;
-      const lr = rOuter - 76;
-      const nx = cx + nr * Math.cos(rad);
-      const ny = cy + nr * Math.sin(rad);
-      const lx = cx + lr * Math.cos(rad);
-      const ly = cy + lr * Math.sin(rad) + 3.5;
-
-      const g = svgEl("g", {
-        class: `dial-node-g${n.isCurrent ? " is-now" : ""}${n.id === "T-0" ? " is-zero" : ""}`,
-        tabindex: "0",
-        role: "button",
-        "aria-label": `${n.id}: ${n.title}`,
-      });
+      const nx = cx + (rOuter - 48) * Math.cos(rad);
+      const ny = cy + (rOuter - 48) * Math.sin(rad);
+      const lx = cx + (rOuter - 76) * Math.cos(rad);
+      const ly = cy + (rOuter - 76) * Math.sin(rad) + 3.5;
+      const g = svgEl("g", { class: `dial-node-g${n.isCurrent ? " is-now" : ""}${n.id === "T-0" ? " is-zero" : ""}`, tabindex: "0", role: "button", "aria-label": `${n.id}: ${n.title}` });
       g.appendChild(svgEl("circle", { cx: nx, cy: ny, r: 10, class: "dial-node-ring" }));
       g.appendChild(svgEl("circle", { cx: nx, cy: ny, r: 5, class: "dial-node-dot" }));
       const txt = svgEl("text", { x: lx, y: ly, "text-anchor": "middle", class: "dial-node-lbl" });
@@ -574,62 +555,16 @@
       nodeGroups.push(g);
     });
 
-    // Monumental Tapered Counterweighted Chronometer Needle
     const needle = svgEl("g", { class: "dial-needle", id: "dial-needle" });
-    needle.appendChild(svgEl("polygon", {
-      points: `${cx - 2.6},${cy - 102} ${cx},${cy - rOuter + 10} ${cx + 2.6},${cy - 102}`,
-      fill: "var(--signal)",
-      filter: "url(#vermilion-glow)",
-    }));
-    needle.appendChild(svgEl("polygon", {
-      points: `${cx - 3.5},${cy + 102} ${cx},${cy + 132} ${cx + 3.5},${cy + 102}`,
-      fill: "var(--ink-muted)",
-      opacity: "0.7",
-    }));
+    needle.appendChild(svgEl("polygon", { points: `${cx - 2.6},${cy - 102} ${cx},${cy - rOuter + 10} ${cx + 2.6},${cy - 102}`, fill: "var(--signal)", filter: "url(#vermilion-glow)" }));
+    needle.appendChild(svgEl("polygon", { points: `${cx - 3.5},${cy + 102} ${cx},${cy + 132} ${cx + 3.5},${cy + 102}`, fill: "var(--ink-muted)", opacity: "0.7" }));
     needle.appendChild(svgEl("circle", { cx, cy: cy - rOuter + 10, r: 4.2, fill: "#FFFFFF", stroke: "var(--signal)", "stroke-width": "2" }));
     doomsdayDial.appendChild(needle);
 
-    const homeIdx = Math.max(0, nodes.findIndex((n) => n.isCurrent));
-    let activeIdx = homeIdx;
-
-    function stopSweep() {
-      if (sweepTimer !== null) {
-        clearTimeout(sweepTimer);
-        sweepTimer = null;
-      }
-      playSweepBtn.classList.remove("playing");
-      sweepIcon.innerHTML = "&#9654;";
-      sweepLabel.textContent = "Play Sweep";
-    }
-
-    function scheduleNextSweep() {
-      const delay = nodes[activeIdx].isCurrent ? 3400 : nodes[activeIdx].id === "T-0" ? 3100 : 2100;
-      sweepTimer = setTimeout(() => {
-        if (activeMode !== "home") { stopSweep(); return; }
-        const next = (activeIdx + 1) % nodes.length;
-        selectEra(next);
-        scheduleNextSweep();
-      }, delay);
-    }
-
-    function toggleSweep() {
-      if (sweepTimer !== null) {
-        stopSweep();
-      } else {
-        playSweepBtn.classList.add("playing");
-        sweepIcon.innerHTML = "&#9632;";
-        sweepLabel.textContent = "Stop Sweep";
-        selectEra((activeIdx + 1) % nodes.length);
-        scheduleNextSweep();
-      }
-    }
-
-    function selectEra(idx, opts = {}) {
-      activeIdx = idx;
+    function selectEra(idx, localOpts = {}) {
+      activeEraIdx = idx;
       const n = nodes[idx];
-      if (!opts.skipNeedle) {
-        needle.style.transform = `rotate(${n.dialAngle}deg)`;
-      }
+      if (!localOpts.skipNeedle) needle.style.transform = `rotate(${n.dialAngle}deg)`;
       dialStageId.textContent = n.id;
       dialThreat.textContent = n.threatLevel;
       dialSub.textContent = n.clockSub || n.era;
@@ -648,31 +583,30 @@
       nodeGroups.forEach((g, i) => g.classList.toggle("active", i === idx));
       eraScrubber.querySelectorAll(".era-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
     }
+    selectEraFn = selectEra;
 
     eraScrubber.innerHTML = "";
     nodes.forEach((n, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `era-btn${n.isCurrent ? " is-now" : ""}`;
-      btn.innerHTML = `<span class="era-id">${esc(n.id)}</span><span class="era-span">${esc(n.isCurrent ? "NOW · DEC 2026" : n.era)}</span>`;
+      btn.innerHTML = `<span class="era-id">${esc(n.id)}</span><span class="era-span">${esc(n.clockSub || n.era)}</span>`;
       btn.addEventListener("click", () => { stopSweep(); selectEra(idx); });
       eraScrubber.appendChild(btn);
     });
 
-    playSweepBtn.addEventListener("click", toggleSweep);
-
-    // Dramatic opening sweep from BD-6 (-124 deg) locking onto BD-3 (+26 deg)
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      selectEra(homeIdx);
+    if (opts.skipIntroSweep || reduceMotion) {
+      needle.style.transition = "transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)";
+      selectEra(activeEraIdx);
     } else {
       needle.style.transition = "none";
       needle.style.transform = `rotate(${nodes[0].dialAngle}deg)`;
-      selectEra(homeIdx, { skipNeedle: true });
+      selectEra(activeEraIdx, { skipNeedle: true });
       requestAnimationFrame(() => {
         setTimeout(() => {
           needle.style.transition = "transform 1.65s cubic-bezier(0.16, 1, 0.3, 1)";
-          needle.style.transform = `rotate(${nodes[homeIdx].dialAngle}deg)`;
+          needle.style.transform = `rotate(${nodes[activeEraIdx].dialAngle}deg)`;
         }, 160);
       });
     }
@@ -681,8 +615,31 @@
     if (!clockInterval) clockInterval = setInterval(updateLiveChronometer, 1000);
   }
 
+  function scheduleNextSweep() {
+    const nodes = getDoomsdayNodes();
+    const delay = nodes[activeEraIdx].isCurrent ? 3400 : nodes[activeEraIdx].id === "T-0" ? 3100 : 2100;
+    sweepTimer = setTimeout(() => {
+      if (activeMode !== "home") { stopSweep(); return; }
+      const next = (activeEraIdx + 1) % nodes.length;
+      if (selectEraFn) selectEraFn(next);
+      scheduleNextSweep();
+    }, delay);
+  }
+  playSweepBtn.addEventListener("click", () => {
+    const nodes = getDoomsdayNodes();
+    if (sweepTimer !== null) stopSweep();
+    else {
+      playSweepBtn.classList.add("playing");
+      sweepIcon.innerHTML = "&#9632;";
+      sweepLabel.textContent = t("stopSweep");
+      if (selectEraFn) selectEraFn((activeEraIdx + 1) % nodes.length);
+      scheduleNextSweep();
+    }
+  });
+
+  // Oracle Folio
   function buildOracleFolio() {
-    const deck = DATA.PROPHECY_DECK || [];
+    const deck = getProphecies();
     function draw(reg) {
       oracleGrid.innerHTML = "";
       const list = reg === "All" ? deck : deck.filter((p) => p.register === reg);
@@ -699,56 +656,174 @@
         oracleGrid.appendChild(card);
       }
     }
-    draw("All");
     oracleFilters.querySelectorAll(".ftab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        oracleFilters.querySelectorAll(".ftab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        draw(tab.dataset.reg);
+      tab.classList.toggle("active", tab.dataset.reg === activeOracleReg);
+    });
+    draw(activeOracleReg);
+  }
+  oracleFilters.querySelectorAll(".ftab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeOracleReg = tab.dataset.reg;
+      buildOracleFolio();
+    });
+  });
+
+  // Polar Coupling Radar
+  function buildCouplingRadar() {
+    const domains = getDomains();
+    if (!domains.length) return;
+    const cx = 280, cy = 280, maxR = 198;
+    const tierNames = ["I", "II", "III", "IV", "V", "VI"];
+    const coords = new Map();
+    domains.forEach((d) => {
+      const rad = (d.angleDeg * Math.PI) / 180;
+      const r = (d.tierNum / 6) * maxR;
+      coords.set(d.id, {
+        x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad),
+        lx: cx + (maxR + 34) * Math.cos(rad), ly: cy + (maxR + 34) * Math.sin(rad),
+        ax: cx + maxR * Math.cos(rad), ay: cy + maxR * Math.sin(rad),
+        anchor: Math.cos(rad) > 0.25 ? "start" : Math.cos(rad) < -0.25 ? "end" : "middle",
       });
     });
+
+    radarSvg.innerHTML = "";
+    for (let i = 1; i <= 6; i += 1) {
+      const r = (i / 6) * maxR;
+      radarSvg.appendChild(svgEl("circle", { cx, cy, r, class: "radar-ring" }));
+      const lbl = svgEl("text", { x: cx + 6, y: cy - r + 11, class: "radar-ring-lbl" });
+      lbl.textContent = `TIER ${tierNames[i - 1]}`;
+      radarSvg.appendChild(lbl);
+    }
+    domains.forEach((d) => {
+      const c = coords.get(d.id);
+      radarSvg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: c.ax, y2: c.ay, class: "radar-axis" }));
+    });
+    radarSvg.appendChild(svgEl("circle", { cx, cy, r: 3, fill: "var(--ink-dim)" }));
+
+    const arcGroup = svgEl("g");
+    const arcs = [];
+    for (let i = 0; i < domains.length; i += 1) {
+      for (let j = i + 1; j < domains.length; j += 1) {
+        const a = domains[i], b = domains[j];
+        const ca = coords.get(a.id), cb = coords.get(b.id);
+        const mx = (ca.x + cb.x) / 2, my = (ca.y + cb.y) / 2;
+        const path = svgEl("path", { d: `M ${ca.x.toFixed(1)} ${ca.y.toFixed(1)} Q ${(mx + (cx - mx) * 0.42).toFixed(1)} ${(my + (cy - my) * 0.42).toFixed(1)} ${cb.x.toFixed(1)} ${cb.y.toFixed(1)}`, class: "radar-arc" });
+        arcGroup.appendChild(path);
+        arcs.push({ el: path, a: a.id, b: b.id });
+      }
+    }
+    radarSvg.appendChild(arcGroup);
+
+    const nodeGroups = new Map();
+    const byId = new Map(domains.map((d) => [d.id, d]));
+
+    function selectDomain(id) {
+      activeDomainId = id;
+      const d = byId.get(id) || domains[0];
+      radarActiveCode.textContent = `${d.id} · ${d.name.toUpperCase()}`;
+      nodeGroups.forEach((g, nid) => g.classList.toggle("active", nid === d.id));
+      arcs.forEach((arc) => arc.el.classList.toggle("hot", arc.a === d.id || arc.b === d.id));
+
+      const rows = Object.entries(d.couplings).map(([tid, desc]) => {
+        const td = byId.get(tid);
+        return `<div class="dd-c-row"><span class="dd-c-target">→ ${esc(tid)} ${esc(td ? td.name : "")}</span><span class="dd-c-desc">${esc(desc)}</span></div>`;
+      }).join("");
+
+      domainDossier.innerHTML =
+        `<div class="dd-top"><span class="mono-kicker">VOL. ${esc(d.id)} // DEC 2026</span><span class="dd-tier">${esc(d.tierLabel)}</span></div>` +
+        `<h3 class="dd-title">${esc(d.fullName)}</h3>` +
+        `<div class="dd-gauge-row"><div class="dd-gauge"><div class="dd-gauge-fill" style="width:${d.gauge}%"></div></div><span class="dd-gauge-num">${d.gauge}/100</span></div>` +
+        `<p class="dd-flash">${esc(d.flashpoint)}</p>` +
+        `<div class="dd-mirror">${esc(d.mirror)}</div>` +
+        `<div class="mono-kicker dd-couplings-lbl">${esc(t("dossierCouplingsLbl"))}</div>` +
+        `<div class="dd-couplings">${rows}</div>` +
+        `<button type="button" class="mono-btn primary dd-cta" data-open-doc="${esc(d.doc)}">${esc(t("dossierOpenVol"))} ${esc(d.id)} ↗</button>`;
+      domainDossier.querySelector("[data-open-doc]").addEventListener("click", (ev) => navigateToDoc(ev.currentTarget.dataset.openDoc));
+    }
+
+    domains.forEach((d) => {
+      const c = coords.get(d.id);
+      const g = svgEl("g", { class: "radar-node-g", tabindex: "0", role: "button", "aria-label": d.fullName });
+      g.appendChild(svgEl("circle", { cx: c.x, cy: c.y, r: 22, class: "radar-node-halo" }));
+      g.appendChild(svgEl("circle", { cx: c.x, cy: c.y, r: 7, class: "radar-node-dot" }));
+      const txt = svgEl("text", { x: c.lx, y: c.ly + 4, "text-anchor": c.anchor, class: "radar-node-txt" });
+      txt.textContent = `${d.id} ${d.name}`;
+      g.appendChild(txt);
+      g.addEventListener("click", () => selectDomain(d.id));
+      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectDomain(d.id); } });
+      radarSvg.appendChild(g);
+      nodeGroups.set(d.id, g);
+    });
+
+    selectDomain(activeDomainId);
   }
 
-  // =========================================================================
-  // ACT V: REALITY LEDGER & CRITERION ARCHIVE INDEX
-  // =========================================================================
+  // Six-Tier Spectrum Strip
+  function buildTierStrip() {
+    const tiers = getTiers();
+    if (!tiers.length) return;
+    function renderPanel(idx) {
+      const ti = tiers[idx];
+      tierPanel.innerHTML =
+        `<div class="tp-main"><h3>${esc(ti.label)}</h3><p>${esc(ti.summary)}</p><button type="button" class="tp-link" data-open-doc="${esc(ti.doc)}">${esc(t("tierInspect"))}</button></div>` +
+        `<div><div class="tp-col-k">${esc(t("tierColA"))}</div><div class="tp-col-v">${esc(ti.realWorld)}</div></div>` +
+        `<div><div class="tp-col-k">${esc(t("tierColB"))}</div><div class="tp-col-v">${esc(ti.literary)}</div></div>` +
+        `<div><div class="tp-col-k">${esc(t("tierColC"))}</div><div class="tp-col-v">${esc(ti.failureMode)}</div></div>`;
+      tierPanel.querySelector("[data-open-doc]").addEventListener("click", (ev) => navigateToDoc(ev.currentTarget.dataset.openDoc));
+    }
+    tierStrip.innerHTML = "";
+    tiers.forEach((ti, idx) => {
+      const short = ti.label.split("—")[1]?.trim() || ti.label;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `tier-cell${idx === activeTierIdx ? " active" : ""}`;
+      btn.innerHTML = `<span class="tc-num">${esc(ti.num)}</span><span class="tc-name">${esc(short)}</span><span class="tc-status">${esc(ti.status)}</span>`;
+      btn.addEventListener("click", () => {
+        activeTierIdx = idx;
+        tierStrip.querySelectorAll(".tier-cell").forEach((c, i) => c.classList.toggle("active", i === idx));
+        renderPanel(idx);
+      });
+      tierStrip.appendChild(btn);
+    });
+    renderPanel(activeTierIdx);
+  }
+
+  // Reality Ledger
   function buildRealityLedger() {
-    const cards = DATA.REALITY_CARDS || [];
+    const cards = getReality();
     const stCls = {
       "Materialized Today": "st-mat",
       "Active / Incipient": "st-inc",
       "Structurally Inverted": "st-inv",
       "Still Speculative": "st-spec",
     };
-    function draw(filter) {
-      realityLedger.innerHTML = "";
-      const list = filter === "All" ? cards : cards.filter((c) => c.status === filter);
-      for (const c of list) {
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "ledger-row";
-        row.innerHTML =
-          `<div><span class="lr-trope">${esc(c.trope)}</span><span class="lr-origin">${esc(c.origin)}</span></div>` +
-          `<span class="lr-status ${stCls[c.status] || "st-inv"}">${esc(c.status)}</span>` +
-          `<div class="lr-evidence">${esc(c.evidence)}</div>`;
-        row.addEventListener("click", () => navigateToDoc(c.doc));
-        realityLedger.appendChild(row);
-      }
-    }
-    draw("All");
     realityFilters.querySelectorAll(".ftab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        realityFilters.querySelectorAll(".ftab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        draw(tab.dataset.filter);
-      });
+      tab.classList.toggle("active", tab.dataset.filter === activeRealityFilter);
     });
+    realityLedger.innerHTML = "";
+    const list = activeRealityFilter === "All" ? cards : cards.filter((c) => c.status === activeRealityFilter);
+    for (const c of list) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "ledger-row";
+      row.innerHTML =
+        `<div><span class="lr-trope">${esc(c.trope)}</span><span class="lr-origin">${esc(c.origin)}</span></div>` +
+        `<span class="lr-status ${stCls[c.status] || "st-inv"}">${esc(getStatusLabel(c.status))}</span>` +
+        `<div class="lr-evidence">${esc(c.evidence)}</div>`;
+      row.addEventListener("click", () => navigateToDoc(c.doc));
+      realityLedger.appendChild(row);
+    }
   }
+  realityFilters.querySelectorAll(".ftab").forEach((tab) => {
+    tab.addEventListener("click", () => { activeRealityFilter = tab.dataset.filter; buildRealityLedger(); });
+  });
 
+  // Archive Index
   function buildArchiveIndex() {
     const bundle = window.__ENCYCLOPEDIA_DOCS__ || {};
     archiveIndex.innerHTML = "";
-    for (const doc of DOCS) {
+    for (const base of BASE_DOCS) {
+      const doc = getDocInfo(base.path);
       const raw = bundle[doc.path] || "";
       const words = raw ? (raw.match(/\b[\p{L}\p{N}]+\b/gu) || []).length : 0;
       const diagrams = raw ? (raw.match(/```mermaid/g) || []).length : 0;
@@ -757,147 +832,111 @@
       row.className = "arch-row";
       row.innerHTML =
         `<span class="arch-num">${esc(doc.id)}</span>` +
-        `<div><span class="arch-title">${esc(doc.shortLabel)}</span><span class="arch-group">${esc(doc.group)}${doc.badge ? ` · ${esc(doc.badge)}` : ""}</span></div>` +
+        `<div><span class="arch-title">${esc(doc.shortLabel)}</span><span class="arch-group">${esc(getGroupLabel(doc.group))}${doc.badge ? ` · ${esc(doc.badge)}` : ""}</span></div>` +
         `<span class="arch-desc">${esc(doc.desc)}</span>` +
         `<span class="arch-meta">${words ? `${words.toLocaleString()} w · ${diagrams} d` : "—"}</span>` +
-        `<span class="arch-arrow" aria-hidden="true">→</span>`;
+        `<span class="arch-arrow" aria-hidden="true">${currentLang === "ar" ? "←" : "→"}</span>`;
       row.addEventListener("click", () => navigateToDoc(doc.path));
       archiveIndex.appendChild(row);
     }
   }
 
-  // =========================================================================
-  // COMMAND PALETTE (⌘K / /)
-  // =========================================================================
-  function openCmdPalette() {
-    cmdPalette.classList.remove("hidden");
-    cmdInput.value = "";
-    renderCmdResults("");
-    setTimeout(() => cmdInput.focus(), 10);
-  }
-  function closeCmdPalette() {
-    cmdPalette.classList.add("hidden");
-  }
+  // Command Palette
+  function openCmdPalette() { cmdPalette.classList.remove("hidden"); cmdInput.value = ""; renderCmdResults(""); setTimeout(() => cmdInput.focus(), 10); }
+  function closeCmdPalette() { cmdPalette.classList.add("hidden"); }
 
   function renderCmdResults(query) {
     const q = query.trim();
     cmdItems = [];
     cmdSelectedIdx = 0;
     const frag = document.createDocumentFragment();
-
     if (q.length < 2) {
       const lbl = document.createElement("div");
       lbl.className = "cmd-section-lbl";
-      lbl.textContent = "QUICK ACTIONS & VOLUMES";
+      lbl.textContent = t("cmdQuickHeader");
       frag.appendChild(lbl);
-
-      const quick = [
-        { title: "Return to Cover (Command Bridge)", meta: "VIEW", run: () => navigateToHome() },
-        { title: "Toggle Theme (Obsidian / Bone Paper)", meta: "THEME", run: () => toggleTheme() },
-        ...DOCS.map((d) => ({ title: `${d.id} · ${d.shortLabel}`, meta: d.badge || "DOC", snip: d.desc, run: () => navigateToDoc(d.path) })),
-      ];
-      quick.forEach((item) => cmdItems.push(item));
-      cmdCount.textContent = "77,795 words indexed";
+      cmdItems.push(
+        { title: t("cmdReturnCover"), meta: "VIEW", run: () => navigateToHome("cover-section") },
+        { title: t("cmdToggleTheme"), meta: "THEME", run: () => toggleTheme() },
+        ...BASE_DOCS.map((b) => {
+          const d = getDocInfo(b.path);
+          return { title: `${d.id} · ${d.shortLabel}`, meta: d.badge || "DOC", snip: d.desc, run: () => navigateToDoc(d.path) };
+        })
+      );
+      cmdCount.textContent = t("cmdIndexed");
     } else {
       const bundle = window.__ENCYCLOPEDIA_DOCS__ || {};
       const lowerQ = q.toLowerCase();
       const hits = [];
-      for (const doc of DOCS) {
-        const raw = bundle[doc.path] || "";
+      for (const b of BASE_DOCS) {
+        const d = getDocInfo(b.path);
+        const raw = bundle[b.path] || "";
         const lower = raw.toLowerCase();
-        let count = 0;
-        let idx = 0;
-        let first = -1;
-        while ((idx = lower.indexOf(lowerQ, idx)) !== -1) {
-          if (first === -1) first = idx;
-          count += 1;
-          idx += lowerQ.length;
-        }
-        if (doc.title.toLowerCase().includes(lowerQ)) count += 2;
+        let count = 0, idx = 0, first = -1;
+        while ((idx = lower.indexOf(lowerQ, idx)) !== -1) { if (first === -1) first = idx; count += 1; idx += lowerQ.length; }
+        if (d.title.toLowerCase().includes(lowerQ) || d.shortLabel.toLowerCase().includes(lowerQ) || d.desc.toLowerCase().includes(lowerQ)) count += 2;
         if (count === 0) continue;
-        let snip = esc(doc.desc);
+        let snip = esc(d.desc);
         if (first !== -1) {
-          const s = Math.max(0, first - 44);
-          const e = Math.min(raw.length, first + q.length + 100);
+          const s = Math.max(0, first - 44), e = Math.min(raw.length, first + q.length + 100);
           const slice = raw.slice(s, e).replace(/[#*`>|]/g, " ").replace(/\s+/g, " ").trim();
           const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
           snip = (s > 0 ? "…" : "") + esc(slice).replace(re, (m) => `<mark>${m}</mark>`) + (e < raw.length ? "…" : "");
         }
-        hits.push({ doc, count, snip });
+        hits.push({ d, count, snip });
       }
       hits.sort((a, b) => b.count - a.count);
       const lbl = document.createElement("div");
       lbl.className = "cmd-section-lbl";
-      lbl.textContent = hits.length ? `${hits.length} MATCHING VOLUMES` : `NO MATCHES FOR "${q.toUpperCase()}"`;
+      lbl.textContent = hits.length ? `${hits.length} ${t("cmdMatching")}` : `${t("cmdNoMatch")} "${q}"`;
       frag.appendChild(lbl);
-      hits.forEach((h) => cmdItems.push({
-        title: `${h.doc.id} · ${h.doc.shortLabel}`,
-        meta: `${h.count} hit${h.count === 1 ? "" : "s"}`,
-        snip: h.snip,
-        isHtml: true,
-        run: () => navigateToDoc(h.doc.path),
-      }));
-      cmdCount.textContent = `${hits.length} volume${hits.length === 1 ? "" : "s"} matched`;
+      hits.forEach((h) => cmdItems.push({ title: `${h.d.id} · ${h.d.shortLabel}`, meta: `${h.count}`, snip: h.snip, isHtml: true, run: () => navigateToDoc(h.d.path) }));
+      cmdCount.textContent = `${hits.length}`;
     }
-
     cmdItems.forEach((item, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `cmd-item${idx === 0 ? " selected" : ""}`;
-      btn.setAttribute("role", "option");
-      btn.innerHTML =
-        `<div class="cmd-item-top"><span class="cmd-item-title">${esc(item.title)}</span><span class="cmd-item-meta">${esc(item.meta)}</span></div>` +
-        (item.snip ? `<div class="cmd-item-snip">${item.isHtml ? item.snip : esc(item.snip)}</div>` : "");
+      btn.innerHTML = `<div class="cmd-item-top"><span class="cmd-item-title">${esc(item.title)}</span><span class="cmd-item-meta">${esc(item.meta)}</span></div>${item.snip ? `<div class="cmd-item-snip">${item.isHtml ? item.snip : esc(item.snip)}</div>` : ""}`;
       btn.addEventListener("click", () => { item.run(); closeCmdPalette(); });
       frag.appendChild(btn);
     });
-
     cmdResults.innerHTML = "";
     cmdResults.appendChild(frag);
   }
-
   function moveCmdSelection(delta) {
     if (!cmdItems.length) return;
     cmdSelectedIdx = (cmdSelectedIdx + delta + cmdItems.length) % cmdItems.length;
-    const els = cmdResults.querySelectorAll(".cmd-item");
-    els.forEach((el, i) => {
+    cmdResults.querySelectorAll(".cmd-item").forEach((el, i) => {
       el.classList.toggle("selected", i === cmdSelectedIdx);
       if (i === cmdSelectedIdx) el.scrollIntoView({ block: "nearest" });
     });
   }
 
-  // =========================================================================
-  // READER VIEW (MAGAZINE MONOGRAPH) & MERMAID
-  // =========================================================================
-  async function loadMarkdown(docPath) {
+  // Reader + Static CI/CD + On-the-Fly Live Translation
+  async function loadEnglishMarkdown(docPath) {
     const bundle = window.__ENCYCLOPEDIA_DOCS__ || {};
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       try {
         const res = await fetch(`./${docPath}`, { cache: "no-cache" });
         if (res.ok) return await res.text();
-      } catch { /* fallback to bundle */ }
+      } catch { /* fallback */ }
     }
     if (Object.prototype.hasOwnProperty.call(bundle, docPath)) return bundle[docPath];
     throw new Error(`Could not load ${docPath}`);
   }
 
   function fallbackParse(md) {
-    const escaped = esc(md).replace(/```(\w+)?\n([\s\S]*?)```/g, (_, l, c) => `<pre><code class="language-${l || ""}">${c}</code></pre>`);
-    return escaped.split(/\n{2,}/).map((b) => {
-      if (b.startsWith("<pre>")) return b;
-      if (b.startsWith("# ")) return `<h1>${b.slice(2)}</h1>`;
-      if (b.startsWith("## ")) return `<h2>${b.slice(3)}</h2>`;
-      return `<p>${b.replace(/\n/g, " ")}</p>`;
-    }).join("\n");
+    return esc(md).replace(/```(\w+)?\n([\s\S]*?)```/g, (_, l, c) => `<pre><code class="language-${l || ""}">${c}</code></pre>`).split(/\n{2,}/).map((b) => (b.startsWith("<pre>") ? b : b.startsWith("# ") ? `<h1>${b.slice(2)}</h1>` : `<p>${b.replace(/\n/g, " ")}</p>`)).join("\n");
   }
 
   function enhanceReaderDom(docPath) {
-    docContent.querySelectorAll("table").forEach((t) => {
-      if (t.parentElement?.classList.contains("table-wrap")) return;
+    docContent.querySelectorAll("table").forEach((tbl) => {
+      if (tbl.parentElement?.classList.contains("table-wrap")) return;
       const w = document.createElement("div");
       w.className = "table-wrap";
-      t.parentNode.insertBefore(w, t);
-      w.appendChild(t);
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
     });
     docContent.querySelectorAll("code").forEach((code) => {
       if (code.parentElement?.tagName === "PRE") return;
@@ -924,7 +963,7 @@
   }
 
   function downloadSvg(entry) {
-    if (!entry || !entry.svg) return;
+    if (!entry?.svg) return;
     const blob = new Blob([entry.svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -934,7 +973,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("SVG diagram exported");
+    showToast(t("svgDownloaded"));
   }
 
   function extractMermaidCards() {
@@ -942,7 +981,7 @@
     let i = 0;
     docContent.querySelectorAll("pre > code.language-mermaid").forEach((codeEl) => {
       i += 1;
-      const raw = codeEl.textContent; // strictly textContent, never innerHTML
+      const raw = codeEl.textContent;
       const firstLine = (raw.trim().split(/\r?\n/)[0] || "diagram").trim();
       const card = document.createElement("figure");
       card.className = "mermaid-card";
@@ -950,18 +989,18 @@
       header.className = "mermaid-card-header";
       const lbl = document.createElement("span");
       lbl.className = "mermaid-card-label";
-      lbl.textContent = `Plate Diagram ${i} — ${firstLine}`;
+      lbl.textContent = `Diagram ${i} — ${firstLine}`;
       const actions = document.createElement("div");
       actions.className = "mermaid-card-actions";
       const dlBtn = document.createElement("button");
-      dlBtn.type = "button"; dlBtn.className = "mermaid-zoom-btn"; dlBtn.textContent = "SVG ↓";
+      dlBtn.type = "button"; dlBtn.className = "mermaid-zoom-btn"; dlBtn.textContent = t("svgExport");
       const zBtn = document.createElement("button");
-      zBtn.type = "button"; zBtn.className = "mermaid-zoom-btn"; zBtn.textContent = "Inspect / Pan";
+      zBtn.type = "button"; zBtn.className = "mermaid-zoom-btn"; zBtn.textContent = t("inspectPan");
       actions.append(dlBtn, zBtn);
       header.append(lbl, actions);
       const container = document.createElement("div");
       container.className = "mermaid-container";
-      container.textContent = "Rendering diagram…";
+      container.textContent = "Rendering…";
       card.append(header, container);
       codeEl.parentElement.replaceWith(card);
       const entry = { index: i, title: `${DOC_MAP.get(currentPath)?.id || "DOC"} · Diagram ${i} (${firstLine})`, source: raw, container, svg: "" };
@@ -972,51 +1011,24 @@
   }
 
   async function loadMermaid() {
-    if (!mermaidLibPromise) {
-      mermaidLibPromise = import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs").then((m) => m.default || m);
-    }
+    if (!mermaidLibPromise) mermaidLibPromise = import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs").then((m) => m.default || m);
     return mermaidLibPromise;
   }
 
   async function renderMermaidDiagrams(diagrams, themeMode) {
     if (!diagrams.length) return;
     let mermaid;
-    try {
-      mermaid = await loadMermaid();
-    } catch {
-      diagrams.forEach((d) => {
-        const pre = document.createElement("pre");
-        pre.className = "mermaid-fallback";
-        pre.textContent = d.source;
-        d.container.innerHTML = "";
-        d.container.appendChild(pre);
-      });
+    try { mermaid = await loadMermaid(); } catch {
+      diagrams.forEach((d) => { const pre = document.createElement("pre"); pre.className = "mermaid-fallback"; pre.textContent = d.source; d.container.innerHTML = ""; d.container.appendChild(pre); });
       return;
     }
     const mode = themeMode || document.documentElement.getAttribute("data-theme") || "dark";
-    mermaid.initialize({
-      startOnLoad: false,
-      securityLevel: "loose",
-      theme: mode === "light" ? "neutral" : "dark",
-      fontFamily: '"IBM Plex Mono", "Inter", system-ui, sans-serif',
-      flowchart: { htmlLabels: false, useMaxWidth: true, curve: "basis" },
-      sequence: { useMaxWidth: true },
-    });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: mode === "light" ? "neutral" : "dark", fontFamily: '"IBM Plex Mono", "Inter", system-ui, sans-serif', flowchart: { htmlLabels: false, useMaxWidth: true, curve: "basis" }, sequence: { useMaxWidth: true } });
     for (const d of diagrams) {
       if (!document.body.contains(d.container)) continue;
       mermaidCounter += 1;
-      try {
-        const { svg } = await mermaid.render(`mmd-${mermaidCounter}-${d.index}`, d.source);
-        d.svg = svg;
-        d.container.innerHTML = svg;
-      } catch (err) {
-        d.svg = "";
-        const pre = document.createElement("pre");
-        pre.className = "mermaid-fallback";
-        pre.textContent = `Fallback (${err?.message || "parse"}):\n\n${d.source}`;
-        d.container.innerHTML = "";
-        d.container.appendChild(pre);
-      }
+      try { const { svg } = await mermaid.render(`mmd-${mermaidCounter}-${d.index}`, d.source); d.svg = svg; d.container.innerHTML = svg; }
+      catch (err) { d.svg = ""; const pre = document.createElement("pre"); pre.className = "mermaid-fallback"; pre.textContent = `Fallback (${err?.message || "parse"}):\n\n${d.source}`; d.container.innerHTML = ""; d.container.appendChild(pre); }
     }
   }
 
@@ -1025,7 +1037,7 @@
     tocList.innerHTML = "";
     const heads = docContent.querySelectorAll("h2, h3");
     if (!heads.length) {
-      tocList.innerHTML = `<div style="font-size:11px;color:var(--ink-dim);padding:6px 10px;">No subheadings</div>`;
+      tocList.innerHTML = `<div style="font-size:11px;color:var(--ink-dim);padding:6px 10px;">${esc(t("noSubheadings"))}</div>`;
       return;
     }
     const used = new Set();
@@ -1044,33 +1056,26 @@
       tocList.appendChild(a);
       links.push({ id, el: h, link: a });
     });
-    tocObserver = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting);
-        if (!vis.length) return;
-        const fid = vis[0].target.id;
-        links.forEach((x) => x.link.classList.toggle("active", x.id === fid));
-      },
-      { rootMargin: "-80px 0px -70% 0px", threshold: 0.05 }
-    );
+    tocObserver = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting);
+      if (!vis.length) return;
+      const fid = vis[0].target.id;
+      links.forEach((x) => x.link.classList.toggle("active", x.id === fid));
+    }, { rootMargin: "-80px 0px -70% 0px", threshold: 0.05 });
     links.forEach((x) => tocObserver.observe(x.el));
   }
 
   function updatePagerAndBanner(md) {
-    const doc = DOC_MAP.get(currentPath);
+    const doc = getDocInfo(currentPath);
     const words = (md.match(/\b[\p{L}\p{N}]+\b/gu) || []).length;
     const mins = Math.max(1, Math.round(words / 230));
-    const plate = (DATA.PLATES && DATA.PLATES[currentPath]) || "./web/assets/hero-monolith.jpg";
-    monographImg.src = plate;
-    monoVolTag.textContent = doc.id === "IDX" ? "MASTER PORTAL" : `VOLUME ${doc.id} // ${doc.group.toUpperCase()}`;
+    monographImg.src = (DATA.PLATES && DATA.PLATES[currentPath]) || "./web/assets/hero-monolith.jpg";
+    monoVolTag.textContent = doc.id === "IDX" ? getGroupLabel("Portal & Reference") : `${doc.id} // ${getGroupLabel(doc.group)}`;
     monoTitle.textContent = doc.shortLabel;
-    if (doc.badge) { monoVolBadge.textContent = doc.badge; monoVolBadge.classList.remove("hidden"); }
-    else monoVolBadge.classList.add("hidden");
-    monoMeta.innerHTML =
-      `<span>${words.toLocaleString()} WORDS</span>` +
-      `<span>~${mins} MIN READ</span>` +
-      `<span>${currentDiagrams.length} DIAGRAMS</span>` +
-      `<span>${esc(doc.path)}</span>`;
+    if (doc.badge) { monoVolBadge.textContent = doc.badge; monoVolBadge.classList.remove("hidden"); } else monoVolBadge.classList.add("hidden");
+    monoMeta.innerHTML = `<span>${words.toLocaleString()} ${esc(t("wordsLbl"))}</span><span>~${mins} ${esc(t("minReadLbl"))}</span><span>${currentDiagrams.length} ${esc(t("diagramsLbl"))}</span><span>${esc(doc.path)}</span>`;
+    readerPrevBtn.textContent = t("prev");
+    readerNextBtn.textContent = t("next");
 
     const idx = ORDER.indexOf(currentPath);
     const prev = idx > 0 ? ORDER[idx - 1] : null;
@@ -1082,38 +1087,47 @@
 
     docPager.innerHTML = "";
     if (prev) {
-      const p = DOC_MAP.get(prev);
+      const p = getDocInfo(prev);
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "pager-card prev";
-      btn.innerHTML = `<span class="pager-dir">← Previous</span><span class="pager-name">${esc(p.id === "IDX" ? p.shortLabel : `Vol. ${p.id} — ${p.shortLabel}`)}</span>`;
+      btn.innerHTML = `<span class="pager-dir">${esc(t("prev"))}</span><span class="pager-name">${esc(p.id === "IDX" ? p.shortLabel : `${p.id} — ${p.shortLabel}`)}</span>`;
       btn.addEventListener("click", () => navigateToDoc(prev));
       docPager.appendChild(btn);
     } else docPager.appendChild(document.createElement("div"));
 
     if (next) {
-      const n = DOC_MAP.get(next);
+      const n = getDocInfo(next);
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "pager-card next";
-      btn.innerHTML = `<span class="pager-dir">Next →</span><span class="pager-name">${esc(n.id === "IDX" ? n.shortLabel : `Vol. ${n.id} — ${n.shortLabel}`)}</span>`;
+      btn.innerHTML = `<span class="pager-dir">${esc(t("next"))}</span><span class="pager-name">${esc(n.id === "IDX" ? n.shortLabel : `${n.id} — ${n.shortLabel}`)}</span>`;
       btn.addEventListener("click", () => navigateToDoc(next));
       docPager.appendChild(btn);
     }
-    document.title = `${doc.shortLabel} — The Resistance`;
+    document.title = `${doc.shortLabel} — ${t("brand")}`;
+  }
+
+  function abortActiveTranslation() {
+    if (activeTrAbort) {
+      activeTrAbort.abort();
+      activeTrAbort = null;
+    }
   }
 
   function showHome() {
+    abortActiveTranslation();
     activeMode = "home";
     homeView.classList.remove("hidden");
     readerView.classList.add("hidden");
     readerView.classList.remove("zen");
     toggleZenBtn.classList.remove("active");
     siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === "clock"));
-    document.title = "The Resistance — A Field Atlas of Humanity & AI";
+    document.title = `${t("brand")} — ${t("navClock")}`;
     syncDrawerActive();
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   async function showDoc(docPath) {
+    abortActiveTranslation();
     activeMode = "doc";
     currentPath = DOC_MAP.has(docPath) ? docPath : "README.md";
     homeView.classList.add("hidden");
@@ -1121,43 +1135,97 @@
     siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.remove("active"));
     syncDrawerActive();
     docContent.innerHTML = `<div class="loading-state">Loading ${esc(currentPath)}…</div>`;
+    trStatusBar.classList.add("hidden");
     window.scrollTo({ top: 0, behavior: "auto" });
 
     try {
-      const md = await loadMarkdown(currentPath);
+      const tr = window.__LIVE_TRANSLATOR__;
+      let md = null;
+      let usedStaticTranslation = false;
+
+      if (currentLang !== "en" && !showOriginalEn && tr && tr.loadStaticDoc) {
+        md = await tr.loadStaticDoc(currentPath, currentLang);
+        if (md) usedStaticTranslation = true;
+      }
+      if (!md) {
+        md = await loadEnglishMarkdown(currentPath);
+      }
+
       docContent.innerHTML = window.marked?.parse ? window.marked.parse(md, { gfm: true, breaks: false }) : fallbackParse(md);
       enhanceReaderDom(currentPath);
       extractMermaidCards();
       buildToc();
       updatePagerAndBanner(md);
       await renderMermaidDiagrams(currentDiagrams);
+
+      if (currentLang === "en") {
+        trStatusBar.classList.add("hidden");
+        return;
+      }
+
+      trStatusBar.classList.remove("hidden");
+      trToggleBtn.classList.remove("hidden");
+      trToggleBtn.textContent = showOriginalEn ? t("showTranslated") : t("showOriginal");
+
+      if (showOriginalEn) {
+        trMsg.textContent = "ENGLISH ORIGINAL";
+        trProgressFill.style.width = "100%";
+        return;
+      }
+
+      if (usedStaticTranslation) {
+        trMsg.textContent = `${t("translatedStatic")} (${currentLang.toUpperCase()})`;
+        trProgressFill.style.width = "100%";
+        return;
+      }
+
+      if (tr && tr.translateDom) {
+        const controller = new AbortController();
+        activeTrAbort = controller;
+        trMsg.textContent = t("translatingBanner");
+        trProgressFill.style.width = "4%";
+
+        const res = await tr.translateDom(docContent, currentLang, {
+          signal: controller.signal,
+          onProgress: (done, total) => {
+            if (controller.signal.aborted) return;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 100;
+            trProgressFill.style.width = `${pct}%`;
+            trMsg.textContent = `${t("translatingBanner")} ${pct}% (${done}/${total})`;
+          },
+        });
+        if (!controller.signal.aborted) {
+          trProgressFill.style.width = "100%";
+          trMsg.textContent = res.failed > 0 ? t("translateFailed") : `${t("translatedLive")} (${currentLang.toUpperCase()})`;
+          buildToc(); // refresh translated TOC headings
+        }
+      }
     } catch (err) {
       docContent.innerHTML = `<div class="loading-state">Failed to load: ${esc(err.message)}</div>`;
     }
   }
 
+  trToggleBtn.addEventListener("click", () => {
+    showOriginalEn = !showOriginalEn;
+    showDoc(currentPath);
+  });
+
   function navigateToHome(sectionId) {
     if (window.location.hash !== "#home") window.location.hash = "#home";
     else showHome();
     if (sectionId) {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 40);
+      setTimeout(() => { const el = document.getElementById(sectionId); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
     }
   }
-
   function navigateToDoc(docPath) {
+    showOriginalEn = false;
     const target = `#doc=${encodeURIComponent(docPath)}`;
     if (window.location.hash !== target) window.location.hash = target;
     else showDoc(docPath);
   }
 
   // Lightbox Pan & Zoom
-  function updateLbTransform() {
-    lightboxCanvas.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
-    lbZoomLabel.textContent = `${Math.round(lbScale * 100)}%`;
-  }
+  function updateLbTransform() { lightboxCanvas.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`; lbZoomLabel.textContent = `${Math.round(lbScale * 100)}%`; }
   function openLightbox(entry) {
     activeLightboxEntry = entry;
     lightboxTitle.textContent = entry.title;
@@ -1165,45 +1233,33 @@
     updateLbTransform();
     lbDownload.classList.toggle("hidden", !entry.svg);
     if (entry.svg) lightboxCanvas.innerHTML = entry.svg;
-    else {
-      const pre = document.createElement("pre");
-      pre.className = "mermaid-fallback";
-      pre.textContent = entry.source;
-      lightboxCanvas.innerHTML = "";
-      lightboxCanvas.appendChild(pre);
-    }
+    else { const pre = document.createElement("pre"); pre.className = "mermaid-fallback"; pre.textContent = entry.source; lightboxCanvas.innerHTML = ""; lightboxCanvas.appendChild(pre); }
     lightbox.classList.remove("hidden");
   }
-  function closeLightbox() {
-    lightbox.classList.add("hidden");
-    lightboxCanvas.innerHTML = "";
-    activeLightboxEntry = null;
-  }
-
-  lightboxStage.addEventListener("pointerdown", (ev) => {
-    lbDragging = true;
-    lbStartX = ev.clientX - lbX;
-    lbStartY = ev.clientY - lbY;
-    lightboxStage.classList.add("dragging");
-    lightboxStage.setPointerCapture(ev.pointerId);
-  });
-  lightboxStage.addEventListener("pointermove", (ev) => {
-    if (!lbDragging) return;
-    lbX = ev.clientX - lbStartX;
-    lbY = ev.clientY - lbStartY;
-    updateLbTransform();
-  });
+  function closeLightbox() { lightbox.classList.add("hidden"); lightboxCanvas.innerHTML = ""; activeLightboxEntry = null; }
+  lightboxStage.addEventListener("pointerdown", (ev) => { lbDragging = true; lbStartX = ev.clientX - lbX; lbStartY = ev.clientY - lbY; lightboxStage.classList.add("dragging"); lightboxStage.setPointerCapture(ev.pointerId); });
+  lightboxStage.addEventListener("pointermove", (ev) => { if (!lbDragging) return; lbX = ev.clientX - lbStartX; lbY = ev.clientY - lbStartY; updateLbTransform(); });
   const endDrag = () => { lbDragging = false; lightboxStage.classList.remove("dragging"); };
   lightboxStage.addEventListener("pointerup", endDrag);
   lightboxStage.addEventListener("pointercancel", endDrag);
-  lightboxStage.addEventListener("wheel", (ev) => {
-    ev.preventDefault();
-    const step = ev.deltaY < 0 ? 0.15 : -0.15;
-    lbScale = Math.min(4, Math.max(0.4, Math.round((lbScale + step) * 100) / 100));
-    updateLbTransform();
-  }, { passive: false });
+  lightboxStage.addEventListener("wheel", (ev) => { ev.preventDefault(); lbScale = Math.min(4, Math.max(0.4, Math.round((lbScale + (ev.deltaY < 0 ? 0.15 : -0.15)) * 100) / 100)); updateLbTransform(); }, { passive: false });
 
   // Events
+  langBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const isHidden = langMenu.classList.toggle("hidden");
+    langBtn.setAttribute("aria-expanded", String(!isHidden));
+  });
+  langMenu.querySelectorAll(".lang-opt").forEach((opt) => {
+    opt.addEventListener("click", () => setLanguage(opt.dataset.lang));
+  });
+  document.addEventListener("click", (ev) => {
+    if (!langMenu.contains(ev.target) && ev.target !== langBtn) {
+      langMenu.classList.add("hidden");
+      langBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
   wordmarkHome.addEventListener("click", () => navigateToHome("cover-section"));
   readerHomeCrumb.addEventListener("click", () => navigateToHome("cover-section"));
   openDrawerBtn.addEventListener("click", openDrawer);
@@ -1224,14 +1280,13 @@
   fontDecBtn.addEventListener("click", () => setFontSize(readerSize - 1));
   fontIncBtn.addEventListener("click", () => setFontSize(readerSize + 1));
   copyLinkBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(window.location.href); showToast("Direct link copied"); }
-    catch { showToast("Copy URL from address bar"); }
+    try { await navigator.clipboard.writeText(window.location.href); showToast(t("linkCopied")); } catch { showToast("Copy URL from address bar"); }
   });
   toggleTocBtn.addEventListener("click", () => readerGrid.classList.toggle("toc-hidden"));
   toggleZenBtn.addEventListener("click", () => {
     const on = readerView.classList.toggle("zen");
     toggleZenBtn.classList.toggle("active", on);
-    showToast(on ? "Focus mode on (Z / Esc)" : "Focus mode off");
+    showToast(on ? t("focusOn") : t("focusOff"));
   });
 
   lbDownload.addEventListener("click", () => downloadSvg(activeLightboxEntry));
@@ -1248,7 +1303,6 @@
       siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === target));
     });
   });
-
   document.querySelectorAll("[data-open-doc]").forEach((el) => {
     el.addEventListener("click", () => navigateToDoc(el.dataset.openDoc));
     if (el.getAttribute("role") === "button") {
@@ -1263,14 +1317,10 @@
 
   document.addEventListener("keydown", (ev) => {
     const inInput = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
-    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
-      ev.preventDefault();
-      if (cmdPalette.classList.contains("hidden")) openCmdPalette();
-      else closeCmdPalette();
-    } else if (ev.key === "/" && !inInput && !ev.ctrlKey && !ev.metaKey) {
-      ev.preventDefault();
-      openCmdPalette();
-    } else if (ev.key === "Escape") {
+    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") { ev.preventDefault(); if (cmdPalette.classList.contains("hidden")) openCmdPalette(); else closeCmdPalette(); }
+    else if (ev.key === "/" && !inInput && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); openCmdPalette(); }
+    else if (ev.key === "Escape") {
+      langMenu.classList.add("hidden");
       if (!lightbox.classList.contains("hidden")) closeLightbox();
       else if (!cmdPalette.classList.contains("hidden")) closeCmdPalette();
       else if (drawer.classList.contains("open")) closeDrawer();
@@ -1278,7 +1328,7 @@
     } else if ((ev.key === "z" || ev.key === "Z") && !inInput && !ev.ctrlKey && !ev.metaKey && !ev.altKey && activeMode === "doc") {
       const on = readerView.classList.toggle("zen");
       toggleZenBtn.classList.toggle("active", on);
-      showToast(on ? "Focus mode on (Z / Esc)" : "Focus mode off");
+      showToast(on ? t("focusOn") : t("focusOff"));
     }
   });
 
@@ -1290,12 +1340,13 @@
 
   // Boot
   initPrefs();
+  applyStaticUiStrings();
   buildDrawer();
   buildDispatchStrip();
-  buildCouplingRadar();
-  buildTierStrip();
   buildDoomsdayDial();
   buildOracleFolio();
+  buildCouplingRadar();
+  buildTierStrip();
   buildRealityLedger();
   buildArchiveIndex();
 

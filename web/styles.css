@@ -1830,3 +1830,161 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================================
+   MULTILINGUAL TYPOGRAPHY, LANGUAGE SWITCHER, TRANSLATOR BAR & RTL SUPPORT
+   ========================================================================= */
+
+:root[lang="ru"] {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+:root[lang="ar"] {
+  --font-serif: "Amiri", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+}
+:root[lang="zh"] {
+  --font-serif: "Noto Serif SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", "Inter", system-ui, sans-serif;
+}
+
+/* Language Switcher */
+.lang-wrap { position: relative; }
+.lang-btn { gap: 6px; padding: 0 10px; }
+.lang-glyph { color: var(--signal); font-size: 11px; font-weight: 600; }
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 158px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  z-index: 160;
+  padding: 4px 0;
+  animation: revealUp 0.12s ease;
+}
+.lang-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  text-align: left;
+  cursor: pointer;
+}
+.lang-opt:hover { background: var(--bg-recess); color: var(--ink); }
+.lang-opt.active {
+  border-left-color: var(--signal);
+  color: var(--signal);
+  background: var(--signal-soft);
+  font-weight: 600;
+}
+.lo-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  min-width: 24px;
+  color: var(--ink-dim);
+}
+.lang-opt.active .lo-code { color: var(--signal); }
+
+/* Live Translation Progress Bar */
+.tr-bar {
+  margin: 0 0 16px;
+  max-width: 680px;
+  padding: 9px 12px;
+  background: rgba(9, 9, 11, 0.65);
+  border: 1px solid rgba(212, 168, 67, 0.45);
+  backdrop-filter: blur(8px);
+}
+.tr-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tr-msg {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: #D4A843;
+}
+.tr-toggle-btn {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 9.8px;
+  color: #F3EFE7;
+  border-color: rgba(243, 239, 231, 0.35);
+}
+.tr-progress {
+  margin-top: 7px;
+  height: 2px;
+  width: 100%;
+  background: rgba(243, 239, 231, 0.14);
+  overflow: hidden;
+}
+.tr-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width 0.2s ease;
+}
+
+/* RTL Layout Mirroring for Arabic */
+[dir="rtl"] .lang-menu { right: auto; left: 0; }
+[dir="rtl"] .lang-opt { text-align: right; border-left: none; border-right: 2px solid transparent; }
+[dir="rtl"] .lang-opt.active { border-right-color: var(--signal); }
+[dir="rtl"] .wm-ed { padding-left: 0; padding-right: 8px; border-left: none; border-right: 1px solid var(--line); }
+[dir="rtl"] .drawer { left: auto; right: 0; border-right: none; border-left: 1px solid var(--line-strong); transform: translateX(100%); }
+[dir="rtl"] .drawer.open { transform: translateX(0); }
+[dir="rtl"] .drawer-item { text-align: right; }
+[dir="rtl"] .drawer-item:hover { padding-left: 10px; padding-right: 14px; }
+[dir="rtl"] .cmd-item { text-align: right; border-left: none; border-right: 2px solid transparent; }
+[dir="rtl"] .cmd-item.selected, [dir="rtl"] .cmd-item:hover { border-right-color: var(--signal); }
+[dir="rtl"] .cmd-count { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .clock-hero-scrim {
+  background:
+    radial-gradient(circle at 28% 48%, rgba(255, 77, 46, 0.2), transparent 44%),
+    linear-gradient(264deg, rgba(9, 9, 11, 0.93) 0%, rgba(9, 9, 11, 0.76) 46%, rgba(9, 9, 11, 0.5) 100%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.62) 0%, transparent 24%, transparent 74%, rgba(9, 9, 11, 0.96) 100%);
+}
+[dir="rtl"] .hero-era-prophecy,
+[dir="rtl"] .doc-container blockquote {
+  border-left: none;
+  border-right: 2px solid var(--gold);
+}
+[dir="rtl"] .doc-container blockquote { border-right-color: var(--signal); }
+[dir="rtl"] .doc-container ul,
+[dir="rtl"] .doc-container ol { padding-left: 0; padding-right: 22px; }
+[dir="rtl"] .toc-list { border-left: none; border-right: 1px solid var(--line); }
+[dir="rtl"] .toc-link { margin-left: 0; margin-right: -1px; border-left: none; border-right: 2px solid transparent; }
+[dir="rtl"] .toc-link.level-3 { padding-left: 10px; padding-right: 20px; }
+[dir="rtl"] .toc-link.active { border-right-color: var(--signal); }
+[dir="rtl"] .ledger-row:hover,
+[dir="rtl"] .arch-row:hover { padding-left: 14px; padding-right: 22px; }
+[dir="rtl"] .ledger-row,
+[dir="rtl"] .arch-row,
+[dir="rtl"] .oracle-card,
+[dir="rtl"] .tier-cell,
+[dir="rtl"] .era-btn,
+[dir="rtl"] .dispatch-cell { text-align: right; }
+[dir="rtl"] .pager-card.prev { border-right: none; border-left: 1px solid var(--line); text-align: right; }
+[dir="rtl"] .pager-card.next { text-align: left; align-items: flex-start; }
+
+/* Keep technical instruments, diagrams & code strictly LTR even in RTL */
+[dir="rtl"] svg,
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] .mermaid-card,
+[dir="rtl"] .hero-clock-wrap,
+[dir="rtl"] .radar-frame {
+  direction: ltr;
+}
+[dir="rtl"] .doc-container th { text-align: right; }

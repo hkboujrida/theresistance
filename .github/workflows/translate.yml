@@ -1,0 +1,59 @@
+name: Auto-Translate Encyclopedia Docs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "README.md"
+      - "docs/*.md"
+      - "scripts/translate-docs.mjs"
+    paths-ignore:
+      - "docs/i18n/**"
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Comma-separated languages (fr,ar,zh,ru)"
+        required: false
+        default: "fr,ar,zh,ru"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate-docs
+  cancel-in-progress: true
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run incremental Markdown translator
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          LANGS="${{ github.event.inputs.langs || 'fr,ar,zh,ru' }}"
+          node scripts/translate-docs.mjs --langs="$LANGS"
+
+      - name: Commit updated translations
+        run: |
+          if [ -n "$(git status --porcelain docs/i18n)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/i18n
+            git commit -m "chore(i18n): auto-translate encyclopedia docs [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No translation changes detected."
+          fi
