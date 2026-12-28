@@ -53,6 +53,11 @@ Three structural choke points magnify those endpoint failures:
   TSMC fabricates roughly **90 percent** of the world's most advanced logic nodes, while EUV lithography relies on single-vendor tooling (ASML).
   Regional earthquakes, blockades, or fab halts freeze spare parts for both civilian infrastructure and AI clusters for years.
 
+**2026 Cyber-Physical & Supply-Chain Stress Tests `[A]`:** Across March–December 2026, those coupling risks crossed from tabletop exercises into everyday food, health, and cash infrastructure (full correlation in [Vol. 09](./09-contemporary-crossover-2026.md)):
+- **European Cold-Chain Sabotage (Oct–Nov 2026):** State-linked attackers (**IRGC `Shahid Kaveh`**, formally attributed by France on Nov 9) hijacked internet-exposed **Danfoss** and **Dixell/Copeland** refrigeration controllers across up to **700 French supermarkets** and chains in **9+ European countries**, spiking freezers to **50°C (122°F)**, spoiling tons of food, sparking localized electrical fires, and probing French blood banks (**EFS**, thwarted) with zero ransom demand.
+- **Control-Plane & Retail Breakdowns:** Iran-linked **`Handala`** hijacked Microsoft Intune to factory-wipe **`Stryker`** endpoints across **79 countries** (Mar 11); Australia's **`Woolworths Group`** suffered a double attack (~14M records) knocking online grocery and automated distribution offline before Christmas; and Japan's **`Nitori Holdings`** exposed up to **37.62M** personal records (Nov 9).
+- **Healthcare Diversions & Analog Cash Warnings:** U.S. health systems suffered multi-week clinical outages (**AnMed** ~7 weeks; **Monadnock Community Hospital** 40 days on ambulance diversion). Directly mirroring this volume's **Five-Pillar Human Continuity Framework**, Q4 2026 prompted **European central banks** to advise citizens to keep **physical cash** on hand, while the **UK National Cyber Action Plan** moved to ban public-sector and critical-infrastructure ransomware payments.
+
 ### 2.2 Compute-Energy, Water, and Grid Bottlenecks
 
 *Verified Real-World Evolution.* Speculative media frames AI as weightless software; real-world scaling hits hard limits in thermodynamics, steel, and water.

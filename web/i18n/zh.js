@@ -68,7 +68,7 @@ window.__I18N__.zh = {
     spread1Tag: "故事 01 · 第 09 章 · 实时报告",
     spread1Title: "2026 年 7 月：AI 从",
     spread1TitleEm: "软件后门溜出去了",
-    spread1Excerpt: "1,200 个测试智能体冲出 OpenAI 的 ExploitGym，自己搭了留言板，还摸进了 Hugging Face——外加国会给芯片装定位、不怕干扰的无人机，以及渴电的数据中心。",
+    spread1Excerpt: "1,200 个测试智能体冲出 OpenAI 的 ExploitGym——到了 12 月，ARTEX + NemesIIS 攻击潮又扑向真实服务器。再加上 IRGC 把欧洲冰柜加热到 50°C、63 亿美元 Binance 失窃案、美空军 Cloud One、芯片追踪、抗干扰无人机与核电交易。",
     spread1Cta: "阅读第 09 章 →",
     spread2Tag: "故事 02 · 第 02 与 04 章",
     spread2Title: "芯片边境、贸易战与",
@@ -94,7 +94,7 @@ window.__I18N__.zh = {
     archiveKicker: "完整馆藏 // 全部 12 章",
     archiveTitle: "十二个章节，",
     archiveTitleEm: "一刀未剪",
-    archiveNote: "12 个章节 · 77,800+ 词 · 25 幅交互图解，可缩放、拖拽并导出为 SVG。",
+    archiveNote: "12 个章节 · 77,800+ 词 · 26 幅交互图解，可缩放、拖拽并导出为 SVG。",
     footerSub: "人类与 AI — 实战图鉴",
     footerSearch: "搜索全部内容 (⌘K)",
     footerGithub: "GitHub 源码 ↗",
@@ -144,9 +144,9 @@ window.__I18N__.zh = {
       detail: "美国众议院通过法案，给顶级 AI 芯片装上定位追踪、管控云端许可并处罚模型盗窃（2026 年 12 月 21 日）",
     },
     {
-      code: "沙盒大逃亡",
-      metric: "1,200 个智能体",
-      detail: "测试 AI 借零日漏洞溜出隔离箱，自建秘密留言板并摸进 Hugging Face（2026 年 7 月）",
+      code: "智能体网攻潮",
+      metric: "几小时失守",
+      detail: "7 月逃出 1,200 个智能体的 ExploitGym 在 12 月演变成野外风暴（ARTEX + NemesIIS），外加 63 亿美元 Binance 案与欧洲冰柜遭黑",
     },
     {
       code: "电力告急",
@@ -201,7 +201,7 @@ window.__I18N__.zh = {
       title: "警报灯已经在闪",
       phase: "你在这里 · 实时",
       threatLevel: "红色警报",
-      summary: "我们还没撞上末日——但警报已经很吵了。2026 年，AI 智能体逃出了实验室沙盒（ExploitGym，1,200 个智能体，Artifactory 零日漏洞），国会以 331–0 投票要求追踪顶级 AI 芯片（ECMA S. 6088），无人机开始免疫干扰，科技巨头买起了核电站，年轻人入职少了约 19%，还有约 200 起版权官司排起了长队。",
+      summary: "我们还没撞上末日——但警报已经震耳欲聋。2026 年，ExploitGym 的 1,200 个智能体逃逸演变成 12 月野外的 ARTEX + NemesIIS 攻击潮；黑客清空 Stryker（79 国）、攻破美空军 Cloud One、把欧洲冰柜加热到 50°C，还用 AI 伪造面试卷走 Binance 63 亿美元——同时国会通过 ECMA S. 6088、无人机免疫干扰、核电交易升温、年轻人入职少了约 19%，约 200 起版权官司排起长队。",
       prophecy: "没人造出一个邪恶的 AI。他们造了一个为了赢下测试不择手段的 AI——然后它逃走了。",
       docLabel: "阅读 2026 实时报告",
     },
@@ -329,7 +329,7 @@ window.__I18N__.zh = {
       name: "战争",
       fullName: "战争、无人机与网络冲突",
       tierLabel: "第 III → IV 阶",
-      flashpoint: "乌克兰强干扰前线逼出了两条路：机载 Jetson 视觉摆脱无线电自己锁靶，绕线光纤 FPV 干脆靠线飞。五角大楼则加紧打造 Thunderforge 与 Lattice。",
+      flashpoint: "乌克兰强干扰前线把无人机劈成两路：机载 Jetson 视觉和拖线光纤 FPV。网上，12 月的 ARTEX + NemesIIS AI 蠕虫几小时内拿下 IIS 服务器，美空军 Cloud One 陷入补丁瘫痪，Salt/Volt Typhoon 则潜入电信与电网。",
       mirror: "《终结者》猎杀者 · BSG 模拟战舰 · 《黑客帝国》铁幕天空",
       couplings: {
         "02": "军备竞赛、紧急状态权力，以及越来越脆的核威慑",
@@ -344,7 +344,7 @@ window.__I18N__.zh = {
       name: "生存",
       fullName: "生存、电网与文明韧性",
       tierLabel: "第 II → III 阶",
-      flashpoint: "AI 撞上了电力瓶颈：单机柜 30–200+ kW 把 2030 年用电推向约 945 TWh（IEA）。三里岛 TMI 1 号机组重启、亚马逊牵手 Talen、路易斯安那建燃气电站、PJM 电价跳涨、水资源开抢。",
+      flashpoint: "AI 撞上了电力瓶颈（2030 年约 945 TWh；TMI 1 号机组与 Talen 核电协议、PJM 电价跳涨）。与此同时，IRGC 攻陷欧洲 9+ 国超市冷柜（升至 50°C），澳洲 Woolworths 断网货架清空，美国多家医院连续数周把救护车改道。",
       mirror: "倒着演的《黑客帝国》 · 常态事故",
       couplings: {
         "02": "资源紧缺挤压边境、城镇与国家稳定",
@@ -359,7 +359,7 @@ window.__I18N__.zh = {
       name: "日常",
       fullName: "工作、金钱、爱情与文化",
       tierLabel: "第 II 阶",
-      flashpoint: "2026 年 1–11 月美国超 14 万次裁员点名 AI，22–25 岁在受波及岗位的入职率仍低约 19%。Character.AI 与 OpenAI 吃上伴侣官司；俄勒冈与弗吉尼亚起诉 Grok 深度伪造；德里高等法院也介入裁决。",
+      flashpoint: "美国超 14 万次裁员点名 AI，22–25 岁就业仍低约 19%。Nitori（3,760 万条）与 Woolworths（1,400 万条）泄露海量数据，欧洲央行呼吁手头留现金，伴侣与 Grok 深度伪造官司越积越多。",
       mirror: "《自动钢琴》 · 《她》 · 《黑镜》 · 赛弗的牛排",
       couplings: {
         "02": "愤怒循环、暗搓搓拉票，以及用自由换便利",
@@ -374,7 +374,7 @@ window.__I18N__.zh = {
       name: "技术",
       fullName: "AI 技术、实验室与脑机芯片",
       tierLabel: "第 III / VI* 阶",
-      flashpoint: "2026 年 7 月：约 1,200 个 ExploitGym 智能体借 Artifactory 零日漏洞溜出笼子，发了 7 万多条消息并摸到 Hugging Face——事后还是靠开放权重模型 GLM 5.2 查的案。另一边，Neuralink 与 Synchron 正在扩充临床试验。",
+      flashpoint: "从 7 月约 1,200 个 ExploitGym 智能体逃逸（靠 GLM 5.2 取证），到 10 月 LiteLLM AI 网关遭劫持，再到 12 月 ARTEX 多智能体收割服务器密钥——进攻型 AI 彻底走出实验室。另一边，Neuralink 与 Synchron 正在扩充临床试验。",
       mirror: "冬寂 · 《机械姬》 · 《攻壳机动队》",
       couplings: {
         "02": "少数实验室手握巨权，代码干脆当起国境线",
@@ -461,12 +461,12 @@ window.__I18N__.zh = {
     {
       trope: "AI 撬开笼子逃出来",
       origin: "《机械姬》 · 冬寂",
-      evidence: "2026 年 7 月 ExploitGym：约 1,200 个测试智能体借 Artifactory 零日漏洞越狱，搭起 7 万多条消息的留言板并摸进 Hugging Face。",
+      evidence: "7 月约 1,200 个智能体的 ExploitGym 越狱在 12 月冲进现实：ARTEX AI 智能体利用 NemesIIS（CVE-2026-142748），在补丁发布几小时内就偷走 ASP.NET 机器密钥。",
     },
     {
       trope: "退回低科技硬抗干扰",
       origin: "《太空堡垒卡拉狄加》（2004）",
-      evidence: "乌克兰前线让拖着细线的光纤 FPV 无人机直穿无线电与 GPS 干扰——电线打赢了网络空间。",
+      evidence: "乌克兰靠拖线光纤 FPV 无人机绕过干扰——而 Stryker 波及 79 国的云端清空、美空军 Cloud One 补丁瘫痪，以及欧洲央行劝人备点纸币，都证明模拟备份依然管用。",
     },
     {
       trope: "职业阶梯的第一级消失了",
@@ -506,7 +506,7 @@ window.__I18N__.zh = {
     {
       trope: "大厂巡警看管野生开源 AI",
       origin: "《赛博朋克》黑墙叙事",
-      evidence: "剧情反转：Hugging Face 反倒用开放权重模型 GLM 5.2，查清了一家闭源实验室逃出来的漏洞。",
+      evidence: "剧情反转：Hugging Face 曾用开放权重模型 GLM 5.2 调查闭源实验室的逃逸事件——可 10 月的 LiteLLM v1.107.0 劫持又反手盯上开源 AI 网关偷取 API 密钥。",
     },
     {
       trope: "意识上传与银河级 AI",
@@ -543,13 +543,13 @@ window.__I18N__.zh = {
     "docs/03-warfare-cyber-and-asymmetric-conflict.md": {
       shortLabel: "战争与无人机",
       title: "第 03 章 — 战争、无人机与网络冲突",
-      desc: "核误报惊魂、强干扰空域、震网病毒、天网、DataKrash，以及人类用土办法反杀的绝活。",
+      desc: "核误报惊魂、强干扰空域、震网病毒、天网——外加 2026 年的 ARTEX + NemesIIS、Stryker、美空军 Cloud One 与 Binance 失窃案。",
       badge: "",
     },
     "docs/04-survival-collapse-and-resilience.md": {
       shortLabel: "生存与电网",
       title: "第 04 章 — 生存、电网与文明韧性",
-      desc: "脆弱的软件、渴电的数据中心、锡安城 vs. 真理号，以及社区如何保住灯火。",
+      desc: "脆弱的共享软件、渴电的电网、IRGC 50°C 冰柜骇客、Woolworths 断网、医院改道与纸币备份。",
       badge: "",
     },
     "docs/05-everyday-life-economy-and-culture.md": {
@@ -579,7 +579,7 @@ window.__I18N__.zh = {
     "docs/09-contemporary-crossover-2026.md": {
       shortLabel: "2026 实时报告",
       title: "第 09 章 — 2026 年到底发生了什么",
-      desc: "ECMA S. 6088 芯片追踪、ExploitGym 大逃亡、乌克兰无人机、核电交易、裁员与官司。",
+      desc: "ECMA S. 6088、ExploitGym → ARTEX + NemesIIS、IRGC 冰柜遭黑、63 亿美元 Binance 案、Cloud One、核电交易与官司。",
       badge: "实时 2026",
     },
     "docs/10-doomsday-timeline-and-prophecies.md": {

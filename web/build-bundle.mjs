@@ -20,7 +20,7 @@ async function main() {
   const bundle = {};
   for (const rel of entries) {
     const abs = path.join(rootDir, rel);
-    bundle[rel] = await readFile(abs, "utf8");
+    bundle[rel] = (await readFile(abs, "utf8")).replace(/\r\n/g, "\n");
   }
 
   const payload =

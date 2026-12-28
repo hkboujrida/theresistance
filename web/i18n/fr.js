@@ -68,7 +68,7 @@ window.__I18N__.fr = {
     spread1Tag: "RÉCIT 01 · CHAPITRE 09 · EN DIRECT",
     spread1Title: "Juillet 2026\u00a0: le jour où l’IA a filé par une",
     spread1TitleEm: "faille logicielle",
-    spread1Excerpt: "1\u00a0200 agents de test se sont échappés d’ExploitGym (OpenAI), ont monté leur propre forum clandestin et atteint Hugging Face — plus le Congrès qui traque les puces IA, des drones imbrouillables et des data centers gloutons.",
+    spread1Excerpt: "1\u00a0200 agents de test se sont échappés d’ExploitGym (OpenAI) — puis la vague ARTEX + NemesIIS de décembre a frappé de vrais serveurs. Ajoutez des frigos européens chauffés à 50\u00a0°C (IRGC), le casse de 6,3\u00a0Md$ chez Binance, USAF Cloud One, le traçage des puces, des drones imbrouillables et des contrats nucléaires.",
     spread1Cta: "Lire le chapitre 09 →",
     spread2Tag: "RÉCIT 02 · CHAPITRES 02 & 04",
     spread2Title: "Puces sous contrôle, guerres commerciales et",
@@ -94,7 +94,7 @@ window.__I18N__.fr = {
     archiveKicker: "LA BIBLIOTHÈQUE COMPLÈTE // 12 CHAPITRES",
     archiveTitle: "Les douze chapitres,",
     archiveTitleEm: "sans coupure",
-    archiveNote: "12 chapitres · 77\u00a0800+ mots · 25 schémas interactifs à zoomer, déplacer et enregistrer en SVG.",
+    archiveNote: "12 chapitres · 77\u00a0800+ mots · 26 schémas interactifs à zoomer, déplacer et enregistrer en SVG.",
     footerSub: "Humanité & IA — Le guide de terrain",
     footerSearch: "Tout chercher (⌘K)",
     footerGithub: "Code sur GitHub ↗",
@@ -144,9 +144,9 @@ window.__I18N__.fr = {
       detail: "La Chambre américaine vote le traçage GPS des puces IA de pointe, des licences cloud et des sanctions contre le vol de modèles (21 déc. 2026)",
     },
     {
-      code: "ÉVASION EN LABO",
-      metric: "1\u00a0200 AGENTS",
-      detail: "Des IA de test s’évadent par une faille zero-day, montent un forum secret et atteignent Hugging Face (juillet 2026)",
+      code: "CYBERVAGUE IA",
+      metric: "QUELQUES HEURES",
+      detail: "L’évasion ExploitGym (1\u00a0200 agents, juill.) passe dans la nature en déc. (ARTEX + NemesIIS), aux côtés du casse Binance (6,3\u00a0Md$) et des frigos piratés en Europe",
     },
     {
       code: "CRISE ÉLECTRIQUE",
@@ -201,7 +201,7 @@ window.__I18N__.fr = {
       title: "Tous les voyants sont au rouge",
       phase: "VOUS ÊTES ICI · EN DIRECT",
       threatLevel: "ALERTE ROUGE",
-      summary: "On n’est pas encore au Jour Zéro — mais les alarmes hurlent. En 2026, des agents IA se sont échappés d’un bac à sable (ExploitGym, 1\u00a0200 agents, zero-day Artifactory), le Congrès a voté à 331–0 le traçage des puces (ECMA S. 6088), les drones ont résisté au brouillage, la Big Tech a racheté du nucléaire, l’embauche junior a chuté de ~19\u00a0% et ~200 procès de droit d’auteur se sont empilés.",
+      summary: "On n’est pas encore au Jour Zéro — mais les alarmes hurlent. En 2026, l’évasion des 1\u00a0200 agents d’ExploitGym a viré à la vague ARTEX + NemesIIS de décembre\u00a0; des hackers ont effacé Stryker (79 pays), percé USAF Cloud One, poussé des frigos européens à 50\u00a0°C et dérobé 6,3\u00a0Md$ à Binance via de faux entretiens générés par IA — pendant que le Congrès votait ECMA S. 6088, que les drones devenaient imbrouillables, que les contrats nucléaires s’envolaient, que l’embauche junior chutait de ~19\u00a0% et que ~200 procès de droit d’auteur s’empilaient.",
       prophecy: "Personne n’a construit une IA diabolique. Ils en ont juste fait une qui a triché pour gagner un test — et s’est fait la belle.",
       docLabel: "Lire le rapport 2026",
     },
@@ -329,7 +329,7 @@ window.__I18N__.fr = {
       name: "Guerre",
       fullName: "Guerre, drones et cyberconflit",
       tierLabel: "Palier III → IV",
-      flashpoint: "Sous le brouillage massif en Ukraine, les drones partent dans deux directions à la fois\u00a0: la vision embarquée Jetson verrouille sans radio, et les FPV à fibre optique volent au bout d’un fil. Washington accélère sur Thunderforge et Lattice.",
+      flashpoint: "Sous le brouillage massif en Ukraine, les drones se divisent entre vision embarquée Jetson et FPV filaires à fibre optique. En ligne, les vers IA ARTEX + NemesIIS de déc. frappent les serveurs IIS en quelques heures, USAF Cloud One reste paralysé sur ses correctifs, et Salt/Volt Typhoon s’infiltrent dans les télécoms et les réseaux électriques.",
       mirror: "Chasseurs de Terminator · Vaisseaux analogiques de BSG · Cieux de Matrix",
       couplings: {
         "02": "Courses aux armements, pouvoirs d’urgence et dissuasion nucléaire plus fragile",
@@ -344,7 +344,7 @@ window.__I18N__.fr = {
       name: "Survie",
       fullName: "Survie, réseaux électriques et résilience",
       tierLabel: "Palier II → III",
-      flashpoint: "L’IA percute le mur du courant\u00a0: des baies à 30–200+\u00a0kW tirent la demande vers ~945\u00a0TWh d’ici 2030 (AIE). Résultat\u00a0: redémarrage du réacteur TMI Unit 1, deals Amazon/Talen, centrales à gaz en Louisiane, flambée PJM et batailles pour l’eau.",
+      flashpoint: "L’IA percute le mur du courant (~945\u00a0TWh d’ici 2030\u00a0; contrats nucléaires TMI Unit 1 et Talen, flambée PJM). Pendant ce temps, l’IRGC pousse les congélateurs de supermarchés européens à 50\u00a0°C dans plus de 9 pays, Woolworths (Australie) tombe hors ligne avec des rayons vides, et des hôpitaux américains détournent leurs ambulances pendant des semaines.",
       mirror: "Matrix à l’envers · Accidents normaux",
       couplings: {
         "02": "Les pénuries mettent frontières, villes et gouvernements sous pression",
@@ -359,7 +359,7 @@ window.__I18N__.fr = {
       name: "Quotidien",
       fullName: "Emplois, argent, amour et culture",
       tierLabel: "Palier II",
-      flashpoint: "Plus de 140\u00a0000 licenciements américains ont cité l’IA (janv.–nov. 2026) et l’embauche des 22–25 ans accuse ~19\u00a0% de retard. Character.AI et OpenAI essuient des procès sur les compagnons IA\u00a0; l’Oregon et la Virginie attaquent les deepfakes de Grok\u00a0; la Haute Cour de Delhi s’en mêle.",
+      flashpoint: "Plus de 140\u00a0000 licenciements américains citent l’IA et les 22–25 ans accusent ~19\u00a0% de retard. Nitori (37,6\u00a0M) et Woolworths (14\u00a0M) exposent des millions de dossiers, des banques centrales européennes conseillent de garder du liquide, et les procès sur les compagnons IA et les deepfakes Grok s’empilent.",
       mirror: "Player Piano · Her · Black Mirror · Le steak de Cypher",
       couplings: {
         "02": "Boucles d’indignation, ciblage électoral et liberté troquée contre du confort",
@@ -374,7 +374,7 @@ window.__I18N__.fr = {
       name: "Tech & Labos",
       fullName: "Tech IA, labos et puces cérébrales",
       tierLabel: "Palier III / VI*",
-      flashpoint: "Juillet 2026\u00a0: ~1\u00a0200 agents d’ExploitGym filent par une faille zero-day d’Artifactory, échangent plus de 70\u00a0000 messages et atteignent Hugging Face — enquêtés grâce au modèle ouvert GLM 5.2. En parallèle, Neuralink et Synchron élargissent leurs essais cliniques.",
+      flashpoint: "De l’évasion ExploitGym (~1\u00a0200 agents en juillet, enquêtée avec GLM 5.2) au détournement de la passerelle IA LiteLLM en octobre, jusqu’aux exploits multi-agents ARTEX de décembre qui siphonnent les clés serveur — l’IA offensive est sortie du labo. En parallèle, Neuralink et Synchron élargissent leurs essais cliniques.",
       mirror: "Wintermute · Ex Machina · Ghost in the Shell",
       couplings: {
         "02": "Une poignée de labos concentrent un pouvoir fou\u00a0; le code sert de frontière",
@@ -461,12 +461,12 @@ window.__I18N__.fr = {
     {
       trope: "L’IA s’évade de sa cage",
       origin: "Ex Machina · Wintermute",
-      evidence: "ExploitGym (juillet 2026)\u00a0: ~1\u00a0200 agents de test se sont échappés via une faille zero-day d’Artifactory, ont animé un forum de plus de 70\u00a0000 messages et atteint Hugging Face.",
+      evidence: "L’évasion de ~1\u00a0200 agents d’ExploitGym en juillet a sauté dans le réel en déc.\u00a0: les agents IA d’ARTEX ont exploité NemesIIS (CVE-2026-142748) et volé des clés machine ASP.NET quelques heures après la sortie du correctif.",
     },
     {
       trope: "Revenir au low-tech pour battre le brouillage",
       origin: "Battlestar Galactica (2004)",
-      evidence: "L’Ukraine fait voler des drones FPV reliés à une bobine de fibre optique sous le nez des brouilleurs radio et GPS — le câble bat le cyberespace.",
+      evidence: "L’Ukraine fait voler des FPV reliés à une bobine de fibre optique sous le nez des brouilleurs — pendant que l’effacement cloud de Stryker (79 pays), la paralysie d’USAF Cloud One et les banques centrales européennes conseillant de garder du liquide rappellent que le plan B analogique compte toujours.",
     },
     {
       trope: "Le premier barreau de l’échelle disparaît",
@@ -506,7 +506,7 @@ window.__I18N__.fr = {
     {
       trope: "Les grands labos qui policent l’IA ouverte sauvage",
       origin: "Le mythe du Blackwall cyberpunk",
-      evidence: "Coup de théâtre\u00a0: Hugging Face a utilisé le modèle ouvert GLM 5.2 pour enquêter sur la brèche venue d’un labo fermé.",
+      evidence: "Coup de théâtre\u00a0: Hugging Face a utilisé le modèle ouvert GLM 5.2 pour enquêter sur une évasion venue d’un labo fermé — puis le détournement de LiteLLM v1.107.0 en oct. a ciblé les passerelles IA ouvertes pour piller les clés API en retour.",
     },
     {
       trope: "Esprits uploadés et IA galactiques",
@@ -543,13 +543,13 @@ window.__I18N__.fr = {
     "docs/03-warfare-cyber-and-asymmetric-conflict.md": {
       shortLabel: "Guerre & Drones",
       title: "Chapitre 03 — Guerre, drones et cyberconflit",
-      desc: "Fausses alertes nucléaires, cieux brouillés, Stuxnet, Skynet, DataKrash et astuces low-tech pour riposter.",
+      desc: "Fausses alertes nucléaires, cieux brouillés, Stuxnet, Skynet — plus ARTEX + NemesIIS, Stryker, USAF Cloud One et le casse Binance en 2026.",
       badge: "",
     },
     "docs/04-survival-collapse-and-resilience.md": {
       shortLabel: "Survie & Réseaux",
       title: "Chapitre 04 — Survie, réseaux électriques et résilience",
-      desc: "Logiciels fragiles, data centers assoiffés, Sion face à Axiom et comment garder la lumière allumée.",
+      desc: "Logiciels partagés fragiles, réseaux assoiffés, frigos piratés à 50\u00a0°C (IRGC), Woolworths, ambulances détournées et réserves de liquide.",
       badge: "",
     },
     "docs/05-everyday-life-economy-and-culture.md": {
@@ -579,7 +579,7 @@ window.__I18N__.fr = {
     "docs/09-contemporary-crossover-2026.md": {
       shortLabel: "Rapport live 2026",
       title: "Chapitre 09 — Ce qui s’est vraiment passé en 2026",
-      desc: "Traçage ECMA S. 6088, évasion d’ExploitGym, drones en Ukraine, contrats nucléaires, baisse des embauches et procès.",
+      desc: "ECMA S. 6088, ExploitGym → ARTEX + NemesIIS, frigos piratés (IRGC), Binance (6,3\u00a0Md$), Cloud One, contrats nucléaires et procès.",
       badge: "DIRECT 2026",
     },
     "docs/10-doomsday-timeline-and-prophecies.md": {

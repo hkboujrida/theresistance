@@ -112,8 +112,9 @@ async function readBundleState(docFiles) {
     };
   }
   for (const rel of docFiles) {
-    const disk = await readFile(path.join(rootDir, rel), "utf8");
-    if (bundled[rel] !== disk) {
+    const disk = (await readFile(path.join(rootDir, rel), "utf8")).replace(/\r\n/g, "\n");
+    const bundledText = String(bundled[rel] ?? "").replace(/\r\n/g, "\n");
+    if (bundledText !== disk) {
       return { ok: false, reason: `${rel} differs from web/docs-bundle.js (run npm run build)` };
     }
   }

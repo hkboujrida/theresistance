@@ -40,8 +40,9 @@ async function main() {
     let inSync = keys.length === docFiles.length;
     if (inSync) {
       for (const rel of docFiles) {
-        const disk = await readFile(path.join(rootDir, rel), "utf8");
-        if (bundled[rel] !== disk) {
+        const disk = (await readFile(path.join(rootDir, rel), "utf8")).replace(/\r\n/g, "\n");
+        const bundledText = String(bundled[rel] ?? "").replace(/\r\n/g, "\n");
+        if (bundledText !== disk) {
           inSync = false;
           break;
         }
