@@ -1,6 +1,6 @@
 # AGENTS.md — Repository Contract for AI Agents & Contributors
 
-This repository hosts **The Resistance**, a twelve-volume analytical encyclopedia on humanity and AI interaction (`README.md` + `docs/00-*.md` through `docs/10-*.md`), paired with a zero-dependency interactive web monograph (`index.html`, `web/`) and a three-layer multilingual pipeline (`EN`, `FR`, `AR` RTL, `ZH` Simplified, `RU`).
+This repository hosts **The Resistance**, a thirteen-volume analytical encyclopedia on humanity and AI interaction (`README.md` + `docs/00-*.md` through `docs/11-*.md`), paired with a zero-dependency interactive web monograph (`index.html`, `web/`) and a three-layer multilingual pipeline (`EN`, `FR`, `AR` RTL, `ZH` Simplified, `RU`).
 
 **Live site:** `https://hkboujrida.github.io/theresistance/`  
 **Repository:** `https://github.com/hkboujrida/theresistance` (`main` branch, GitHub Pages legacy build from `/`)
@@ -11,7 +11,7 @@ This repository hosts **The Resistance**, a twelve-volume analytical encyclopedi
 
 | Path | Ownership | Edit Policy |
 | :--- | :--- | :--- |
-| `README.md`, `docs/00-*.md` .. `docs/10-*.md` | **Authored (Source of Truth)** | Edit directly following §2–§4 below. Do not alter existing volume content unless the task asks for it. |
+| `README.md`, `docs/00-*.md` .. `docs/11-*.md` | **Authored (Source of Truth)** | Edit directly following §2–§4 below. Do not alter existing volume content unless the task asks for it. |
 | `index.html`, `web/app.js`, `web/styles.css`, `web/portal-data.js`, `web/translator.js`, `web/favicon.svg`, `web/assets/*.jpg` | **Authored Portal** | Zero external build tools. Preserve relative `./` paths and bump `?v=N` on edits (§5). |
 | `web/i18n/{fr,ar,zh,ru}.js` | **Authored Native UI Packs** | Maintain strict key/schema parity across all languages (§6). |
 | `web/build-bundle.mjs`, `web/serve.mjs`, `scripts/translate-docs.mjs`, `scripts/harness.mjs`, `package.json` | **Authored Tooling** | Zero npm dependencies; Node 20+ ESM only. |
@@ -69,8 +69,8 @@ Note the em dash (`—`, U+2014) surrounded by single spaces. Do not abbreviate,
 
 - **Zero-build constraint:** Do not introduce npm packages, bundlers, TypeScript compilation, or framework toolchains. Everything runs directly as static files + ES/classic browser scripts.
 - **Subpath safety (`/theresistance/`):** GitHub Pages serves this site under `/theresistance/`, not `/`. In `index.html`, `web/app.js`, `web/portal-data.js`, `web/translator.js`, and `web/styles.css`, **every** internal path must be relative (`./web/...`, `./docs/...`), never root-absolute (`/web/...` or `/docs/...`). A PreToolUse hook enforces this for `href=`/`src=`.
-- **Cache busting (`?v=N`):** Whenever you edit `index.html`-referenced CSS or JS inside `web/`, run `npm run bump-cache` to increment `?v=N` across all local `./web/...` tags in `index.html` (currently `?v=4`).
-- **RTL Diagram & Instrument Lock:** In Arabic (`dir="rtl"`), `svg`, `pre`, `code`, `.mermaid-card`, `.hero-clock-wrap`, and `.radar-frame` must remain `direction: ltr` so dials, polar radars, code blocks, and Mermaid graphs do not invert.
+- **Cache busting (`?v=N`):** Whenever you edit `index.html`-referenced CSS or JS inside `web/`, run `npm run bump-cache` to increment `?v=N` across all local `./web/...` tags in `index.html` (currently `?v=7`).
+- **RTL Diagram & Instrument Lock:** In Arabic (`dir="rtl"`), `svg`, `pre`, `code`, `.mermaid-card`, `.hero-clock-wrap`, `.radar-frame`, and `.cyber-wave-frame` must remain `direction: ltr` so dials, threat-wave charts, polar radars, code blocks, and Mermaid graphs do not invert.
 - **Visual plates:** Store raster art in `web/assets/*.jpg` (max 1600 px wide, JPEG quality ~86, under ~150 KB each where feasible) and register mappings in `web/portal-data.js` (`PLATES`).
 
 ---
@@ -80,16 +80,17 @@ Note the em dash (`—`, U+2014) surrounded by single spaces. Do not abbreviate,
 Each native UI pack registers `window.__I18N__.<lang>` and must preserve exact parity with the other packs and `window.__PORTAL_DATA__`:
 
 - `meta`: `{ code, nativeName, dir, googleCode }` (`ar.meta.dir === "rtl"`).
-- `ui`: exact matching key set (currently **118** keys, including `groups` [3] and `statuses` [4]).
+- `ui`: exact matching key set (currently **144** keys, including `groups` [3], `statuses` [4], and `cyberCats` [4]).
 - `dispatches`: 4 items.
+- `cyberIncidents`: 8 items preserving exact IDs (`CW-01` .. `CW-08`).
 - `doomsday`: 8 items preserving exact IDs (`BD-6`, `BD-5`, `BD-4`, `BD-3`, `BD-2/1`, `T-0`, `AD-1–3`, `AD-4–5`).
-- `prophecies`: 9 items.
+- `prophecies`: 12 items.
 - `domains`: 6 items (`02`–`07`), each containing 5 exact coupling target IDs.
 - `tiers`: 6 items, every `label` containing the `—` em-dash delimiter.
 - `reality`: 12 items.
-- `docs`: 12 entries keyed by exact repo-relative paths (`README.md`, `docs/00-...` .. `docs/10-...`).
+- `docs`: 13 entries keyed by exact repo-relative paths (`README.md`, `docs/00-...` .. `docs/11-...`).
 - `paths`: 7 reading path items.
-- Zero empty string values anywhere in a pack (except optional `docs.<path>.badge`, which is blank for non-featured volumes and set on Vols. 09 and 10).
+- Zero empty string values anywhere in a pack (except optional `docs.<path>.badge`, which is blank for non-featured volumes and set on Vols. 09, 10, and 11).
 
 ---
 

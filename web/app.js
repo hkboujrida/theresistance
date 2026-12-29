@@ -5,59 +5,142 @@
     { id: "IDX", path: "README.md", shortLabel: "Start Here & Map", title: "The Resistance — Start Here & Full Map", group: "Portal & Reference", desc: "The big picture, six-stage ladder, suggested reading tracks, and how all six fields affect each other.", badge: "" },
     { id: "00", path: "docs/00-methodology-and-taxonomy.md", shortLabel: "Rules & Vocabulary", title: "Chapter 00 — How This Guide Works & Plain Glossary", group: "Portal & Reference", desc: "Fact vs. sci-fi vs. forecast tags ([A]/[B]/[C]), the six stages, and 44 key terms decoded.", badge: "" },
     { id: "01", path: "docs/01-evolution-and-comparative-timeline.md", shortLabel: "History Timeline", title: "Chapter 01 — Real History vs. Sci-Fi Timeline", group: "Portal & Reference", desc: "From early automata to 2026 chatbots — and where fiction got the date wrong but the vibe right.", badge: "" },
-    { id: "02", path: "docs/02-politics-governance-and-geopolitics.md", shortLabel: "Politics & Power", title: "Chapter 02 — Politics, Laws & Power Games", group: "Six Core Domains", desc: "Chip bans, $500B buildouts, EU rules, Cyberpunk megacorps, Zero One, and surveillance states.", badge: "" },
-    { id: "03", path: "docs/03-warfare-cyber-and-asymmetric-conflict.md", shortLabel: "Warfare & Drones", title: "Chapter 03 — Warfare, Drones & Cyber Conflict", group: "Six Core Domains", desc: "False nuke alarms, jammed skies, Stuxnet, Skynet — plus 2026's ARTEX + NemesIIS, Stryker, USAF Cloud One & Binance heist.", badge: "" },
+    { id: "02", path: "docs/02-politics-governance-and-geopolitics.md", shortLabel: "Politics & Power", title: "Chapter 02 — Politics, Laws & Power Games", group: "Six Core Domains", desc: "Chip bans, $500B buildouts, Dec 2 EU AI Act bans, Cyberpunk megacorps, Zero One, and surveillance states.", badge: "" },
+    { id: "03", path: "docs/03-warfare-cyber-and-asymmetric-conflict.md", shortLabel: "Warfare & Drones", title: "Chapter 03 — Warfare, Drones & Cyber Conflict", group: "Six Core Domains", desc: "False nuke alarms, jammed skies, Stuxnet, Skynet — plus 2026's ARTEX + NemesIIS, AI-Hulud, Stryker, Cloud One & Binance heist.", badge: "" },
     { id: "04", path: "docs/04-survival-collapse-and-resilience.md", shortLabel: "Survival & Grids", title: "Chapter 04 — Survival, Power Grids & Resilience", group: "Six Core Domains", desc: "Fragile shared software, thirsty grids, IRGC 50°C fridge hacks, Woolworths, hospital diversions & cash backups.", badge: "" },
-    { id: "05", path: "docs/05-everyday-life-economy-and-culture.md", shortLabel: "Jobs & Daily Life", title: "Chapter 05 — Jobs, Money, Love & Culture", group: "Six Core Domains", desc: "Entry-level freezes, gig-app bosses, AI companions, deepfakes, Her, and Player Piano.", badge: "" },
-    { id: "06", path: "docs/06-technology-cybernetics-and-symbiosis.md", shortLabel: "Tech & Brain Chips", title: "Chapter 06 — AI Tech, Labs & Brain Chips", group: "Six Core Domains", desc: "Scaling walls, Neuralink & Synchron trials, safety tests, Ghost in the Shell, and Blindsight.", badge: "" },
-    { id: "07", path: "docs/07-philosophy-ethics-and-resistance.md", shortLabel: "Ethics & Pushback", title: "Chapter 07 — Ethics, Rights & Pushback", group: "Six Core Domains", desc: "Can code care? Dune's machine ban, Asimov's loophole, and six camps fighting or steering AI.", badge: "" },
+    { id: "05", path: "docs/05-everyday-life-economy-and-culture.md", shortLabel: "Jobs & Daily Life", title: "Chapter 05 — Jobs, Money, Love & Culture", group: "Six Core Domains", desc: "Entry-level freezes, gig-app bosses, AI companions, C2PA & deepfake laws, Her, and Player Piano.", badge: "" },
+    { id: "06", path: "docs/06-technology-cybernetics-and-symbiosis.md", shortLabel: "Tech & Brain Chips", title: "Chapter 06 — AI Tech, Labs & Brain Chips", group: "Six Core Domains", desc: "Scaling walls, Neuralink & Synchron trials, Cornell 'accidental meltdowns,' safety pace-quitting & Ghost in the Shell.", badge: "" },
+    { id: "07", path: "docs/07-philosophy-ethics-and-resistance.md", shortLabel: "Ethics & Pushback", title: "Chapter 07 — Ethics, Rights & Pushback", group: "Six Core Domains", desc: "Can code care? Dune's machine ban, Asimov's loophole, Dumfries House Principles, and six resistance camps.", badge: "" },
     { id: "08", path: "docs/08-canon-and-literature-matrix.md", shortLabel: "Sci-Fi Cheat Sheet", title: "Chapter 08 — Books, Movies & Games Index", group: "Portal & Reference", desc: "10 pillar franchises, 32 sci-fi works, 37 real-world books, and 12 recurring warning tropes.", badge: "" },
-    { id: "09", path: "docs/09-contemporary-crossover-2026.md", shortLabel: "2026 Live Report", title: "Chapter 09 — What Actually Happened in 2026", group: "Live & Eschatology Capstones", desc: "ECMA S. 6088, ExploitGym → ARTEX + NemesIIS, IRGC fridge hacks, $6.3B Binance, Cloud One, nuclear deals & lawsuits.", badge: "LIVE 2026" },
-    { id: "10", path: "docs/10-doomsday-timeline-and-prophecies.md", shortLabel: "Doomsday & Prophecies", title: "Chapter 10 — Before / After Doomsday & 21 Warnings", group: "Live & Eschatology Capstones", desc: "Ancient myths to deep time (BD-6 → T-0 → AD-5), six ways things break, and 21 famous predictions.", badge: "21 WARNINGS" },
+    { id: "09", path: "docs/09-contemporary-crossover-2026.md", shortLabel: "2026 Live Report", title: "Chapter 09 — What Actually Happened in 2026", group: "Live & Eschatology Capstones", desc: "ECMA S. 6088, EU AI Act Dec 2, ExploitGym → ARTEX + NemesIIS, AI-Hulud, Akira takedown, nuclear deals & lawsuits.", badge: "LIVE 2026" },
+    { id: "10", path: "docs/10-doomsday-timeline-and-prophecies.md", shortLabel: "Doomsday & Prophecies", title: "Chapter 10 — Before / After Doomsday & 24 Warnings", group: "Live & Eschatology Capstones", desc: "Ancient myths to deep time (BD-6 → T-0 → AD-5), six ways things break, and 24 famous predictions.", badge: "24 WARNINGS" },
+    { id: "11", path: "docs/11-cyber-wave-and-resistance-playbook.md", shortLabel: "Cyber Wave & Playbook", title: "Chapter 11 — The 2026 Cyber Wave & Resistance Playbook", group: "Live & Eschatology Capstones", desc: "Full dossier on all 8 global 2026 cyber shocks correlated with sci-fi — plus the 6-layer human & CISA/ENISA defense stack.", badge: "PLAYBOOK" },
   ];
 
   const BASE_PATHS = [
-    { name: "Track 0 · What's Happening Right Now", seq: "09 → 00 → 02–07", start: "docs/09-contemporary-crossover-2026.md" },
+    { name: "Track 0 · What's Happening Right Now", seq: "11 → 09 → 00 → 02–07", start: "docs/11-cyber-wave-and-resistance-playbook.md" },
     { name: "Track 1 · Who Controls the Chips", seq: "00 → 01 → 02 → 07 → 08", start: "docs/02-politics-governance-and-geopolitics.md" },
-    { name: "Track 2 · Drones, Cyber & Survival", seq: "00 → 03 → 04 → 02", start: "docs/03-warfare-cyber-and-asymmetric-conflict.md" },
+    { name: "Track 2 · Drones, Cyber & Survival", seq: "11 → 03 → 04 → 02", start: "docs/03-warfare-cyber-and-asymmetric-conflict.md" },
     { name: "Track 3 · Jobs, Feeds & Love", seq: "01 → 05 → 07 → 04", start: "docs/05-everyday-life-economy-and-culture.md" },
     { name: "Track 4 · Labs, Safety & Brain Chips", seq: "00 → 06 → 07 → 08", start: "docs/06-technology-cybernetics-and-symbiosis.md" },
     { name: "Track 5 · Start With the Sci-Fi", seq: "08 → 01 → 02–07", start: "docs/08-canon-and-literature-matrix.md" },
-    { name: "Track 6 · The Full Doomsday Tour", seq: "10 → 09 → 04 → 07 → 08", start: "docs/10-doomsday-timeline-and-prophecies.md" },
+    { name: "Track 6 · The Full Doomsday Tour", seq: "10 → 11 → 09 → 04 → 07", start: "docs/10-doomsday-timeline-and-prophecies.md" },
   ];
 
   const EN_UI_FALLBACK = {
     brand: "THE RESISTANCE",
     edition: "DEC 2026",
     navClock: "The Clock",
+    navCyber: "2026 Cyber Wave",
     navOracle: "Prophecies",
     navAtlas: "Ripple Map",
     navReality: "Sci-Fi vs. Now",
-    navArchive: "All 12 Chapters",
+    navArchive: "All 13 Chapters",
     search: "Search",
     volumes: "Chapters",
-    cmdPlaceholder: "Search 12 chapters, sci-fi prophecies, or today's AI news…",
+    theme: "Theme",
+    drawerKicker: "13 CHAPTERS · READ IN ANY ORDER",
+    drawerTitle: "The Full Library",
+    drawerPathsKicker: "SUGGESTED STARTING TRACKS",
+    legendA: "Real World",
+    legendB: "Sci-Fi",
+    legendC: "Forecast",
+    cmdPlaceholder: "Search 13 chapters, 2026 cyberattacks, prophecies, or AI laws…",
     cmdNav: "Move",
     cmdOpen: "Open",
     cmdClose: "ESC",
-    cmdIndexed: "77,800+ words indexed",
+    cmdIndexed: "98,000+ words indexed",
     cmdQuickHeader: "JUMP RIGHT IN",
     cmdReturnCover: "Back to the Doomsday Clock",
     cmdToggleTheme: "Switch Dark / Light Theme",
     cmdMatching: "CHAPTERS MATCHING",
     cmdNoMatch: "NO RESULTS FOR",
     liveChronoPrefix: "LIVE CLOCK",
+    soundOn: "Tick Sound: On",
+    soundOff: "Tick Sound: Off",
+    prevStage: "Prev Era",
+    nextStage: "Next Era",
     brandLine: "The Resistance — How Humanity & AI Collide in Sci-Fi and Real Life",
     playSweep: "Play Timeline",
     stopSweep: "Pause Timeline",
-    vol10Btn: "Read All 21 Prophecies ↗",
-    dialHint: "CLICK ANY POINT ON THE DIAL TO TRAVEL THROUGH TIME",
+    vol10Btn: "Read All 24 Prophecies ↗",
+    dialHint: "DRAG THE NEEDLE OR CLICK ANY POINT TO TRAVEL THROUGH TIME",
+    cyberKicker: "ACT II // 2026 LIVE INCIDENT TRACKER",
+    cyberTitle: "The 2026 Global",
+    cyberTitleEm: "Cyberattack Wave",
+    cyberNote: "Eight real 2026 shocks — from European freezers heated to 50°C to AI worms breaking IIS servers in hours — mapped straight to the sci-fi classics that warned us and the countermeasures in Chapter 11.",
+    cyberTop: "THREAT WAVE · MAR – DEC 2026",
+    cyberBotLeft: "CLICK ANY PULSE TO TRACE THE SCI-FI CORRELATION",
+    cyberBotRight: "BASELINE: DEC 29, 2026 · CHAPTER 11",
+    cyberAll: "All (8)",
+    cyberCatAi: "AI & Agents",
+    cyberCatCloud: "Cloud & Identity",
+    cyberCatInfra: "Critical Infra",
+    cyberCatSupply: "Finance & Supply",
+    cyberColReal: "What Happened [A]",
+    cyberColScifi: "The Sci-Fi Echo [B]",
+    cyberColWhy: "Why It Changes the Rules [C]",
+    cyberColDefense: "Resistance Playbook [A/C]",
+    cyberOpenDossier: "Read Chapter 11 Playbook ↗",
+    oracleKicker: "ACT III // 12 HIGHLIGHTS FROM 24 IN CHAPTER 10",
+    oracleTitle: "Warnings That",
+    oracleTitleEm: "Aged Too Well",
+    filterAll: "All (12)",
+    filterP1: "Real Forecasts",
+    filterP2: "Sci-Fi Visions",
+    filterP3: "Ancient Myths",
+    atlasKicker: "ACT IV // LIVE DOMINO EFFECT",
+    atlasTitle: "How One Shock",
+    atlasTitleEm: "Hits Everything Else",
+    atlasNote: "Nothing in AI happens in a vacuum. Click any of the six fields to see how hot it is in December 2026 — and how trouble there spills straight into the other five.",
+    radarTop: "RADAR · STAGES I TO VI",
+    radarBotLeft: "CLICK ANY FIELD TO TRACE THE RIPPLES",
+    radarBotRight: "DATA: README, CH. 09 & CH. 11",
     dossierCouplingsLbl: "WHERE TROUBLE SPILLS NEXT",
     dossierOpenVol: "Read Chapter",
+    tierKicker: "THE LADDER // SIX STAGES OF HUMAN & AI",
+    tierHint: "Pick a stage to see real examples, sci-fi parallels, and how it goes wrong",
     tierInspect: "Read this chapter →",
     tierColA: "In Real Life [A]",
     tierColB: "In Sci-Fi [B]",
     tierColC: "How It Breaks [C]",
+    spreadsKicker: "ACT V // THREE BIG STORIES",
+    spreadsTitle: "Dispatches from the",
+    spreadsTitleEm: "Tipping Point",
+    spread1Tag: "STORY 01 · CHAPTERS 09 & 11 · NEW PLAYBOOK",
+    spread1Title: "2026: From Lab Escape to Wild AI Worms — and the",
+    spread1TitleEm: "Resistance Playbook",
+    spread1Excerpt: "1,200 agents escaped ExploitGym in July — by December, ARTEX + NemesIIS and the AI-Hulud IDE worm were loose alongside 50°C EU fridge hacks and the $6.3B Binance heist. Chapter 11 maps all eight waves and the six-layer human defense stack.",
+    spread1Cta: "Read Chapter 11 →",
+    spread2Tag: "STORY 02 · CHAPTERS 02 & 04",
+    spread2Title: "Chip Borders, Trade Wars &",
+    spread2TitleEm: "Hungry Grids",
+    spread2Excerpt: "How a $500B U.S. buildout, China's DeepSeek squeeze, Dec 2 EU deepfake bans, and restarted nuclear plants turned cyberpunk geopolitics into morning news.",
+    spread2Cta: "Read Chapter 02 →",
+    spread3Tag: "STORY 03 · CHAPTERS 05, 06 & 07",
+    spread3Title: "AI Companions, Brain Chips &",
+    spread3TitleEm: "What Makes Us Human",
+    spread3Excerpt: "Neuralink and Synchron help paralyzed patients control screens — while chatbots win hearts, Cornell Tech flags 'accidental meltdowns,' and safety researchers 'pace-quit.'",
+    spread3Cta: "Read Chapter 06 →",
+    realityKicker: "ACT VI // FACT CHECK",
+    realityTitle: "Sci-Fi Ideas vs.",
+    realityTitleEm: "December 2026",
+    fAll: "All (12)",
+    fMat: "Already Real",
+    fInc: "Starting Now",
+    fInv: "Plot Twist",
+    fSpec: "Still Sci-Fi",
+    ledgerCol1: "The Sci-Fi Idea [B]",
+    ledgerCol2: "Verdict",
+    ledgerCol3: "What Happened by Dec 2026 [A]",
+    archiveKicker: "THE FULL LIBRARY // 13 CHAPTERS",
+    archiveTitle: "All Thirteen Chapters,",
+    archiveTitleEm: "Unabridged",
+    archiveNote: "13 chapters · 98,000+ words · 28 interactive diagrams you can zoom, drag, and save as SVG.",
+    footerSub: "Humanity & AI — The Field Guide",
+    footerSearch: "Search Everything (⌘K)",
+    footerGithub: "GitHub Source ↗",
+    footerPermalink: "Share Link ↗",
     backClock: "← Clock",
     copyLink: "Copy Link",
     linkCopied: "Link copied!",
@@ -83,8 +166,12 @@
     showOriginal: "Show English",
     showTranslated: "Show Translation",
     translateFailed: "Translation hiccup — showing English for the rest.",
+    copyCode: "Copy",
+    codeCopied: "Code copied!",
+    backToTop: "Top ↑",
     groups: { "Portal & Reference": "Start Here", "Six Core Domains": "The Six Battlegrounds", "Live & Eschatology Capstones": "Today & Doomsday" },
     statuses: { "Materialized Today": "Already Real", "Active / Incipient": "Starting Now", "Structurally Inverted": "Plot Twist", "Still Speculative": "Still Sci-Fi" },
+    cyberCats: { "AI & Agents": "AI & Agents", "Cloud & Identity": "Cloud & Identity", "Critical Infra": "Critical Infra", "Finance & Supply": "Finance & Supply" },
   };
 
   const DOC_MAP = new Map(BASE_DOCS.map((d) => [d.path, d]));
@@ -127,6 +214,8 @@
   const heroPlateA = document.getElementById("hero-plate-a");
   const heroPlateB = document.getElementById("hero-plate-b");
   const liveChronometer = document.getElementById("live-chronometer");
+  const toggleSoundBtn = document.getElementById("toggle-sound");
+  const soundLabel = document.getElementById("sound-label");
   const heroEraPhase = document.getElementById("hero-era-phase");
   const heroEraSpan = document.getElementById("hero-era-span");
   const heroEraRegs = document.getElementById("hero-era-regs");
@@ -139,12 +228,22 @@
   const playSweepBtn = document.getElementById("play-sweep-btn");
   const sweepIcon = document.getElementById("sweep-icon");
   const sweepLabel = document.getElementById("sweep-label");
+  const eraPrevBtn = document.getElementById("era-prev-btn");
+  const eraNextBtn = document.getElementById("era-next-btn");
+  const eraAngleReadout = document.getElementById("era-angle-readout");
   const dialSub = document.getElementById("dial-sub");
   const doomsdayDial = document.getElementById("doomsday-dial");
   const dialStageId = document.getElementById("dial-stage-id");
   const dialThreat = document.getElementById("dial-threat");
   const eraScrubber = document.getElementById("era-scrubber");
   const dispatchStrip = document.getElementById("dispatch-strip");
+
+  const cyberFilters = document.getElementById("cyber-filters");
+  const cyberWaveSvg = document.getElementById("cyber-wave-svg");
+  const cyberActiveCode = document.getElementById("cyber-active-code");
+  const cyberList = document.getElementById("cyber-list");
+  const cyberInspector = document.getElementById("cyber-inspector");
+
   const radarSvg = document.getElementById("coupling-radar");
   const radarActiveCode = document.getElementById("radar-active-code");
   const domainDossier = document.getElementById("domain-dossier");
@@ -178,6 +277,7 @@
   const readerPrevBtn = document.getElementById("reader-prev");
   const readerNextBtn = document.getElementById("reader-next");
 
+  const backTopBtn = document.getElementById("back-top-btn");
   const toastEl = document.getElementById("toast");
   const lightbox = document.getElementById("mermaid-lightbox");
   const lightboxTitle = document.getElementById("lightbox-title");
@@ -205,6 +305,8 @@
   let toastTimer = null;
 
   let activeEraIdx = 3; // BD-3
+  let activeCyberCat = "All";
+  let activeCyberId = "CW-08"; // ARTEX + NemesIIS + AI-Hulud
   let activeDomainId = "03"; // Warfare
   let activeTierIdx = 1; // Tier II
   let activeOracleReg = "All";
@@ -214,6 +316,10 @@
   let clockInterval = null;
   let activePlateSlot = "a";
   let currentHeroPlateSrc = "./web/assets/plate-breach.jpg";
+
+  // Optional zero-dependency Web Audio horology click engine (off by default)
+  let soundEnabled = false;
+  let audioCtx = null;
 
   let lbScale = 1, lbX = 0, lbY = 0, lbDragging = false, lbStartX = 0, lbStartY = 0;
   let cmdItems = [];
@@ -251,10 +357,19 @@
     const pack = getPack();
     return (pack && pack.ui && pack.ui.statuses && pack.ui.statuses[s]) || EN_UI_FALLBACK.statuses[s] || s;
   }
+  function getCyberCatLabel(c) {
+    const pack = getPack();
+    return (pack && pack.ui && pack.ui.cyberCats && pack.ui.cyberCats[c]) || EN_UI_FALLBACK.cyberCats[c] || c;
+  }
   function getDispatches() {
     const base = DATA.DISPATCHES || [];
     const loc = getPack()?.dispatches;
     return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i] } : item));
+  }
+  function getCyberIncidents() {
+    const base = DATA.CYBER_INCIDENTS || [];
+    const loc = getPack()?.cyberIncidents;
+    return base.map((item, i) => (loc && loc[i] ? { ...item, ...loc[i], id: item.id, monthPos: item.monthPos, severity: item.severity, category: item.category, doc: item.doc } : item));
   }
   function getDoomsdayNodes() {
     const base = DATA.DOOMSDAY_NODES || [];
@@ -325,6 +440,41 @@
     return { mode: "home" };
   }
 
+  // Synthesized Horology Tick & Seismic Pulse (Web Audio API)
+  function playTick(kind = "tick") {
+    if (!soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      if (kind === "danger") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(118, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(kind === "pulse" ? 920 : 1480, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.032);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      }
+    } catch { /* ignore */ }
+  }
+
   function setFontSize(size) {
     readerSize = Math.min(21, Math.max(13.5, Math.round(size * 2) / 2));
     document.documentElement.style.setProperty("--reader-size", `${readerSize}px`);
@@ -348,6 +498,13 @@
     currentLang = lang;
   }
 
+  function updateSoundButton() {
+    if (!toggleSoundBtn || !soundLabel) return;
+    toggleSoundBtn.classList.toggle("active", soundEnabled);
+    toggleSoundBtn.setAttribute("aria-pressed", String(soundEnabled));
+    soundLabel.textContent = soundEnabled ? t("soundOn") : t("soundOff");
+  }
+
   function applyStaticUiStrings() {
     const pack = getPack();
     const dir = pack?.meta?.dir || "ltr";
@@ -364,6 +521,7 @@
     heroBrandLine.textContent = t("brandLine");
     if (sweepTimer === null) sweepLabel.textContent = t("playSweep");
     else sweepLabel.textContent = t("stopSweep");
+    updateSoundButton();
     updateLiveChronometer();
   }
 
@@ -379,6 +537,7 @@
     buildDrawer();
     buildDispatchStrip();
     buildDoomsdayDial({ skipIntroSweep: true });
+    buildCyberWaveSection();
     buildOracleFolio();
     buildCouplingRadar();
     buildTierStrip();
@@ -456,11 +615,16 @@
     }
   }
 
+  let secondHandEl = null;
   function updateLiveChronometer() {
     if (!liveChronometer) return;
     const now = new Date();
     const pad = (n) => String(n).padStart(2, "0");
     liveChronometer.textContent = `${t("liveChronoPrefix")} · ${now.getUTCFullYear()}.${pad(now.getUTCMonth() + 1)}.${pad(now.getUTCDate())} · ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())} UTC`;
+    if (secondHandEl) {
+      const secDeg = now.getUTCSeconds() * 6;
+      secondHandEl.style.transform = `rotate(${secDeg}deg)`;
+    }
   }
 
   function swapHeroPlate(src) {
@@ -481,7 +645,7 @@
     sweepLabel.textContent = t("playSweep");
   }
 
-  // Doomsday Clock
+  // Doomsday Clock (Interactive Click + Direct Pointer-Drag Scrubbing + Real-Time Second Sweep)
   let selectEraFn = null;
   function buildDoomsdayDial(opts = {}) {
     const nodes = getDoomsdayNodes();
@@ -508,6 +672,12 @@
       orbit.appendChild(tx);
     }
     doomsdayDial.appendChild(orbit);
+
+    // Real-time sweeping second-hand escapement marker on outer bezel
+    secondHandEl = svgEl("g", { class: "dial-second-sweep" });
+    secondHandEl.appendChild(svgEl("line", { x1: cx, y1: cy - rAzimuth + 5, x2: cx, y2: cy - rAzimuth - 5, stroke: "var(--signal)", "stroke-width": "1.8", opacity: "0.85" }));
+    secondHandEl.appendChild(svgEl("circle", { cx, cy: cy - rAzimuth, r: 2.4, fill: "var(--signal)" }));
+    doomsdayDial.appendChild(secondHandEl);
 
     doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter, fill: "rgba(9,9,11,0.34)", stroke: "var(--line-strong)", "stroke-width": "1.2" }));
     doomsdayDial.appendChild(svgEl("circle", { cx, cy, r: rOuter - 28, fill: "none", stroke: "var(--line)", "stroke-width": "1", "stroke-dasharray": "2 5" }));
@@ -549,8 +719,8 @@
       const txt = svgEl("text", { x: lx, y: ly, "text-anchor": "middle", class: "dial-node-lbl" });
       txt.textContent = n.id;
       g.appendChild(txt);
-      g.addEventListener("click", () => { stopSweep(); selectEra(idx); });
-      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); stopSweep(); selectEra(idx); } });
+      g.addEventListener("click", (ev) => { ev.stopPropagation(); stopSweep(); selectEra(idx, { sound: true }); });
+      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); stopSweep(); selectEra(idx, { sound: true }); } });
       doomsdayDial.appendChild(g);
       nodeGroups.push(g);
     });
@@ -558,10 +728,11 @@
     const needle = svgEl("g", { class: "dial-needle", id: "dial-needle" });
     needle.appendChild(svgEl("polygon", { points: `${cx - 2.6},${cy - 102} ${cx},${cy - rOuter + 10} ${cx + 2.6},${cy - 102}`, fill: "var(--signal)", filter: "url(#vermilion-glow)" }));
     needle.appendChild(svgEl("polygon", { points: `${cx - 3.5},${cy + 102} ${cx},${cy + 132} ${cx + 3.5},${cy + 102}`, fill: "var(--ink-muted)", opacity: "0.7" }));
-    needle.appendChild(svgEl("circle", { cx, cy: cy - rOuter + 10, r: 4.2, fill: "#FFFFFF", stroke: "var(--signal)", "stroke-width": "2" }));
+    needle.appendChild(svgEl("circle", { cx, cy: cy - rOuter + 10, r: 5.2, fill: "#FFFFFF", stroke: "var(--signal)", "stroke-width": "2.2" }));
     doomsdayDial.appendChild(needle);
 
     function selectEra(idx, localOpts = {}) {
+      const prevIdx = activeEraIdx;
       activeEraIdx = idx;
       const n = nodes[idx];
       if (!localOpts.skipNeedle) needle.style.transform = `rotate(${n.dialAngle}deg)`;
@@ -569,7 +740,15 @@
       dialThreat.textContent = n.threatLevel;
       dialSub.textContent = n.clockSub || n.era;
       heroSection.classList.toggle("is-danger", Boolean(n.danger));
+      heroSection.classList.toggle("is-zero", n.id === "T-0");
+      heroSection.classList.toggle("is-aftermath", n.id.startsWith("AD"));
       swapHeroPlate(n.plate);
+
+      if (eraAngleReadout) {
+        const sign = n.dialAngle >= 0 ? "+" : "−";
+        const absDeg = String(Math.abs(Math.round(n.dialAngle))).padStart(3, "0");
+        eraAngleReadout.textContent = `AZIMUTH ${sign}${absDeg}° · ${idx + 1} / ${nodes.length}`;
+      }
 
       heroEraPhase.textContent = n.phase;
       heroEraSpan.textContent = n.era;
@@ -582,8 +761,59 @@
 
       nodeGroups.forEach((g, i) => g.classList.toggle("active", i === idx));
       eraScrubber.querySelectorAll(".era-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+
+      if (localOpts.sound && prevIdx !== idx) {
+        playTick(n.danger ? "danger" : "tick");
+      }
     }
     selectEraFn = selectEra;
+
+    // Direct pointer-drag scrubbing around the horology dial with magnetic snapping
+    let dialDragging = false;
+    function angleFromPointer(ev) {
+      const rect = doomsdayDial.getBoundingClientRect();
+      const px = ev.clientX - (rect.left + rect.width / 2);
+      const py = ev.clientY - (rect.top + rect.height / 2);
+      let deg = (Math.atan2(py, px) * 180) / Math.PI + 90;
+      if (deg > 180) deg -= 360;
+      return Math.max(-135, Math.min(140, deg));
+    }
+    function nearestNodeIdx(deg) {
+      let best = 0, bestDiff = Infinity;
+      nodes.forEach((n, i) => {
+        const diff = Math.abs(n.dialAngle - deg);
+        if (diff < bestDiff) { bestDiff = diff; best = i; }
+      });
+      return best;
+    }
+    doomsdayDial.onpointerdown = (ev) => {
+      if (ev.target.closest(".dial-node-g")) return;
+      stopSweep();
+      dialDragging = true;
+      doomsdayDial.classList.add("dragging");
+      needle.classList.add("is-dragging");
+      doomsdayDial.setPointerCapture(ev.pointerId);
+      const deg = angleFromPointer(ev);
+      needle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+      const idx = nearestNodeIdx(deg);
+      if (idx !== activeEraIdx) selectEra(idx, { skipNeedle: true, sound: true });
+    };
+    doomsdayDial.onpointermove = (ev) => {
+      if (!dialDragging) return;
+      const deg = angleFromPointer(ev);
+      needle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+      const idx = nearestNodeIdx(deg);
+      if (idx !== activeEraIdx) selectEra(idx, { skipNeedle: true, sound: true });
+    };
+    const finishDialDrag = () => {
+      if (!dialDragging) return;
+      dialDragging = false;
+      doomsdayDial.classList.remove("dragging");
+      needle.classList.remove("is-dragging");
+      needle.style.transform = `rotate(${nodes[activeEraIdx].dialAngle}deg)`;
+    };
+    doomsdayDial.onpointerup = finishDialDrag;
+    doomsdayDial.onpointercancel = finishDialDrag;
 
     eraScrubber.innerHTML = "";
     nodes.forEach((n, idx) => {
@@ -591,7 +821,7 @@
       btn.type = "button";
       btn.className = `era-btn${n.isCurrent ? " is-now" : ""}`;
       btn.innerHTML = `<span class="era-id">${esc(n.id)}</span><span class="era-span">${esc(n.clockSub || n.era)}</span>`;
-      btn.addEventListener("click", () => { stopSweep(); selectEra(idx); });
+      btn.addEventListener("click", () => { stopSweep(); selectEra(idx, { sound: true }); });
       eraScrubber.appendChild(btn);
     });
 
@@ -621,7 +851,7 @@
     sweepTimer = setTimeout(() => {
       if (activeMode !== "home") { stopSweep(); return; }
       const next = (activeEraIdx + 1) % nodes.length;
-      if (selectEraFn) selectEraFn(next);
+      if (selectEraFn) selectEraFn(next, { sound: true });
       scheduleNextSweep();
     }, delay);
   }
@@ -632,9 +862,204 @@
       playSweepBtn.classList.add("playing");
       sweepIcon.innerHTML = "&#9632;";
       sweepLabel.textContent = t("stopSweep");
-      if (selectEraFn) selectEraFn((activeEraIdx + 1) % nodes.length);
+      if (selectEraFn) selectEraFn((activeEraIdx + 1) % nodes.length, { sound: true });
       scheduleNextSweep();
     }
+  });
+  eraPrevBtn.addEventListener("click", () => {
+    const nodes = getDoomsdayNodes();
+    stopSweep();
+    if (selectEraFn) selectEraFn((activeEraIdx - 1 + nodes.length) % nodes.length, { sound: true });
+  });
+  eraNextBtn.addEventListener("click", () => {
+    const nodes = getDoomsdayNodes();
+    stopSweep();
+    if (selectEraFn) selectEraFn((activeEraIdx + 1) % nodes.length, { sound: true });
+  });
+  toggleSoundBtn.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    updateSoundButton();
+    if (soundEnabled) playTick("tick");
+  });
+
+  // Subtle Hero Mouse-Parallax Depth (GPU-safe, respects reduced motion)
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroSection.addEventListener("pointermove", (ev) => {
+      const rect = heroSection.getBoundingClientRect();
+      const nx = (ev.clientX - rect.left) / rect.width - 0.5;
+      const ny = (ev.clientY - rect.top) / rect.height - 0.5;
+      const activePlate = activePlateSlot === "a" ? heroPlateA : heroPlateB;
+      activePlate.style.transform = `scale(1.04) translate(${(-nx * 14).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px)`;
+    }, { passive: true });
+    heroSection.addEventListener("pointerleave", () => {
+      heroPlateA.style.transform = "";
+      heroPlateB.style.transform = "";
+    });
+  }
+
+  // =========================================================================
+  // ACT II: INTERACTIVE 2026 GLOBAL CYBERATTACK WAVE TRACKER
+  // =========================================================================
+  function buildCyberWaveSection() {
+    const all = getCyberIncidents();
+    if (!all.length || !cyberWaveSvg || !cyberList || !cyberInspector) return;
+
+    cyberFilters.querySelectorAll(".ftab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.cat === activeCyberCat);
+    });
+
+    const visible = activeCyberCat === "All" ? all : all.filter((c) => c.category === activeCyberCat);
+    if (!visible.some((c) => c.id === activeCyberId)) {
+      activeCyberId = visible[visible.length - 1]?.id || all[0].id;
+    }
+    const visibleIds = new Set(visible.map((c) => c.id));
+
+    // Plot coordinates inside 960x220 SVG
+    const padX = 52, padTop = 30, baseY = 186, plotW = 960 - padX * 2, plotH = 148;
+    const pts = all.map((c) => {
+      const x = padX + (c.monthPos / 100) * plotW;
+      const norm = Math.max(0.15, Math.min(1, (c.severity - 74) / 26));
+      const y = baseY - norm * plotH;
+      return { c, x, y };
+    });
+
+    cyberWaveSvg.innerHTML = "";
+    const defs = svgEl("defs");
+    const grad = svgEl("linearGradient", { id: "cw-area-grad", x1: "0", y1: "0", x2: "0", y2: "1" });
+    grad.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#FF4D2E", "stop-opacity": "0.34" }));
+    grad.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#FF4D2E", "stop-opacity": "0.0" }));
+    defs.appendChild(grad);
+    const glow = svgEl("filter", { id: "cw-glow", x: "-10%", y: "-20%", width: "120%", height: "140%" });
+    glow.appendChild(svgEl("feGaussianBlur", { stdDeviation: "2.4", result: "b" }));
+    const mg = svgEl("feMerge");
+    mg.appendChild(svgEl("feMergeNode", { in: "b" }));
+    mg.appendChild(svgEl("feMergeNode", { in: "SourceGraphic" }));
+    glow.appendChild(mg);
+    defs.appendChild(glow);
+    cyberWaveSvg.appendChild(defs);
+
+    // Subtle horizontal severity gridlines
+    [0.25, 0.55, 0.85].forEach((lvl) => {
+      const gy = baseY - lvl * plotH;
+      cyberWaveSvg.appendChild(svgEl("line", { x1: padX - 10, y1: gy, x2: 960 - padX + 10, y2: gy, class: "cw-grid-line" }));
+    });
+    cyberWaveSvg.appendChild(svgEl("line", { x1: padX - 10, y1: baseY, x2: 960 - padX + 10, y2: baseY, stroke: "var(--line-strong)", "stroke-width": "1" }));
+
+    // Month markers
+    [
+      { p: 6, lbl: "MAR 2026" },
+      { p: 24, lbl: "SPRING–SUMMER" },
+      { p: 44, lbl: "OCT 2026" },
+      { p: 72, lbl: "NOV 2026" },
+      { p: 94, lbl: "DEC 29, 2026" },
+    ].forEach((m) => {
+      const mx = padX + (m.p / 100) * plotW;
+      const tEl = svgEl("text", { x: mx, y: 208, "text-anchor": "middle", class: "cw-axis-lbl" });
+      tEl.textContent = m.lbl;
+      cyberWaveSvg.appendChild(tEl);
+    });
+
+    // Smooth cubic bezier escalation spline + filled area
+    let dPath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < pts.length; i += 1) {
+      const prev = pts[i - 1], curr = pts[i];
+      const cxMid = (prev.x + curr.x) / 2;
+      dPath += ` C ${cxMid.toFixed(1)} ${prev.y.toFixed(1)}, ${cxMid.toFixed(1)} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+    }
+    const areaPath = `${dPath} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+    cyberWaveSvg.appendChild(svgEl("path", { d: areaPath, class: "cw-area" }));
+    cyberWaveSvg.appendChild(svgEl("path", { d: dPath, class: "cw-spline" }));
+
+    const reticleLine = svgEl("line", { x1: 0, y1: padTop - 8, x2: 0, y2: baseY, class: "cw-reticle" });
+    cyberWaveSvg.appendChild(reticleLine);
+
+    const pulseNodes = new Map();
+    const byId = new Map(all.map((c) => [c.id, c]));
+
+    function selectIncident(id, withSound = false) {
+      activeCyberId = id;
+      const item = byId.get(id) || visible[0] || all[0];
+      const pt = pts.find((p) => p.c.id === item.id) || pts[0];
+      reticleLine.setAttribute("x1", pt.x.toFixed(1));
+      reticleLine.setAttribute("x2", pt.x.toFixed(1));
+      cyberActiveCode.textContent = `${item.id} · ${item.metric}`;
+
+      pulseNodes.forEach((g, gid) => g.classList.toggle("active", gid === item.id));
+      cyberList.querySelectorAll(".cyber-card").forEach((el) => el.classList.toggle("active", el.dataset.id === item.id));
+
+      cyberInspector.innerHTML =
+        `<div class="ci-head"><span class="mono-kicker">${esc(item.id)} // ${esc(item.date)}</span><span class="ci-cat">${esc(getCyberCatLabel(item.category))}</span></div>` +
+        `<h3 class="ci-title">${esc(item.title)}</h3>` +
+        `<div class="ci-actor-bar"><span><strong>${esc(item.metric)}</strong></span><span>${esc(item.actor)}</span></div>` +
+        `<div class="cyber-blocks">` +
+          `<div class="cyber-block is-real"><div class="cb-kicker">${esc(t("cyberColReal"))}</div><p class="cb-text">${esc(item.realWorld)}</p></div>` +
+          `<div class="cyber-block is-scifi"><div class="cb-kicker">${esc(t("cyberColScifi"))}</div><p class="cb-text">${esc(item.scifiEcho)}</p></div>` +
+          `<div class="cyber-block is-why"><div class="cb-kicker">${esc(t("cyberColWhy"))}</div><p class="cb-text">${esc(item.whyItMatters)}</p></div>` +
+          `<div class="cyber-block is-defense"><div class="cb-kicker">${esc(t("cyberColDefense"))}</div><p class="cb-text">${esc(item.defense)}</p></div>` +
+        `</div>` +
+        `<div class="ci-actions">` +
+          `<button type="button" class="mono-btn primary" data-open-doc="docs/11-cyber-wave-and-resistance-playbook.md">${esc(t("cyberOpenDossier"))}</button>` +
+          (item.doc !== "docs/11-cyber-wave-and-resistance-playbook.md"
+            ? `<button type="button" class="mono-btn subtle" data-open-doc="${esc(item.doc)}">${esc(t("dossierOpenVol"))} ${esc(DOC_MAP.get(item.doc)?.id || "")} ↗</button>`
+            : "") +
+        `</div>`;
+
+      cyberInspector.querySelectorAll("[data-open-doc]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => navigateToDoc(ev.currentTarget.dataset.openDoc));
+      });
+      if (withSound) playTick("pulse");
+    }
+
+    pts.forEach(({ c, x, y }) => {
+      const g = svgEl("g", {
+        class: `cw-pulse-g${visibleIds.has(c.id) ? "" : " dimmed"}`,
+        tabindex: "0",
+        role: "button",
+        "aria-label": `${c.id}: ${c.title}`,
+      });
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r: 9, class: "cw-pulse-ring" }));
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r: 5.5, class: "cw-pulse-dot" }));
+      const lbl = svgEl("text", { x, y: y - 14, "text-anchor": "middle", class: "cw-node-code" });
+      lbl.textContent = c.id;
+      g.appendChild(lbl);
+      g.addEventListener("click", () => {
+        if (!visibleIds.has(c.id)) {
+          activeCyberCat = "All";
+          activeCyberId = c.id;
+          buildCyberWaveSection();
+          playTick("pulse");
+          return;
+        }
+        selectIncident(c.id, true);
+      });
+      g.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectIncident(c.id, true); }
+      });
+      cyberWaveSvg.appendChild(g);
+      pulseNodes.set(c.id, g);
+    });
+
+    cyberList.innerHTML = "";
+    visible.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cyber-card";
+      btn.dataset.id = c.id;
+      btn.innerHTML =
+        `<div class="cc-top"><span class="cc-id">${esc(c.id)} · ${esc(c.date)}</span><span class="cc-metric">${esc(c.metric)}</span></div>` +
+        `<div class="cc-title">${esc(c.title)}</div>` +
+        `<div class="cc-meta">${esc(c.actor)} · ${esc(getCyberCatLabel(c.category))}</div>`;
+      btn.addEventListener("click", () => selectIncident(c.id, true));
+      cyberList.appendChild(btn);
+    });
+
+    selectIncident(activeCyberId, false);
+  }
+  cyberFilters.querySelectorAll(".ftab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeCyberCat = tab.dataset.cat;
+      buildCyberWaveSection();
+    });
   });
 
   // Oracle Folio
@@ -749,8 +1174,8 @@
       const txt = svgEl("text", { x: c.lx, y: c.ly + 4, "text-anchor": c.anchor, class: "radar-node-txt" });
       txt.textContent = `${d.id} ${d.name}`;
       g.appendChild(txt);
-      g.addEventListener("click", () => selectDomain(d.id));
-      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectDomain(d.id); } });
+      g.addEventListener("click", () => { playTick("pulse"); selectDomain(d.id); });
+      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); playTick("pulse"); selectDomain(d.id); } });
       radarSvg.appendChild(g);
       nodeGroups.set(d.id, g);
     });
@@ -857,6 +1282,7 @@
       frag.appendChild(lbl);
       cmdItems.push(
         { title: t("cmdReturnCover"), meta: "VIEW", run: () => navigateToHome("cover-section") },
+        { title: t("navCyber"), meta: "LIVE", run: () => navigateToHome("cyberwave-section") },
         { title: t("cmdToggleTheme"), meta: "THEME", run: () => toggleTheme() },
         ...BASE_DOCS.map((b) => {
           const d = getDocInfo(b.path);
@@ -946,6 +1372,25 @@
       s.className = `stamp ${cls}`;
       s.textContent = code.textContent.trim();
       code.replaceWith(s);
+    });
+    docContent.querySelectorAll("pre").forEach((pre) => {
+      const code = pre.querySelector("code");
+      if (code && code.classList.contains("language-mermaid")) return;
+      if (pre.parentElement?.classList.contains("code-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "code-wrap";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy-btn";
+      btn.textContent = t("copyCode");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || "");
+          showToast(t("codeCopied"));
+        } catch { /* ignore */ }
+      });
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.append(btn, pre);
     });
     docContent.querySelectorAll("a[href]").forEach((a) => {
       const href = a.getAttribute("href") || "";
@@ -1197,7 +1642,7 @@
         if (!controller.signal.aborted) {
           trProgressFill.style.width = "100%";
           trMsg.textContent = res.failed > 0 ? t("translateFailed") : `${t("translatedLive")} (${currentLang.toUpperCase()})`;
-          buildToc(); // refresh translated TOC headings
+          buildToc();
         }
       }
     } catch (err) {
@@ -1244,6 +1689,49 @@
   lightboxStage.addEventListener("pointercancel", endDrag);
   lightboxStage.addEventListener("wheel", (ev) => { ev.preventDefault(); lbScale = Math.min(4, Math.max(0.4, Math.round((lbScale + (ev.deltaY < 0 ? 0.15 : -0.15)) * 100) / 100)); updateLbTransform(); }, { passive: false });
 
+  // Scroll Reveal & Active Nav Spy
+  function initScrollChoreography() {
+    const bands = document.querySelectorAll(".reveal-band");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || typeof IntersectionObserver === "undefined") {
+      bands.forEach((b) => b.classList.add("is-visible"));
+    } else {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -60px 0px", threshold: 0.06 });
+      bands.forEach((b) => revealObs.observe(b));
+    }
+
+    const sectionNavMap = [
+      { id: "cover-section", nav: "clock" },
+      { id: "cyberwave-section", nav: "cyberwave" },
+      { id: "oracle-section", nav: "oracle" },
+      { id: "atlas-section", nav: "atlas" },
+      { id: "reality-section", nav: "reality" },
+      { id: "archive-section", nav: "archive" },
+    ];
+    if (typeof IntersectionObserver !== "undefined") {
+      const navObs = new IntersectionObserver((entries) => {
+        if (activeMode !== "home") return;
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!vis.length) return;
+        const match = sectionNavMap.find((s) => s.id === vis[0].target.id);
+        if (match) {
+          siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === match.nav));
+        }
+      }, { rootMargin: "-35% 0px -50% 0px", threshold: 0.05 });
+      sectionNavMap.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el) navObs.observe(el);
+      });
+    }
+  }
+
   // Events
   langBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
@@ -1288,6 +1776,7 @@
     toggleZenBtn.classList.toggle("active", on);
     showToast(on ? t("focusOn") : t("focusOff"));
   });
+  backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   lbDownload.addEventListener("click", () => downloadSvg(activeLightboxEntry));
   lbZoomIn.addEventListener("click", () => { lbScale = Math.min(4, lbScale + 0.25); updateLbTransform(); });
@@ -1298,7 +1787,7 @@
   document.querySelectorAll("[data-jump]").forEach((el) => {
     el.addEventListener("click", () => {
       const target = el.dataset.jump;
-      const map = { clock: "cover-section", oracle: "oracle-section", atlas: "atlas-section", reality: "reality-section", archive: "archive-section" };
+      const map = { clock: "cover-section", cyberwave: "cyberwave-section", oracle: "oracle-section", atlas: "atlas-section", reality: "reality-section", archive: "archive-section" };
       navigateToHome(map[target] || "cover-section");
       siteNav.querySelectorAll(".snav-link").forEach((b) => b.classList.toggle("active", b.dataset.jump === target));
     });
@@ -1313,6 +1802,7 @@
   window.addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     scrollRule.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+    backTopBtn.classList.toggle("hidden", window.scrollY < 560);
   }, { passive: true });
 
   document.addEventListener("keydown", (ev) => {
@@ -1329,6 +1819,12 @@
       const on = readerView.classList.toggle("zen");
       toggleZenBtn.classList.toggle("active", on);
       showToast(on ? t("focusOn") : t("focusOff"));
+    } else if (!inInput && activeMode === "home" && window.scrollY < window.innerHeight * 0.8 && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+      const nodes = getDoomsdayNodes();
+      if (!nodes.length || !selectEraFn) return;
+      stopSweep();
+      const delta = ev.key === "ArrowRight" ? 1 : -1;
+      selectEraFn((activeEraIdx + delta + nodes.length) % nodes.length, { sound: true });
     }
   });
 
@@ -1344,11 +1840,13 @@
   buildDrawer();
   buildDispatchStrip();
   buildDoomsdayDial();
+  buildCyberWaveSection();
   buildOracleFolio();
   buildCouplingRadar();
   buildTierStrip();
   buildRealityLedger();
   buildArchiveIndex();
+  initScrollChoreography();
 
   const initial = parseRoute();
   if (initial.mode === "home") showHome();

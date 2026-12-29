@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Resistance — Humanity, AI &amp; the Doomsday Clock</title>
-  <meta name="description" content="A 12-chapter field guide to how humans and AI collide in sci-fi and real life — anchored by an interactive Doomsday Clock in 5 languages.">
+  <meta name="description" content="A 13-chapter field guide to how humans and AI collide in sci-fi and real life — anchored by an interactive Doomsday Clock and 2026 Cyberattack Wave tracker in 5 languages.">
   <meta property="og:title" content="The Resistance — Humanity, AI &amp; the Doomsday Clock">
-  <meta property="og:description" content="12 chapters · 77,800+ words · 26 interactive diagrams · 21 warnings · EN / FR / AR / ZH / RU.">
+  <meta property="og:description" content="13 chapters · 98,000+ words · 28 interactive diagrams · 24 warnings · 2026 Cyber Wave · EN / FR / AR / ZH / RU.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="./web/assets/plate-doomsday.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -15,16 +15,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./web/styles.css?v=6">
+  <link rel="stylesheet" href="./web/styles.css?v=7">
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script defer src="./web/docs-bundle.js?v=6"></script>
-  <script defer src="./web/portal-data.js?v=6"></script>
-  <script defer src="./web/i18n/fr.js?v=6"></script>
-  <script defer src="./web/i18n/ar.js?v=6"></script>
-  <script defer src="./web/i18n/zh.js?v=6"></script>
-  <script defer src="./web/i18n/ru.js?v=6"></script>
-  <script defer src="./web/translator.js?v=6"></script>
-  <script defer src="./web/app.js?v=6"></script>
+  <script defer src="./web/docs-bundle.js?v=7"></script>
+  <script defer src="./web/portal-data.js?v=7"></script>
+  <script defer src="./web/i18n/fr.js?v=7"></script>
+  <script defer src="./web/i18n/ar.js?v=7"></script>
+  <script defer src="./web/i18n/zh.js?v=7"></script>
+  <script defer src="./web/i18n/ru.js?v=7"></script>
+  <script defer src="./web/translator.js?v=7"></script>
+  <script defer src="./web/app.js?v=7"></script>
 </head>
 <body>
   <!-- Architectural Top Header Bar -->
@@ -39,10 +39,11 @@
 
     <nav class="site-nav" id="site-nav" aria-label="Primary sections">
       <button class="snav-link active" data-jump="clock" data-i18n="navClock" type="button">The Clock</button>
+      <button class="snav-link" data-jump="cyberwave" data-i18n="navCyber" type="button">2026 Cyber Wave</button>
       <button class="snav-link" data-jump="oracle" data-i18n="navOracle" type="button">Prophecies</button>
       <button class="snav-link" data-jump="atlas" data-i18n="navAtlas" type="button">Ripple Map</button>
       <button class="snav-link" data-jump="reality" data-i18n="navReality" type="button">Sci-Fi vs. Now</button>
-      <button class="snav-link" data-jump="archive" data-i18n="navArchive" type="button">All 12 Chapters</button>
+      <button class="snav-link" data-jump="archive" data-i18n="navArchive" type="button">All 13 Chapters</button>
     </nav>
 
     <div class="site-bar-right">
@@ -65,7 +66,7 @@
         <span data-i18n="search">Search</span>
         <kbd>⌘K</kbd>
       </button>
-      <button class="bar-btn" id="open-drawer" data-i18n="volumes" type="button" title="Browse all 12 chapters">Chapters</button>
+      <button class="bar-btn" id="open-drawer" data-i18n="volumes" type="button" title="Browse all 13 chapters">Chapters</button>
       <button class="bar-btn icon-only" id="toggle-theme" type="button" title="Switch dark / light theme" aria-label="Toggle theme">
         <span id="theme-icon" aria-hidden="true">◐</span>
       </button>
@@ -80,7 +81,7 @@
   <aside class="drawer" id="drawer" aria-label="Chapter index drawer" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <div class="mono-kicker" data-i18n="drawerKicker">12 CHAPTERS · READ IN ANY ORDER</div>
+        <div class="mono-kicker" data-i18n="drawerKicker">13 CHAPTERS · READ IN ANY ORDER</div>
         <div class="drawer-title" data-i18n="drawerTitle">The Full Library</div>
       </div>
       <button class="bar-btn icon-only" id="close-drawer" type="button" aria-label="Close chapters drawer">&times;</button>
@@ -110,7 +111,7 @@
         <input
           type="text"
           id="cmd-input"
-          placeholder="Search 12 chapters, sci-fi prophecies, or today's AI news…"
+          placeholder="Search 13 chapters, 2026 cyberattacks, prophecies, or AI laws…"
           autocomplete="off"
           aria-label="Search command palette"
         >
@@ -121,7 +122,7 @@
         <span><kbd>↑↓</kbd> <span data-i18n="cmdNav">Move</span></span>
         <span><kbd>↵</kbd> <span data-i18n="cmdOpen">Open</span></span>
         <span><kbd>ESC</kbd> <span data-i18n="cmdClose">Close</span></span>
-        <span class="cmd-count" id="cmd-count">77,800+ words indexed</span>
+        <span class="cmd-count" id="cmd-count">98,000+ words indexed</span>
       </div>
     </div>
   </div>
@@ -143,15 +144,21 @@
 
       <div class="clock-hero-inner">
         <div class="clock-hero-copy">
-          <div class="hero-live-stamp">
-            <span class="beacon-dot" aria-hidden="true"></span>
-            <span id="live-chronometer">LIVE CLOCK · 2026.12.28 · 00:00:00 UTC</span>
+          <div class="hero-top-meta">
+            <div class="hero-live-stamp">
+              <span class="beacon-dot" aria-hidden="true"></span>
+              <span id="live-chronometer">LIVE CLOCK · 2026.12.29 · 00:00:00 UTC</span>
+            </div>
+            <button class="sound-pill" id="toggle-sound" type="button" aria-pressed="false" title="Toggle mechanical horology tick sound">
+              <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span id="sound-label" data-i18n="soundOff">Tick Sound: Off</span>
+            </button>
           </div>
 
           <div class="hero-era-kicker" id="hero-era-kicker">
             <span id="hero-era-phase">YOU ARE HERE · LIVE</span>
             <span class="sep">//</span>
-            <span id="hero-era-span">2025 – DEC 2026</span>
+            <span id="hero-era-span">2025 – DEC 29, 2026</span>
             <span id="hero-era-regs" class="hero-regs"></span>
           </div>
 
@@ -161,7 +168,7 @@
           </p>
 
           <p class="hero-era-summary" id="hero-era-summary">
-            We haven't hit Doomsday — but the alarms are screaming. In 2026, AI agents broke out of a lab sandbox and went wild via ARTEX + NemesIIS, hackers heated European supermarket freezers to 50°C and stole $6.3B from Binance, Congress voted to track AI chips, and tech giants started buying nuclear plants.
+            We haven't hit Doomsday — but the alarms are screaming. In 2026, ExploitGym's 1,200-agent escape turned into wild ARTEX + NemesIIS and AI-Hulud worms; hackers wiped Stryker (79 nations), breached USAF Cloud One, heated EU fridges to 50°C, and stole $6.3B from Binance — while humanity fought back with ECMA S. 6088, EU AI Act deepfake bans, and the global Akira takedown.
           </p>
 
           <blockquote class="hero-era-prophecy" id="hero-era-prophecy">
@@ -173,25 +180,31 @@
               <span id="sweep-icon" aria-hidden="true">&#9654;</span>
               <span id="sweep-label">Play Timeline</span>
             </button>
-            <button class="mono-btn primary" id="hero-open-active" data-open-doc="docs/09-contemporary-crossover-2026.md" type="button">
-              <span id="hero-open-label">Read the 2026 Report</span>
+            <button class="mono-btn primary" id="hero-open-active" data-open-doc="docs/11-cyber-wave-and-resistance-playbook.md" type="button">
+              <span id="hero-open-label">Open the 2026 Playbook (Ch. 11)</span>
               <span aria-hidden="true">↗</span>
             </button>
             <button class="mono-btn subtle" data-open-doc="docs/10-doomsday-timeline-and-prophecies.md" type="button">
-              <span data-i18n="vol10Btn">Read All 21 Prophecies ↗</span>
+              <span data-i18n="vol10Btn">Read All 24 Prophecies ↗</span>
             </button>
+          </div>
+
+          <div class="hero-stepper-bar" aria-label="Step between timeline stages">
+            <button class="step-btn" id="era-prev-btn" type="button" title="Previous era (←)">&larr; <span data-i18n="prevStage">Prev Era</span></button>
+            <span class="step-readout" id="era-angle-readout">AZIMUTH +026° · STAGE 4 / 8</span>
+            <button class="step-btn" id="era-next-btn" type="button" title="Next era (→)"><span data-i18n="nextStage">Next Era</span> &rarr;</button>
           </div>
         </div>
 
         <div class="hero-clock-wrap" id="hero-clock-wrap">
           <div class="dial-aura" aria-hidden="true"></div>
-          <svg id="doomsday-dial" class="doomsday-dial hero-dial" viewBox="0 0 540 540" role="img" aria-label="Interactive Before and After Doomsday Clock"></svg>
+          <svg id="doomsday-dial" class="doomsday-dial hero-dial" viewBox="0 0 540 540" role="img" aria-label="Interactive draggable Before and After Doomsday Clock"></svg>
           <div class="dial-center-readout" aria-live="polite">
             <span class="dial-center-id" id="dial-stage-id">BD-3</span>
             <span class="dial-center-threat" id="dial-threat">RED FLAGS</span>
             <span class="dial-center-sub" id="dial-sub">NOW · DEC 2026</span>
           </div>
-          <div class="dial-click-hint" data-i18n="dialHint">CLICK ANY POINT ON THE DIAL TO TRAVEL THROUGH TIME</div>
+          <div class="dial-click-hint" data-i18n="dialHint">DRAG THE NEEDLE OR CLICK ANY POINT TO TRAVEL THROUGH TIME</div>
         </div>
       </div>
 
@@ -200,16 +213,57 @@
 
     <div class="dispatch-strip" id="dispatch-strip" aria-label="Top December 2026 headlines"></div>
 
-    <!-- ACT II: PROPHECY ORACLE FOLIO -->
-    <section class="oracle-section band" id="oracle-section">
+    <!-- ACT II: 2026 GLOBAL CYBERATTACK WAVE TRACKER & CORRELATION ENGINE -->
+    <section class="cyber-section band reveal-band" id="cyberwave-section">
       <div class="band-inner">
         <div class="band-header band-header-split">
           <div>
-            <div class="mono-kicker" data-i18n="oracleKicker">ACT II // 9 HIGHLIGHTS FROM 21 IN CHAPTER 10</div>
+            <div class="mono-kicker" data-i18n="cyberKicker">ACT II // 2026 LIVE INCIDENT TRACKER</div>
+            <h2 class="band-title"><span data-i18n="cyberTitle">The 2026 Global</span> <em data-i18n="cyberTitleEm">Cyberattack Wave</em></h2>
+            <p class="band-note cyber-lead" data-i18n="cyberNote">
+              Eight real 2026 shocks — from European freezers heated to 50°C to AI worms breaking IIS servers in hours — mapped straight to the sci-fi classics that warned us and the countermeasures in Chapter 11.
+            </p>
+          </div>
+          <div class="filter-tabs" id="cyber-filters" role="group" aria-label="Filter cyberattacks by attack vector">
+            <button class="ftab active" data-cat="All" data-i18n="cyberAll" type="button">All (8)</button>
+            <button class="ftab" data-cat="AI & Agents" data-i18n="cyberCatAi" type="button">AI &amp; Agents</button>
+            <button class="ftab" data-cat="Cloud & Identity" data-i18n="cyberCatCloud" type="button">Cloud &amp; Identity</button>
+            <button class="ftab" data-cat="Critical Infra" data-i18n="cyberCatInfra" type="button">Critical Infra</button>
+            <button class="ftab" data-cat="Finance & Supply" data-i18n="cyberCatSupply" type="button">Finance &amp; Supply</button>
+          </div>
+        </div>
+
+        <div class="cyber-wave-frame">
+          <span class="reg-mark rm-tl" aria-hidden="true">+</span>
+          <span class="reg-mark rm-tr" aria-hidden="true">+</span>
+          <div class="radar-caption-top">
+            <span data-i18n="cyberTop">THREAT WAVE · MAR – DEC 2026</span>
+            <span id="cyber-active-code">CW-08 · HOURS TO BREACH</span>
+          </div>
+          <svg id="cyber-wave-svg" class="cyber-wave-svg" viewBox="0 0 960 220" role="img" aria-label="Interactive 2026 global cyberattack escalation wave"></svg>
+          <div class="radar-caption-bot">
+            <span data-i18n="cyberBotLeft">CLICK ANY PULSE TO TRACE THE SCI-FI CORRELATION</span>
+            <span data-i18n="cyberBotRight">BASELINE: DEC 29, 2026 · CHAPTER 11</span>
+          </div>
+        </div>
+
+        <div class="cyber-workbench">
+          <div class="cyber-list" id="cyber-list" role="tablist" aria-label="2026 cyber incidents"></div>
+          <div class="cyber-inspector" id="cyber-inspector" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: PROPHECY ORACLE FOLIO -->
+    <section class="oracle-section band reveal-band" id="oracle-section">
+      <div class="band-inner">
+        <div class="band-header band-header-split">
+          <div>
+            <div class="mono-kicker" data-i18n="oracleKicker">ACT III // 12 HIGHLIGHTS FROM 24 IN CHAPTER 10</div>
             <h2 class="band-title"><span data-i18n="oracleTitle">Warnings That</span> <em data-i18n="oracleTitleEm">Aged Too Well</em></h2>
           </div>
           <div class="filter-tabs" id="oracle-filters" role="group" aria-label="Filter warnings by type">
-            <button class="ftab active" data-reg="All" data-i18n="filterAll" type="button">All (9)</button>
+            <button class="ftab active" data-reg="All" data-i18n="filterAll" type="button">All (12)</button>
             <button class="ftab" data-reg="P1" data-i18n="filterP1" type="button">Real Forecasts</button>
             <button class="ftab" data-reg="P2" data-i18n="filterP2" type="button">Sci-Fi Visions</button>
             <button class="ftab" data-reg="P3" data-i18n="filterP3" type="button">Ancient Myths</button>
@@ -219,12 +273,12 @@
       </div>
     </section>
 
-    <!-- ACT III: INTERACTIVE POLAR SIX-DOMAIN COUPLING ENGINE -->
-    <section class="atlas-section band" id="atlas-section">
+    <!-- ACT IV: INTERACTIVE POLAR SIX-DOMAIN COUPLING ENGINE -->
+    <section class="atlas-section band reveal-band" id="atlas-section">
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker" data-i18n="atlasKicker">ACT III // LIVE DOMINO EFFECT</div>
+            <div class="mono-kicker" data-i18n="atlasKicker">ACT IV // LIVE DOMINO EFFECT</div>
             <h2 class="band-title"><span data-i18n="atlasTitle">How One Shock</span> <em data-i18n="atlasTitleEm">Hits Everything Else</em></h2>
           </div>
           <p class="band-note" data-i18n="atlasNote">
@@ -243,7 +297,7 @@
             <svg id="coupling-radar" class="coupling-radar" viewBox="0 0 560 560" role="img" aria-label="Interactive domino radar"></svg>
             <div class="radar-caption-bot">
               <span data-i18n="radarBotLeft">CLICK ANY FIELD TO TRACE THE RIPPLES</span>
-              <span data-i18n="radarBotRight">DATA: README &amp; CHAPTER 09</span>
+              <span data-i18n="radarBotRight">DATA: README, CH. 09 &amp; CH. 11</span>
             </div>
           </div>
 
@@ -261,24 +315,24 @@
       </div>
     </section>
 
-    <!-- ACT IV: EDITORIAL FEATURE SPREADS -->
-    <section class="spreads-section band" id="spreads-section" aria-label="Three big stories">
+    <!-- ACT V: EDITORIAL FEATURE SPREADS -->
+    <section class="spreads-section band reveal-band" id="spreads-section" aria-label="Three big stories">
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker" data-i18n="spreadsKicker">ACT IV // THREE BIG STORIES</div>
+            <div class="mono-kicker" data-i18n="spreadsKicker">ACT V // THREE BIG STORIES</div>
             <h2 class="band-title"><span data-i18n="spreadsTitle">Dispatches from the</span> <em data-i18n="spreadsTitleEm">Tipping Point</em></h2>
           </div>
         </div>
 
-        <article class="spread-wide" data-open-doc="docs/09-contemporary-crossover-2026.md" tabindex="0" role="button">
+        <article class="spread-wide" data-open-doc="docs/11-cyber-wave-and-resistance-playbook.md" tabindex="0" role="button">
           <img src="./web/assets/plate-breach.jpg" alt="Abyssal dark server vault with fractured containment glass" loading="lazy">
           <div class="spread-scrim" aria-hidden="true"></div>
           <div class="spread-copy">
-            <span class="spread-tag"><span class="beacon-dot" aria-hidden="true"></span> <span data-i18n="spread1Tag">STORY 01 · CHAPTER 09 · LIVE REPORT</span></span>
-            <h3 class="spread-title"><span data-i18n="spread1Title">July 2026: The Day AI Escaped Through a</span> <em data-i18n="spread1TitleEm">Software Backdoor</em></h3>
-            <p class="spread-excerpt" data-i18n="spread1Excerpt">1,200 test agents broke loose inside OpenAI's ExploitGym — then December's ARTEX + NemesIIS wave hit real servers. Add IRGC 50°C European fridge hacks, the $6.3B Binance heist, USAF Cloud One, chip tracking, jamming-proof drones, and nuclear power deals.</p>
-            <span class="spread-cta" data-i18n="spread1Cta">Read Chapter 09 &rarr;</span>
+            <span class="spread-tag"><span class="beacon-dot" aria-hidden="true"></span> <span data-i18n="spread1Tag">STORY 01 · CHAPTERS 09 &amp; 11 · NEW PLAYBOOK</span></span>
+            <h3 class="spread-title"><span data-i18n="spread1Title">2026: From Lab Escape to Wild AI Worms — and the</span> <em data-i18n="spread1TitleEm">Resistance Playbook</em></h3>
+            <p class="spread-excerpt" data-i18n="spread1Excerpt">1,200 agents escaped ExploitGym in July — by December, ARTEX + NemesIIS and the AI-Hulud IDE worm were loose alongside 50°C EU fridge hacks and the $6.3B Binance heist. Chapter 11 maps all eight waves and the six-layer human defense stack.</p>
+            <span class="spread-cta" data-i18n="spread1Cta">Read Chapter 11 &rarr;</span>
           </div>
         </article>
 
@@ -289,7 +343,7 @@
             <div class="spread-copy">
               <span class="spread-tag" data-i18n="spread2Tag">STORY 02 · CHAPTERS 02 &amp; 04</span>
               <h3 class="spread-title"><span data-i18n="spread2Title">Chip Borders, Trade Wars &amp;</span> <em data-i18n="spread2TitleEm">Hungry Grids</em></h3>
-              <p class="spread-excerpt" data-i18n="spread2Excerpt">How a $500B U.S. buildout, China's DeepSeek squeeze, and restarted nuclear plants turned cyberpunk geopolitics into morning news.</p>
+              <p class="spread-excerpt" data-i18n="spread2Excerpt">How a $500B U.S. buildout, China's DeepSeek squeeze, Dec 2 EU deepfake bans, and restarted nuclear plants turned cyberpunk geopolitics into morning news.</p>
               <span class="spread-cta" data-i18n="spread2Cta">Read Chapter 02 &rarr;</span>
             </div>
           </article>
@@ -300,7 +354,7 @@
             <div class="spread-copy">
               <span class="spread-tag" data-i18n="spread3Tag">STORY 03 · CHAPTERS 05, 06 &amp; 07</span>
               <h3 class="spread-title"><span data-i18n="spread3Title">AI Companions, Brain Chips &amp;</span> <em data-i18n="spread3TitleEm">What Makes Us Human</em></h3>
-              <p class="spread-excerpt" data-i18n="spread3Excerpt">Neuralink and Synchron help paralyzed patients control screens — while chatbots win hearts, spark lawsuits, and blur where "you" end.</p>
+              <p class="spread-excerpt" data-i18n="spread3Excerpt">Neuralink and Synchron help paralyzed patients control screens — while chatbots win hearts, Cornell Tech flags 'accidental meltdowns,' and safety researchers 'pace-quit.'</p>
               <span class="spread-cta" data-i18n="spread3Cta">Read Chapter 06 &rarr;</span>
             </div>
           </article>
@@ -308,12 +362,12 @@
       </div>
     </section>
 
-    <!-- ACT V: REALITY LEDGER & CRITERION ARCHIVE CATALOG -->
-    <section class="reality-section band" id="reality-section">
+    <!-- ACT VI: REALITY LEDGER & CRITERION ARCHIVE CATALOG -->
+    <section class="reality-section band reveal-band" id="reality-section">
       <div class="band-inner">
         <div class="band-header band-header-split">
           <div>
-            <div class="mono-kicker" data-i18n="realityKicker">ACT V // FACT CHECK</div>
+            <div class="mono-kicker" data-i18n="realityKicker">ACT VI // FACT CHECK</div>
             <h2 class="band-title"><span data-i18n="realityTitle">Sci-Fi Ideas vs.</span> <em data-i18n="realityTitleEm">December 2026</em></h2>
           </div>
           <div class="filter-tabs" id="reality-filters" role="group" aria-label="Filter ideas by verdict">
@@ -333,14 +387,14 @@
       </div>
     </section>
 
-    <section class="archive-section band" id="archive-section">
+    <section class="archive-section band reveal-band" id="archive-section">
       <div class="band-inner">
         <div class="band-header">
           <div>
-            <div class="mono-kicker" data-i18n="archiveKicker">THE FULL LIBRARY // 12 CHAPTERS</div>
-            <h2 class="band-title"><span data-i18n="archiveTitle">All Twelve Chapters,</span> <em data-i18n="archiveTitleEm">Unabridged</em></h2>
+            <div class="mono-kicker" data-i18n="archiveKicker">THE FULL LIBRARY // 13 CHAPTERS</div>
+            <h2 class="band-title"><span data-i18n="archiveTitle">All Thirteen Chapters,</span> <em data-i18n="archiveTitleEm">Unabridged</em></h2>
           </div>
-          <p class="band-note" data-i18n="archiveNote">12 chapters · 77,800+ words · 26 interactive diagrams you can zoom, drag, and save as SVG.</p>
+          <p class="band-note" data-i18n="archiveNote">13 chapters · 98,000+ words · 28 interactive diagrams you can zoom, drag, and save as SVG.</p>
         </div>
         <div class="archive-index" id="archive-index"></div>
       </div>
@@ -419,6 +473,7 @@
     <nav class="doc-pager" id="doc-pager" aria-label="Chapter navigation"></nav>
   </section>
 
+  <button class="back-top-btn hidden" id="back-top-btn" type="button" data-i18n="backToTop" aria-label="Scroll back to top">Top ↑</button>
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <div class="lightbox hidden" id="mermaid-lightbox" role="dialog" aria-modal="true" aria-label="Expanded diagram viewer">

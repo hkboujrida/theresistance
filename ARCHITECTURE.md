@@ -13,7 +13,7 @@ theresistance/
 ├── AGENTS.md / GEMINI.md              # Universal & Antigravity governance rules [authored]
 ├── ARCHITECTURE.md / CONTRIBUTING.md  # System overview & maintainer runbooks [authored]
 ├── docs/
-│   ├── 00-methodology-and-taxonomy.md .. 10-doomsday-timeline-and-prophecies.md  # Authored canon
+│   ├── 00-methodology-and-taxonomy.md .. 11-cyber-wave-and-resistance-playbook.md  # Authored canon
 │   └── i18n/                          # CI/CD static translations (do not hand-edit)
 │       ├── .manifest.json             # Per-file SHA-256 translation cache manifest [generated]
 │       ├── index.json                 # Available translated docs per language [generated]
@@ -58,7 +58,7 @@ theresistance/
 
 ```mermaid
 flowchart LR
-  MD["README.md + docs/00-10.md"] --> Bundle["web/build-bundle.mjs"]
+  MD["README.md + docs/00-11.md"] --> Bundle["web/build-bundle.mjs"]
   Bundle --> DocsJS["web/docs-bundle.js"]
   Data["web/portal-data.js"] --> App["web/app.js"]
   DocsJS --> App
@@ -70,14 +70,14 @@ flowchart LR
   App --> Pages["GitHub Pages (/theresistance/)"]
 ```
 
-- **Opening Stage (`100svh`):** Kinetic `540×540` SVG **Doomsday Horizon Chronometer** sweeping `BD-6 → BD-3` (December 2026) with live UTC readout, cross-fading raster plates, and interactive era scrub/playback.
-- **Interactive Exhibits:** Act II **Prophecy Oracle Folio** (filterable P1/P2/P3 deck), Act III **Six-Domain Coupling Radar** (polar projection locking downstream vectors across domains `02`–`07`), Act IV **Split-Folio Reality Ledger**, and Act V **Criterion 12-Volume Archive Index**.
+- **Opening Stage (`100svh`):** Kinetic `540×540` SVG **Doomsday Horizon Chronometer** sweeping `BD-6 → BD-3` (December 29, 2026) with direct pointer-drag needle scrubbing, real-time second sweep, era steppers, optional Web Audio mechanical tick sound, cross-fading raster plates, and automated era playback.
+- **Interactive Exhibits:** Act II **2026 Global Cyberattack Wave Tracker** (filterable 8-incident SVG threat wave + 4-part Real/Sci-Fi/Why/Defense correlation inspector), Act III **Prophecy Oracle Folio** (filterable 12-card P1/P2/P3 highlight deck from 24 warnings), Act IV **Six-Domain Coupling Radar** (polar projection locking downstream vectors across domains `02`–`07`), Act V **Editorial Feature Spreads**, Act VI **Split-Folio Reality Ledger**, and **13-Volume Archive Index**.
 - **Global Shell:** Fixed architectural top bar, Slide-Over Volumes Drawer, `⌘K` / `/` Command Palette over all bundled English volumes, Obsidian dark / Bone Paper light themes, and pan-and-zoom Mermaid Lightbox.
 - **CDN Runtime Dependencies Only:** `marked.min.js` (Markdown parser), `mermaid` (lazy-loaded on reader diagrams), and Google Fonts (`Instrument Serif`, `Cormorant Garamond`, `Inter`, `IBM Plex Mono`, `Amiri`, `IBM Plex Sans Arabic`, `Noto Sans SC`, `Noto Serif SC`). No build step or `node_modules/`.
 
 ## 3. Three-Layer Multilingual Architecture
 
-1. **Layer 1 — Native UI Packs (`web/i18n/{fr,ar,zh,ru}.js`):** Synchronous JS payloads attached to `window.__I18N__.<lang>` translating every button, header, clock node, prophecy card, coupling radar tooltip, taxonomy tier, reality ledger entry, doc title, and reading path instantly with zero network latency. Arabic sets `dir="rtl"` while locking `svg`, `pre`, `code`, `.mermaid-card`, `.hero-clock-wrap`, and `.radar-frame` to `direction: ltr`.
+1. **Layer 1 — Native UI Packs (`web/i18n/{fr,ar,zh,ru}.js`):** Synchronous JS payloads attached to `window.__I18N__.<lang>` translating every button, header, clock node, 2026 cyber wave card, prophecy card, coupling radar tooltip, taxonomy tier, reality ledger entry, doc title, and reading path instantly with zero network latency. Arabic sets `dir="rtl"` while locking `svg`, `pre`, `code`, `.mermaid-card`, `.hero-clock-wrap`, `.radar-frame`, and `.cyber-wave-frame` to `direction: ltr`.
 2. **Layer 2 — On-the-Fly Reader Translator (`web/translator.js`):** When a reader opens a volume in a non-English language and no static CI translation is listed in `docs/i18n/index.json`, the browser translates Markdown blocks client-side via CORS-enabled `translate.googleapis.com` (`client=gtx`) with `api.mymemory.translated.net` fallback while shielding fenced code/Mermaid blocks and links.
 3. **Layer 3 — CI/CD Static Translations (`scripts/translate-docs.mjs` + `.github/workflows/translate.yml`):** Incremental SHA-256-cached translator triggered on `main` pushes touching `README.md`, `docs/*.md`, or `scripts/translate-docs.mjs` (plus manual `workflow_dispatch`). Auto-selects `OPENAI_API_KEY` → `DEEPL_API_KEY` → free Google GTX → MyMemory fallback, preserves Mermaid/links via `__TK<n>__` placeholders, updates `docs/i18n/index.json` and `docs/i18n/.manifest.json`, and commits back with `[skip ci]`.
 

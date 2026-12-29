@@ -421,16 +421,18 @@ async function cmdCheck() {
     const expectedDocs = Object.keys(portal.PLATES).sort();
     const expectedDoomsdayIds = portal.DOOMSDAY_NODES.map((n) => n.id);
     const expectedDomainIds = portal.COUPLING_MATRIX.map((d) => d.id);
+    const expectedCyberIds = (portal.CYBER_INCIDENTS || []).map((c) => c.id);
 
     const refUiKeys = [...new Set(I18N_LANGS.flatMap((l) => Object.keys(packs[l]?.ui || {})))].sort();
     const refGroupKeys = [...new Set(I18N_LANGS.flatMap((l) => Object.keys(packs[l]?.ui?.groups || {})))].sort();
     const refStatusKeys = [...new Set(I18N_LANGS.flatMap((l) => Object.keys(packs[l]?.ui?.statuses || {})))].sort();
+    const refCyberCatKeys = [...new Set(I18N_LANGS.flatMap((l) => Object.keys(packs[l]?.ui?.cyberCats || {})))].sort();
 
-    if (refUiKeys.length !== 118) {
-      errors.push(`i18n schema: expected 118 union ui keys, found ${refUiKeys.length}`);
+    if (refUiKeys.length !== 144) {
+      errors.push(`i18n schema: expected 144 union ui keys, found ${refUiKeys.length}`);
     }
-    if (refGroupKeys.length !== 3 || refStatusKeys.length !== 4) {
-      errors.push(`i18n schema: expected 3 groups and 4 statuses, found ${refGroupKeys.length} and ${refStatusKeys.length}`);
+    if (refGroupKeys.length !== 3 || refStatusKeys.length !== 4 || refCyberCatKeys.length !== 4) {
+      errors.push(`i18n schema: expected 3 groups, 4 statuses, and 4 cyberCats, found ${refGroupKeys.length}, ${refStatusKeys.length}, and ${refCyberCatKeys.length}`);
     }
 
     for (const lang of I18N_LANGS) {
@@ -449,11 +451,15 @@ async function cmdCheck() {
 
       const gKeys = Object.keys(p.ui?.groups || {}).sort();
       const sKeys = Object.keys(p.ui?.statuses || {}).sort();
+      const cKeys = Object.keys(p.ui?.cyberCats || {}).sort();
       if (JSON.stringify(gKeys) !== JSON.stringify(refGroupKeys)) {
         errors.push(`web/i18n/${lang}.js: ui.groups keys mismatch`);
       }
       if (JSON.stringify(sKeys) !== JSON.stringify(refStatusKeys)) {
         errors.push(`web/i18n/${lang}.js: ui.statuses keys mismatch`);
+      }
+      if (JSON.stringify(cKeys) !== JSON.stringify(refCyberCatKeys)) {
+        errors.push(`web/i18n/${lang}.js: ui.cyberCats keys mismatch`);
       }
 
       const expectLen = (field, count) => {
@@ -462,12 +468,20 @@ async function cmdCheck() {
         }
       };
       expectLen("dispatches", 4);
+      expectLen("cyberIncidents", 8);
       expectLen("doomsday", 8);
-      expectLen("prophecies", 9);
+      expectLen("prophecies", 12);
       expectLen("domains", 6);
       expectLen("tiers", 6);
       expectLen("reality", 12);
       expectLen("paths", 7);
+
+      if (Array.isArray(p.cyberIncidents)) {
+        const cIds = p.cyberIncidents.map((c) => c.id);
+        if (JSON.stringify(cIds) !== JSON.stringify(expectedCyberIds)) {
+          errors.push(`web/i18n/${lang}.js: cyberIncidents IDs mismatch (${cIds.join(", ")})`);
+        }
+      }
 
       if (Array.isArray(p.doomsday)) {
         const ids = p.doomsday.map((d) => d.id);
