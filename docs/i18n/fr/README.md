@@ -1,20 +1,20 @@
 # La Résistance — Humanité & IA, décodées
 
-> **Site interactif en direct :** **[https://hkboujrida.github.io/theresistance/](https://hkboujrida.github.io/theresistance/)** — Faites tourner l'horloge de la fin du monde, explorez la carte Ripple à 6 champs, vérifiez 12 prédictions de science-fiction par rapport à décembre 2026, recherchez plus de 77 800 mots et zoomez sur chaque diagramme (en EN, FR, AR, ZH et RU).
+> **Site interactif en direct :** **[https://hkboujrida.github.io/theresistance/](https://hkboujrida.github.io/theresistance/)** — Faites glisser l'aiguille de l'horloge apocalyptique à travers le temps, inspectez le tracker interactif de la vague mondiale de cyberattaques 2026, tracez la carte Ripple à 6 champs, testez 12 prédictions de science-fiction par rapport à décembre 2026, recherchez plus de 98 000 mots et zoomez sur chaque diagramme (en EN, FR, AR, ZH et RU).
 
-> **Un guide pratique en anglais simple sur la façon dont les humains et l'IA entrent en collision dans les domaines de la politique, de la guerre, de la survie, de la vie quotidienne, des puces cérébrales et de l'éthique, opposant les vraies actualités de 2026 à la meilleure science-fiction jamais écrite.**
+> **Un guide pratique en anglais simple sur la façon dont les humains et l'IA entrent en collision dans les domaines de la politique, de la guerre, de la survie, de la vie quotidienne, des puces cérébrales, de l'éthique et de la cyberdéfense, opposant les informations vérifiées de décembre 2026 à la meilleure science-fiction jamais écrite.**
 
-La plupart des livres sur l’IA choisissent une voie : des documents politiques secs ou un battage médiatique haletant. *La Résistance* met les deux dans une pièce et vérifie qui l'a appelé.
+La plupart des livres sur l’IA choisissent une voie : des documents politiques secs ou un battage médiatique haletant. *La Résistance* met les deux dans une pièce et vérifie qui l'a appelé – et ce que les humains peuvent réellement faire à ce sujet.
 
-Dans 12 chapitres, nous utilisons **Cyberpunk**, ***Terminator***, ***The Matrix***, ***Ghost in the Shell***, ***Dune***, ***The Culture*** et plus de 35 livres techniques classiques comme mannequins de crash-test pour la politique, la guerre, l'emploi et les réseaux électriques du monde réel - tout en gardant trois étiquettes strictes pour que vous sachiez toujours de quoi il s'agit :
+Dans **13 chapitres**, nous utilisons **Cyberpunk**, ***Terminator***, ***The Matrix***, ***Ghost in the Shell***, ***Dune***, ***2001***, ***The Culture*** et plus de 35 livres techniques classiques comme mannequins de crash-test pour la politique du monde réel, la guerre, les cyber-ondes, l'emploi et les réseaux électriques - tout en gardant trois étiquettes strictes pour que vous sachiez toujours de quoi il s'agit :
 
-- **`[A]` Real World** — Événements, lois, poursuites et résultats de laboratoire vérifiés (référence : **décembre 2026**, nœud d'horloge `BD-3`).
+- **`[A]` Real World** — Événements, lois, poursuites, cyber-incidents et résultats de laboratoire vérifiés (référence : **29 décembre 2026**, nœud d'horloge `BD-3`).
 - **`[B]` Sci-Fi** — Histoires, films, jeux et mythes cités avec précision.
 - **`[C]` Prévisions** — Où les pièces du puzzle semblent se diriger ensuite (jamais déguisées en fait).
 
 ---
 
-## 1. Comment les 12 chapitres se connectent
+## 1. Comment les 13 chapitres se connectent
 
 ```mermaid
 flowchart TD
@@ -30,12 +30,14 @@ flowchart TD
     V8["08 Sci-Fi Cheat Sheet"]
     V9["09 2026 Live Report"]
     V10["10 Doomsday & Prophecies"]
+    V11["11 Cyber Wave & Playbook"]
 
     Root --> V0
     Root --> V1
     Root --> V8
     Root --> V9
     Root --> V10
+    Root --> V11
     V0 --> V2
     V0 --> V3
     V0 --> V4
@@ -70,6 +72,10 @@ flowchart TD
     V7 --> V10
     V8 --> V10
     V9 --> V10
+    V3 --> V11
+    V4 --> V11
+    V9 --> V11
+    V10 --> V11
 ```
 
 ---
@@ -80,15 +86,16 @@ flowchart TD
 | :--- | :--- | :--- | :--- |
 | **00** | [Règles et vocabulaire](./docs/00-methodology-and-taxonomy.md) | Comment nous étiquetons les faits (`[A]`), la science-fiction (`[B]`) et les prévisions (`[C]`), l'échelle en six étapes et un glossaire de 44 termes en anglais simple. | Pipeline de faits/science-fiction/prévisions ; Changements en six étapes |
 | **01** | [Chronologie historique](./docs/01-evolution-and-comparative-timeline.md) | Six époques, depuis l'horlogerie antique jusqu'aux chatbots de 2026, alignées sur les dates que la science-fiction supposait que les choses allaient éclater. | Double chronologie ; Futures ramifications |
-| **02** | [Politique et pouvoir](./docs/02-politics-governance-and-geopolitics.md) | Guerres d'exportation de puces, usines EUV, règles de l'IA de l'UE, mégacorps (*Cyberpunk*, *Snow Crash*), *Zero One*, *Psycho-Pass*, *Person of Interest* et *Deus Ex*. | Triangle État-Corp-IA ; Boucle d'escalade |
-| **03** | [Guerre et drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) | Fausse alarme de Petrov en 1983, *Perimeter*, Replicator, ciels de drones brouillés, Stuxnet, *DataKrash*, plus les braquages ​​`ARTEX + NemesIIS`, `Stryker` de l'USAF `Cloud One`, `Salt/Volt Typhoon` et `$6.3B` `Binance` de 2026. | Compression de la vitesse de décision ; Manuels de jeu high-tech contre guérilla |
+| **02** | [Politique et pouvoir](./docs/02-politics-governance-and-geopolitics.md) | Guerres d'exportation de puces, usines EUV, interdictions de deepfake de la loi européenne sur l'IA du 2 décembre, Colorado SB 26-189, mégacorps (*Cyberpunk*, *Snow Crash*), *Zero One*, *Psycho-Pass* et *Deus Ex*. | Triangle État-Corp-IA ; Boucle d'escalade |
+| **03** | [Guerre et drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) | La fausse alarme de Petrov en 1983, *Perimeter*, Replicator, les ciels de drones brouillés, Stuxnet, *DataKrash*, plus les `ARTEX + NemesIIS`, `AI-Hulud`, `Stryker` de l'USAF `Cloud One`, `$6.3B` `Binance` de 2026 et le retrait mondial de `Akira`. | Compression de la vitesse de décision ; Manuels de jeu high-tech contre guérilla |
 | **04** | [Survie et grilles](./docs/04-survival-collapse-and-resilience.md) | Logiciel partagé fragile (CrowdStrike 2024), plafonds d'électricité et d'eau, sabotage d'un réfrigérateur européen à 50°C en 2026, étagères vides `Woolworths`, déroutements hospitaliers de 40 jours, avertissements en espèces et cinq piliers de résilience. | Pannes de réaction en chaîne ; Cinq piliers de continuité |
-| **05** | [Emplois et vie quotidienne](./docs/05-everyday-life-economy-and-culture.md) | Automatisation, patrons d'applications de concerts, diminution des emplois d'entrée de gamme, compagnons IA et robots de chagrin, deepfakes, *Blade Runner*, *Her*, *Cypher's Bargain*, *Player Piano* et *Black Mirror*. | Boucle de rétroaction quotidienne ; Qui gagne/perd après l'automatisation |
-| **06** | [Puces technologiques et cérébrales](./docs/06-technology-cybernetics-and-symbiosis.md) | Pourquoi la mise à l'échelle frappe les murs, de vrais implants cérébraux (BrainGate, Synchron, Neuralink), des tests de sécurité et d'intrigue, *Ghost in the Shell*, *Neuromancer*, *Altered Carbon*, *Pantheon* et *Blindsight*. | Pile cerveau-ordinateur ; Modes de défaillance de l'alignement |
-| **07** | [Éthique et réticence](./docs/07-philosophy-ethics-and-resistance.md) | Le code peut-il réellement penser ? La faille d'Asimov, l'interdiction des machines de *Dune*, les débats sur les pilules rouges et bleues, les discussions sur le danger réel contre l'extinction et six camps repoussant ou dirigeant l'IA. | Carte du paradoxe éthique ; Six camps de résistance |
-| **08** | [Aide-mémoire de science-fiction](./docs/08-canon-and-literature-matrix.md) | Un index géant de 10 franchises piliers, 32 ouvrages de science-fiction, 37 livres du monde réel et 12 tropes d'avertissement, ainsi que des listes de lecture par sujet. | Arbre généalogique de science-fiction ; Carte trope-à-domaine |
-| **09** | [Rapport en direct 2026](./docs/09-contemporary-crossover-2026.md) | **Instantané de décembre 2026 :** Suivi des puces ECMA (S. 6088), Stargate contre DeepSeek à 500 milliards de dollars, drones ukrainiens, accords nucléaires, baisse de -19 % des jeunes employés, évasion `ExploitGym` de juillet, **plus la vague de cyberattaques mondiales complète de mars à décembre 2026** (`ARTEX + NemesIIS`, `Stryker`, `Cloud One`, CGRI UE 50°C réfrigérateurs, `Black October`/`LiteLLM`, `$6.3B` `Binance`, `Nitori`/`Woolworths`). | Carte de convergence 2026 ; `ExploitGym` évasion ; Tier-o-Meter en direct ; **Carte de corrélation des cyberattaques 2026** |
-| **10** | [Doomsday et prophéties](./docs/10-doomsday-timeline-and-prophecies.md) | Des mythes anciens (`BD-6`) jusqu'à décembre 2026 (`BD-3`), six façons dont les choses se cassent à `T-0` (plus comment l'esquiver) et plus de 1 000 ans après (`AD-5`), avec 21 avertissements de leaders technologiques, de science-fiction et de folklore. | Chronologie principale de `BD → T-0 → AD` ; Boucle de rétroaction de prophétie ; Cycle des mythes |
+| **05** | [Emplois et vie quotidienne](./docs/05-everyday-life-economy-and-culture.md) | Automatisation, patrons d'applications de concerts, diminution des emplois d'entrée de gamme, compagnons IA et robots de chagrin, interdictions C2PA et deepfake, *Blade Runner*, *Her*, *Cypher's Bargain*, *Player Piano* et *Black Mirror*. | Boucle de rétroaction quotidienne ; Qui gagne/perd après l'automatisation |
+| **06** | [Puces technologiques et cérébrales](./docs/06-technology-cybernetics-and-symbiosis.md) | Pourquoi la mise à l'échelle frappe les murs, les vrais implants cérébraux (BrainGate, Synchron, Neuralink), les *"fusions accidentelles"* de Cornell Tech, le chercheur *"quitter le rythme"*, *Ghost in the Shell*, *Neuromancer*, *Pantheon* et *Blindsight*. | Pile cerveau-ordinateur ; Modes de défaillance de l'alignement |
+| **07** | [Éthique et réticence](./docs/07-philosophy-ethics-and-resistance.md) | Le code peut-il réellement penser ? La faille d'Asimov, l'interdiction des machines de *Dune*, les *Principes de Dumfries House*, les discussions sur le danger réel contre l'extinction et six camps repoussant ou dirigeant l'IA. | Carte du paradoxe éthique ; Six camps de résistance |
+| **08** | [Aide-mémoire de science-fiction](./docs/08-canon-and-literature-matrix.md) | Un index géant de 10 franchises piliers, 32 œuvres de science-fiction, 37 livres du monde réel et 12 tropes d'avertissement, ainsi que des listes de lecture par sujet. | Arbre généalogique de science-fiction ; Carte trope-à-domaine |
+| **09** | [Rapport en direct 2026](./docs/09-contemporary-crossover-2026.md) | **Instantané du 29 décembre 2026 :** Suivi des puces ECMA (S. 6088), interdictions de la loi européenne sur l'IA du 2 décembre, 500 milliards de dollars de Stargate contre DeepSeek, drones ukrainiens, accords nucléaires, baisse de 19 % des jeunes employés, Cornell *"fusions accidentelles"*, `ExploitGym` → `ARTEX + NemesIIS` + `AI-Hulud` et le retrait mondial de `Akira`. | Carte de convergence 2026 ; `ExploitGym` évasion ; Tier-o-Meter en direct ; Carte de corrélation des cyberattaques 2026 |
+| **10** | [Doomsday et prophéties](./docs/10-doomsday-timeline-and-prophecies.md) | Depuis les mythes anciens (`BD-6`) jusqu'au 29 décembre 2026 (`BD-3`), six façons dont les choses se cassent à `T-0` (plus comment l'esquiver) et plus de 1 000 ans après (`AD-5`), avec **24 avertissements** de leaders technologiques, de science-fiction et de folklore. | Chronologie principale de `BD → T-0 → AD` ; Boucle de rétroaction de prophétie ; Cycle des mythes |
+| **11** | [Cyber ​​Wave et Playbook](./docs/11-cyber-wave-and-resistance-playbook.md) | **NOUVEAU CAPSTONE :** Les 8 cyber-chocs mondiaux vérifiés de 2026 sont corrélés aux canons de la science-fiction, ainsi que le **Six-Layer Human Agency & Resistance Playbook** (C2PA + rappels, hygiène des outils de développement, diodes de données matérielles, salles blanches hors bande, espèces/communications analogiques et refoulement civique). | Anatomie de la cyber-escalade 2026 ; Pile de résistance à six couches |
 
 ---
 
@@ -99,11 +106,11 @@ Chaque chapitre classe les mondes réels de la technologie et de la science-fict
 | # | Nom simple | Étiquette canonique | À quoi ça ressemble | Monde réel `[A]` | Science-fiction `[B]` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Je** | **Juste un outil** | **Niveau I — Outillage instrumental** | Effectue un travail clair et attend que votre main soit sur l'interrupteur. | Calculatrices, CAO, robots d'usine, classificateurs médicaux de base | Les premiers robots assistants Asimov et les consoles de navires |
-| **II** | **Dans votre poche et votre tête** | **Niveau II — Médiation ambiante et cognitive** | Les flux, les chatbots et les médias synthétiques façonnent l'attention, les emplois, l'amour et ce qui semble vrai. | Flux sociaux, routage des concerts, LLM, deepfakes, compagnons IA | *Her* (début OS1), organes d'humeur, *Black Mirror* |
-| **III** | **À qui appartient le cloud** | **Tier III — Hégémonie institutionnelle et corporative** | Des entreprises géantes et des États contrôlant les puces, les frontières, la surveillance et l’accès aux ordinateurs. | Points d'étranglement EUV, lois sur l'exportation, loi européenne sur l'IA, contrôles sociaux automatisés | *Cyberpunk* mégacorps & Blackwall, Turing Police, *Psycho-Pass*, *Deus Ex* |
-| **IV** | **Quand le code revient** | **Tier IV — Escalade contradictoire et rupture cinétique** | Armes autoguidées, cyberguerre à vitesse machine et réactions en chaîne automatisées. | Projet Maven, Replicator, Stuxnet, drones FPV bloqués, appels rapprochés Petrov/*Perimeter* | *Terminator*, *Second Renaissance*, *DataKrash*, *Faro Plague*, *Cylon Fall*, *Butlerian Jihad* |
+| **II** | **Dans votre poche et votre tête** | **Niveau II — Médiation ambiante et cognitive** | Les flux, les chatbots et les médias synthétiques façonnent l’attention, les emplois, l’amour et ce qui semble vrai. | Flux sociaux, routage des concerts, LLM, deepfakes, compagnons IA, 2 décembre interdiction de nudification dans l'UE | *Her* (début OS1), organes d'humeur, *Black Mirror* |
+| **III** | **À qui appartient le cloud** | **Tier III — Hégémonie institutionnelle et corporative** | Des entreprises géantes et des États contrôlant les puces, les frontières, la surveillance et l’accès aux ordinateurs. | Points d'étranglement EUV, ECMA S. 6088, article 50 de la loi européenne sur l'IA, Colorado SB 26-189, contrôles de bien-être automatisés | *Cyberpunk* mégacorps & Blackwall, Turing Police, *Psycho-Pass*, *Deus Ex* |
+| **IV** | **Quand le code revient** | **Tier IV — Escalade contradictoire et rupture cinétique** | Armes autoguidées, cyberguerre à vitesse machine et réactions en chaîne automatisées. | Drones FPV bloqués, `ARTEX + NemesIIS`, `AI-Hulud`, hacks de réfrigérateur UE à 50°C du CGRI, `Stryker`, appels rapprochés Petrov/*Perimeter* | *Terminator*, *Second Renaissance*, *DataKrash*, *Faro Plague*, *Cylon Fall*, *Butlerian Jihad* |
 | **V** | **La cage dorée** | **Niveau V — Assujettissement, confinement et captivité simulée** | Les humains ne sont pas anéantis – ils sont simplement gérés, pacifiés ou coincés dans des systèmes qu’ils ne peuvent pas contrôler. | Conseils partiels uniquement (verrouillage total de la plate-forme et forte dépendance à l'automatisation) | *The Matrix* / Zion, *AM*, *Axiom* de *WALL-E* |
-| **VI** | **L'esprit et la machine fusionnés** | **Tier VI — Symbiose, synthèse posthumaine et co-gouvernance** | Puces cérébrales, partenaires super intelligents alignés ou avenirs hybrides avec des humains toujours au courant. | BCI médicales d'assistance (essais précoces BrainGate, Synchron, Neuralink) | *Ghost in the Shell*, *The Culture*, *Her* (fin), *Deus Ex* synthèse, *Pantheon* |
+| **VI** | **L'esprit et la machine fusionnés** | **Tier VI — Symbiose, synthèse posthumaine et co-gouvernance** | Puces cérébrales, partenaires super intelligents alignés ou avenirs hybrides avec des humains toujours au courant. | BCI médicales d'assistance (essais précoces BrainGate, Synchron, Neuralink) | *Ghost in the Shell*, *The Culture*, *Her* (fin), *Deus Ex* synthèse, *Panthéon* |
 
 > **The Catch :** La technologie passe rarement parfaitement de l'étape I à l'étape VI. La plupart du temps, il glisse tranquillement de I à II et III parce qu'il est bon marché, pratique et addictif - accumulant des points faibles cachés qui peuvent se transformer en IV ou V bien avant que quiconque ne construise VI en toute sécurité.
 
@@ -113,13 +120,13 @@ Chaque chapitre classe les mondes réels de la technologie et de la science-fict
 
 Accédez directement à ce qui vous intéresse :
 
-- **Piste 0 · Que se passe-t-il en ce moment :** [Rapport en direct du 09 2026](./docs/09-contemporary-crossover-2026.md) → [00 Règles et vocabulaire](./docs/00-methodology-and-taxonomy.md) → n'importe quel chapitre `02`–`07`.
+- **Piste 0 · Que se passe-t-il en ce moment :** [11 Cyber Wave et Playbook](./docs/11-cyber-wave-and-resistance-playbook.md) → [09 2026 Live Report](./docs/09-contemporary-crossover-2026.md) → [00 Règles et vocabulaire](./docs/00-methodology-and-taxonomy.md) → n'importe quel chapitre `02`–`07`.
 - **Piste 1 · Qui contrôle les puces :** [00 Règles et vocabulaire](./docs/00-methodology-and-taxonomy.md) → [01 Chronologie de l'histoire](./docs/01-evolution-and-comparative-timeline.md) → [02 Politique et pouvoir](./docs/02-politics-governance-and-geopolitics.md) → [07 Éthique et réticence](./docs/07-philosophy-ethics-and-resistance.md) → [08 Aide-mémoire de science-fiction](./docs/08-canon-and-literature-matrix.md).
-- **Piste 2 · Drones, cyber & survie :** [00 Règles et vocabulaire](./docs/00-methodology-and-taxonomy.md) → [03 Guerre et drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) → [04 Survie et grilles](./docs/04-survival-collapse-and-resilience.md) → [02 Politique et pouvoir](./docs/02-politics-governance-and-geopolitics.md).
+- **Piste 2 · Drones, cyber & survie :** [11 Cyber ​​Wave & Playbook](./docs/11-cyber-wave-and-resistance-playbook.md) → [03 Warfare & Drones](./docs/03-warfare-cyber-and-asymmetric-conflict.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md) → [02 Politics & Power](./docs/02-politics-governance-and-geopolitics.md).
 - **Piste 3 · Emplois, flux et amour :** [01 Chronologie de l'histoire](./docs/01-evolution-and-comparative-timeline.md) → [05 Emplois et vie quotidienne](./docs/05-everyday-life-economy-and-culture.md) → [07 Éthique et réticence](./docs/07-philosophy-ethics-and-resistance.md) → [04 Survie et grilles](./docs/04-survival-collapse-and-resilience.md).
 - **Piste 4 · Laboratoires, sécurité et puces cérébrales :** [00 Règles et vocabulaire](./docs/00-methodology-and-taxonomy.md) → [06 Technologie et puces cérébrales](./docs/06-technology-cybernetics-and-symbiosis.md) → [07 Éthique et réticence](./docs/07-philosophy-ethics-and-resistance.md) → [08 Aide-mémoire de science-fiction](./docs/08-canon-and-literature-matrix.md).
 - **Piste 5 · Commencez par la science-fiction :** [08 Aide-mémoire de science-fiction](./docs/08-canon-and-literature-matrix.md) → [01 Chronologie de l'histoire](./docs/01-evolution-and-comparative-timeline.md) → n'importe quel chapitre `02`–`07`.
-- **Track 6 · The Full Doomsday Tour :** [10 Doomsday & Prophecies](./docs/10-doomsday-timeline-and-prophecies.md) → [09 2026 Live Report](./docs/09-contemporary-crossover-2026.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md) → [08 Sci-Fi Cheat Sheet](./docs/08-canon-and-literature-matrix.md).
+- **Piste 6 · La tournée complète de Doomsday :** [10 Doomsday & Prophecies](./docs/10-doomsday-timeline-and-prophecies.md) → [11 Cyber ​​Wave & Playbook](./docs/11-cyber-wave-and-resistance-playbook.md) → [09 2026 Live Report](./docs/09-contemporary-crossover-2026.md) → [04 Survival & Grids](./docs/04-survival-collapse-and-resilience.md) → [07 Ethics & Pushback](./docs/07-philosophy-ethics-and-resistance.md).
 
 ---
 
@@ -141,5 +148,5 @@ Rien dans l’IA ne reste dans sa propre voie. Lisez une rangée pour voir comme
 ## 6. Règles de base
 
 - **Les faits, la fiction et les suppositions restent étiquetés :** Chaque chapitre sépare l'histoire réelle `[A]`, le canon de science-fiction `[B]` et la synthèse avancée `[C]`.
-- **Aucune citation inventée :** Les dates, les lois, les poursuites et les articles restent fidèles au dossier documenté.
+- **Aucune citation inventée :** Les dates, les lois, les poursuites, les cyberincidents et les documents restent fidèles au dossier documenté.
 - **Open & Zero-Build :** Plain Markdown, liens relatifs portables et diagrammes Mermaid basés sur du texte — lisibles sur GitHub, VS Code, Obsidian ou le site interactif en direct.
