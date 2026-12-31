@@ -71,7 +71,7 @@
     cyberNote: "Eight real 2026 shocks — from European freezers heated to 50°C to AI worms breaking IIS servers in hours — mapped straight to the sci-fi classics that warned us and the countermeasures in Chapter 11.",
     cyberTop: "THREAT WAVE · MAR – DEC 2026",
     cyberBotLeft: "CLICK ANY PULSE TO TRACE THE SCI-FI CORRELATION",
-    cyberBotRight: "BASELINE: DEC 29, 2026 · CHAPTER 11",
+    cyberBotRight: "BASELINE: DEC 31, 2026 · CHAPTER 11",
     cyberAll: "All (8)",
     cyberCatAi: "AI & Agents",
     cyberCatCloud: "Cloud & Identity",
@@ -951,7 +951,7 @@
       { p: 24, lbl: "SPRING–SUMMER" },
       { p: 44, lbl: "OCT 2026" },
       { p: 72, lbl: "NOV 2026" },
-      { p: 94, lbl: "DEC 29, 2026" },
+      { p: 94, lbl: "DEC 31, 2026" },
     ].forEach((m) => {
       const mx = padX + (m.p / 100) * plotW;
       const tEl = svgEl("text", { x: mx, y: 208, "text-anchor": "middle", class: "cw-axis-lbl" });

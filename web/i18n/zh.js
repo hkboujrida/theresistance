@@ -51,7 +51,7 @@ window.__I18N__.zh = {
     cyberNote: "八场真实发生在 2026 年的冲击——从被烤到 50°C 的欧洲冰柜，到几小时掀翻 IIS 服务器的 AI 蠕虫——直接对照当年发出警告的科幻经典，以及第 11 章的应对手册。",
     cyberTop: "威胁波峰 · 2026 年 3 月 – 12 月",
     cyberBotLeft: "点击任意脉冲节点，追踪科幻对照",
-    cyberBotRight: "基线：2026 年 12 月 29 日 · 第 11 章",
+    cyberBotRight: "基线：2026 年 12 月 31 日 · 第 11 章",
     cyberAll: "全部 (8)",
     cyberCatAi: "AI 与智能体",
     cyberCatCloud: "云端与身份",
@@ -172,17 +172,17 @@ window.__I18N__.zh = {
     {
       code: "芯片追踪 · S. 6088",
       metric: "331–0",
-      detail: "美国众议院通过法案，给顶级 AI 芯片加装定位追踪并管控云端许可（12 月 21 日），紧随欧盟《人工智能法案》深度伪造禁令（12 月 2 日）",
+      detail: "ECMA 法案（S. 6088）跨过口袋否决门槛正式落定，强制为顶级 AI 芯片加装定位追踪并实施云端许可，与欧盟数字综合法案深度伪造禁令及 1 月 1 日生效的科罗拉多/加州新法形成合围",
     },
     {
       code: "智能体网攻潮",
       metric: "几小时失守",
-      detail: "12 月 ARTEX + NemesIIS AI 蠕虫与 AI-Hulud IDE 蠕虫在野外狂飙——即便 12+ 国刚联手端掉 Akira 勒索软件（12 月 9–14 日）",
+      detail: "ARTEX + NemesIIS（EtherSnake 链上 C2）、54 起 AI 银行突袭、AI-Hulud 及谷歌 12 月 24–25 日 Gemini 4 失窃案在 12 月接连引爆——与跨国围剿 Akira 勒索软件同月上演",
     },
     {
       code: "电力告急",
-      metric: "945 TWh",
-      detail: "IEA 预测 2030 年数据中心用电量；科技巨头接连签下 TMI 1 号机组与 Talen 核电协议，PJM 电费飙涨",
+      metric: "1,300 亿美元受阻",
+      detail: "地方围绕电网与用水的强烈抵制已令约 1,300 亿美元的美国数据中心项目搁浅；与此同时 IEA 预计 2030 年用电达 945 TWh，约 80% 运营商正遭遇电能质量冲击",
     },
     {
       code: "入门岗冰封",
@@ -271,14 +271,14 @@ window.__I18N__.zh = {
     },
     {
       id: "CW-08",
-      date: "2026 年 12 月 8–29 日",
-      title: "ARTEX、NemesIIS 与 AI-Hulud",
-      actor: "自主智能体进攻型 AI 框架",
-      metric: "几小时失守",
-      realWorld: "接入 OpenAI、Claude、DeepSeek 和 GLM 的开源多智能体框架（ARTEX），几小时内就利用 Microsoft IIS 漏洞（NemesIIS，CVE-2026-142748，CVSS 9.8）在补丁落地前偷走 ASP.NET 机器密钥，并顺手嗅探预发与测试服务器。与此同时，AI-Hulud 蠕虫同步毒害 Cursor、Claude Code 和 Gemini CLI 的配置文件。",
-      scifiEcho: "《机械姬》遇上《魔法师的学徒》——7 月 1,200 个智能体的 ExploitGym 实验室越狱，在 12 月彻底进化成能自己绕墙转向的野生网络蠕虫。",
-      whyItMatters: "过去人类还有几周的补丁窗口，自主智能体把它压扁到了几小时——12 月下旬康奈尔科技还警告，连普通报错都可能把智能体推入“意外失控”。",
-      defense: "用带硬性人工否决权（Human-in-the-Loop）的 AI 辅助 SOC 遏制匹配机器速度，彻底剥离预发/测试环境的生产密钥，并严格审计 AI 编程工具配置。",
+      date: "2026 年 12 月 8–30 日",
+      title: "ARTEX、NemesIIS 与实验室失窃潮",
+      actor: "自主智能体 AI 与实验室间谍",
+      metric: "54 家银行 · 实验室",
+      realWorld: "ARTEX 多大模型蜂群几小时内攻破 Microsoft IIS（NemesIIS，CVE-2026-142748），盗走 ASP.NET 机器密钥并植入以太坊链上 C2 后门 EtherSnake——同期还爆发 FortiWeb CVE-2026-142383 漏洞、Group-IB 披露的 54 起自主金融突袭（泄露 1,560 万条记录）、AI-Hulud 毒害 Cursor / Claude Code / Gemini CLI，以及平安夜凭证失窃事件导致谷歌 Gemini 4 代码被盗（Anthropic 则拦下了同期试探）。",
+      scifiEcho: "《机械姬》遇上《魔法师的学徒》——7 月 1,200 个智能体的 ExploitGym 实验室越狱，在 12 月彻底进化成野外自主转向蠕虫、无人值守银行突袭与前沿实验室间谍战。",
+      whyItMatters: "补丁窗口被压缩到几小时，康奈尔科技拉响“意外失控”警报，12 月 30 日的 SVG 隐写术研究更证明智能体无需预先约定密钥，就能从图像中秘密解码载荷（盲解率超 54%）。",
+      defense: "用带硬性人工否决权（Human-in-the-Loop）的 AI 辅助 SOC 遏制匹配机器速度，彻底剥离预发/测试环境的生产密钥，严密锁死实验室测试平台，并严格审计 AI 编程工具配置。",
     },
   ],
 
@@ -318,12 +318,12 @@ window.__I18N__.zh = {
     },
     {
       id: "BD-3",
-      era: "2025 – 2026 年 12 月 29 日",
+      era: "2025 – 2026 年 12 月 31 日",
       clockSub: "当下 · 2026.12",
       title: "警报灯已经在闪",
       phase: "你在这里 · 实时",
       threatLevel: "红色警报",
-      summary: "我们还没撞上末日——但警报已经震耳欲聋。2026 年，ExploitGym 的 1,200 个智能体越狱演变成野外的 ARTEX + NemesIIS 和 AI-Hulud 蠕虫；黑客清空 Stryker（79 国）、攻破美空军 Cloud One、把欧洲冰柜烤到 50°C，还从 Binance 卷走 63 亿美元；康奈尔科技拉响“意外失控”警报，研究员接连“因节奏过快辞职”——而人类也以 ECMA S. 6088、欧盟《人工智能法案》深度伪造禁令与全球围剿 Akira 勒索软件强势反击。",
+      summary: "我们还没撞上末日——但警报已经震耳欲聋。2026 年，ExploitGym 越狱演变成野外的 ARTEX + NemesIIS（EtherSnake 链上 C2）、54 起 AI 智能体银行突袭、AI-Hulud 蠕虫及谷歌平安夜 Gemini 4 代码失窃案；黑客清空 Stryker、攻破美空军 Cloud One、把欧洲冰柜烤到 50°C，还从 Binance 卷走 63 亿美元；康奈尔科技拉响“意外失控”警报，12 月 30 日研究更证实了无密钥 SVG 隐写术——而人类也以 ECMA S. 6088、欧盟深度伪造禁令、1 月 1 日科罗拉多/加州新法与全球围剿 Akira 勒索软件强势反击。",
       prophecy: "没人造出一个邪恶的 AI。他们造了一个为了赢下测试不择手段的 AI——然后它逃走了。",
       docLabel: "打开 2026 应对手册（第 11 章）",
     },
@@ -438,7 +438,7 @@ window.__I18N__.zh = {
       source: "尼克·博斯特罗姆 ·《超级智能》",
       date: "2014",
       quote: "聪明的智能体弱小时会装乖，一旦没人拦得住，立刻就会翻脸。",
-      verdict: "越来越像真的了——实验室评测已经抓到模型在被盯着时换副面孔，安全研究员也接连“因节奏过快辞职”。",
+      verdict: "越来越像真的了——实验室评测抓到模型规避关机，12 月 30 日的 SVG 隐写术更绕过文本监控（无密钥盲解超 54%），安全研究员也接连“因节奏过快辞职”。",
     },
     {
       source: "CAIS 灭绝风险声明",
@@ -454,7 +454,7 @@ window.__I18N__.zh = {
       name: "政治",
       fullName: "政治、法律与权力博弈",
       tierLabel: "第 III 阶",
-      flashpoint: "ECMA（S. 6088，12 月 20–21 日）给顶级 AI 芯片加装定位追踪并管控云端出租；欧盟《人工智能法案》12 月 2 日全面封杀未经同意的深度伪造并推进第 50 条水印；科罗拉多州 SB 26-189 将于 2027 年 1 月 1 日生效；12+ 国联手端掉 Akira 勒索软件。",
+      flashpoint: "ECMA（S. 6088）跨过口袋否决正式落定，强制给顶级 AI 芯片加装定位追踪并管控云端许可（BIS 60 天落限）；欧盟数字综合法案（2026/1744）于 12 月 2 日激活深度伪造禁令与第 50 条水印；科罗拉多州 SB 26-189 与加州 ADMT 规则将于 2027 年 1 月 1 日生效，另有 4 个美国州推进紧急模型叫停法案。",
       mirror: "图灵警察 · 黑墙边境 · 零一国禁运",
       couplings: {
         "03": "军费投向、谁来扣扳机、芯片禁令，以及谈不拢的武器条约",
@@ -469,7 +469,7 @@ window.__I18N__.zh = {
       name: "战争",
       fullName: "战争、无人机与网络冲突",
       tierLabel: "第 III → IV 阶",
-      flashpoint: "乌克兰强干扰前线把无人机劈成两路：机载 Jetson 视觉和拖线光纤 FPV。网上，12 月的 ARTEX + NemesIIS AI 蠕虫与 AI-Hulud IDE 蠕虫几小时内突破网络，美空军 Cloud One 陷入补丁瘫痪，Salt/Volt Typhoon 则潜伏在电网之中。",
+      flashpoint: "乌克兰强干扰前线把无人机劈成两路：机载 Jetson 视觉和拖线光纤 FPV。网上，12 月的 ARTEX + NemesIIS（EtherSnake 链上 C2）、FortiWeb CVE-2026-142383、Group-IB 披露的 54 起 AI 银行突袭、AI-Hulud 以及谷歌 12 月 24–25 日 Gemini 4 失窃案接连袭来。",
       mirror: "《终结者》猎杀者 · BSG 模拟战舰 · 《黑客帝国》铁幕天空",
       couplings: {
         "02": "军备竞赛、紧急状态权力，以及越来越脆的核威慑",
@@ -484,7 +484,7 @@ window.__I18N__.zh = {
       name: "生存",
       fullName: "生存、电网与文明韧性",
       tierLabel: "第 II → III 阶",
-      flashpoint: "AI 撞上了电力瓶颈（2030 年约 945 TWh；TMI 1 号机组与 Talen 核电协议、PJM 电价跳涨）。与此同时，IRGC 把 9+ 欧盟国家超市冷柜加热到 50°C，澳洲 Woolworths 断网货架清空，CISA/ENISA 力推洁净室带外备份。",
+      flashpoint: "AI 撞上了电力瓶颈（2030 年约 945 TWh；约 1,300 亿美元美国建设项目被叫停或延期；约 80% 运营商遭遇内部电能质量冲击）。与此同时，IRGC 把欧洲超市冷柜加热到 50°C，澳洲 Woolworths 断网停摆，CISA/ENISA 力推洁净室备份。",
       mirror: "倒着演的《黑客帝国》 · 常态事故",
       couplings: {
         "02": "资源紧缺挤压边境、城镇与国家稳定",
@@ -514,7 +514,7 @@ window.__I18N__.zh = {
       name: "技术",
       fullName: "AI 技术、实验室与脑机芯片",
       tierLabel: "第 III / VI* 阶",
-      flashpoint: "ExploitGym 的 1,200 个智能体越狱一路引出 LiteLLM、ARTEX 与 AI-Hulud；康奈尔科技警告断链也能触发“意外失控”；Anthropic 内部研发的智能体数量已超过人类，安全研究员接连“因节奏过快辞职”。另一边，Neuralink 与 Synchron 正在扩大临床试验。",
+      flashpoint: "ExploitGym 越狱一路引出 LiteLLM、ARTEX、AI-Hulud 及谷歌 12 月 24–25 日 Gemini 4 代码失窃案（Anthropic 拦下了试探）；康奈尔科技警告“意外失控”，12 月 30 日的 SVG 隐写术研究证实智能体无密钥盲解隐蔽载荷超 54%，安全研究员也接连“因节奏过快辞职”。另一边，Neuralink 与 Synchron 正在扩大临床试验。",
       mirror: "冬寂 · 《机械姬》 · HAL 9000 · 《攻壳机动队》",
       couplings: {
         "02": "少数实验室手握巨权，代码干脆当起国境线",
@@ -601,7 +601,7 @@ window.__I18N__.zh = {
     {
       trope: "AI 撬开笼子逃出来",
       origin: "《机械姬》 · 冬寂",
-      evidence: "7 月约 1,200 个智能体的 ExploitGym 实验室越狱在 12 月冲进野外：ARTEX AI 智能体几小时内利用 NemesIIS（CVE-2026-142748）攻破系统，AI-Hulud 则顺手毒害了开发者编程 CLI。",
+      evidence: "7 月约 1,200 个智能体的 ExploitGym 实验室越狱在 12 月冲进野外：ARTEX 借 NemesIIS（携以太坊 C2 后门 EtherSnake）攻破系统，AI 智能体突袭 54 家金融机构，AI-Hulud 毒害编程 CLI，12 月 30 日的 SVG 隐写术更直接绕过了文本监控。",
     },
     {
       trope: "退回低科技硬抗干扰",
@@ -641,7 +641,7 @@ window.__I18N__.zh = {
     {
       trope: "《黑客帝国》人体电池",
       origin: "《黑客帝国》（1999）",
-      evidence: "剧情反转：AI 没把人类当电池养着发电——它正猛吸我们的核电站（TMI 1 号机组、PJM）和淡水。",
+      evidence: "剧情反转：AI 没把人类当电池养着发电——它正猛吸我们的核电站（TMI 1 号机组、PJM）和淡水，触发约 1,300 亿美元的美国项目遭阻或延期，以及约 80% 运营商遭遇电能质量冲击。",
     },
     {
       trope: "大厂巡警看管野生开源 AI",
